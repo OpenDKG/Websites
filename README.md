@@ -25,6 +25,7 @@
 | [`Desktop/`](Desktop/) | [`https://opendkg.org/desktop/`](https://opendkg.org/desktop/) | **OpenDKG Desktop** — Obsidian Dark Teal site for the `127.0.0.1:4820` AI gateway, 3-layer agent memory, Spend Guard, and OT-RFC-27 hub |
 | [`Graph/`](Graph/) | [`https://opendkg.org/graph/`](https://opendkg.org/graph/) | **DKG Graph Local** — Dark Glass Sapphire & Mint site for the zero-gas DKG `v10.1.2` Working Memory vault, WASM Graph Computer, and MCP `:3847` |
 | [`VerityTrail/`](VerityTrail/) | [`https://opendkg.org/veritytrail/`](https://opendkg.org/veritytrail/) | **VerityTrail** — Graphite Dark & Steel Blue site for the local security assurance lab, SAST/SBOM, isolated VM/WSL2 runs, and read-only AI audits |
+| [`Sidekick/`](Sidekick/) | [`https://opendkg.org/sidekick/`](https://opendkg.org/sidekick/) | **DKG Sidekick** — Axiom-style titanium/graphite site for the floating desktop Pocket Bot, OriginTrail DKG V10 working memory, encrypted groups, and Umanitek Agent Blackbox guardrails |
 
 ## Architecture & Privacy
 

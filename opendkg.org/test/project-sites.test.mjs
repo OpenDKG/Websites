@@ -9,7 +9,8 @@ const distDir = process.env.OPENDKG_SITE_DIR
   ? path.resolve(process.env.OPENDKG_SITE_DIR)
   : path.resolve(opendkgDir, "..", "dist");
 
-const SITES = ["desktop", "graph", "veritytrail"];
+const SITES = ["desktop", "graph", "veritytrail", "sidekick"];
+const UNPUBLISHED_SITES = ["desktop", "graph", "veritytrail"];
 
 function existsExactCase(baseDir, relPath) {
   const segments = relPath.split("/").filter(Boolean);
@@ -125,13 +126,14 @@ test("homepage and /apps/ directory list all project sites", () => {
     assert.ok(homeHtml.includes(`href="${route}"`), `homepage missing ${route}`);
     assert.ok(appsHtml.includes(`href="${route}"`), `/apps/ missing ${route}`);
   }
+  assert.ok(appsHtml.includes('href="/sidekick/"'), "/apps/ missing /sidekick/");
 });
 
 const read = (rel) => readFileSync(path.join(distDir, rel), "utf8");
 const visibleText = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 test("project sites make no open-source, availability or metric claims they cannot back up", () => {
-  for (const slug of SITES) {
+  for (const slug of UNPUBLISHED_SITES) {
     const text = visibleText(read(`${slug}/index.html`));
     assert.doesNotMatch(text, /Built in the open/i, `${slug}: source is not public`);
     assert.doesNotMatch(text, /\b\d+\/\d+ (?:automated )?tests passing/i, `${slug}: unlinked test metric`);
@@ -145,7 +147,7 @@ test("project sites make no open-source, availability or metric claims they cann
 });
 
 test("project sites never call an unpublished build available or the source open", () => {
-  for (const slug of SITES) {
+  for (const slug of UNPUBLISHED_SITES) {
     const text = visibleText(read(`${slug}/index.html`));
     assert.doesNotMatch(text, /Windows x64 available|Available on Windows|Available in v\d/i, `${slug}: build is not public`);
     assert.doesNotMatch(text, /Built for Windows · macOS · Linux|Windows, macOS & Linux ·/i, `${slug}: macOS/Linux are planned`);

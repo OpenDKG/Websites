@@ -12,6 +12,7 @@ const PROJECT_SITES = [
   { src: "Desktop", out: "desktop" },
   { src: "Graph", out: "graph" },
   { src: "VerityTrail", out: "veritytrail" },
+  { src: "Sidekick", out: "sidekick" },
 ];
 
 const RESERVED_PUBLIC_DIRS = new Set(PROJECT_SITES.map((site) => site.out));
