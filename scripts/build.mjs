@@ -13,6 +13,7 @@ const PROJECT_SITES = [
   { src: "Graph", out: "graph" },
   { src: "VerityTrail", out: "veritytrail" },
   { src: "Sidekick", out: "sidekick" },
+  { src: "Wiki", out: "wiki" },
 ];
 
 const RESERVED_PUBLIC_DIRS = new Set(PROJECT_SITES.map((site) => site.out));

@@ -215,6 +215,12 @@
   --card-accent-border: rgba(167, 139, 250, 0.34);
 }
 
+.app-card[data-accent="wiki"] {
+  --card-accent: #5b8def;
+  --card-accent-bg: rgba(91, 141, 239, 0.13);
+  --card-accent-border: rgba(91, 141, 239, 0.34);
+}
+
 .app-head {
   display: flex;
   align-items: center;
