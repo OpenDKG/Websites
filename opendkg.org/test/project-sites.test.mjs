@@ -122,11 +122,10 @@ test("homepage and /apps/ directory list all project sites", () => {
     }
   }
 
-  for (const route of ["/axiom/", "/desktop/", "/graph/", "/veritytrail/"]) {
+  for (const route of ["/axiom/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/"]) {
     assert.ok(homeHtml.includes(`href="${route}"`), `homepage missing ${route}`);
     assert.ok(appsHtml.includes(`href="${route}"`), `/apps/ missing ${route}`);
   }
-  assert.ok(appsHtml.includes('href="/sidekick/"'), "/apps/ missing /sidekick/");
 });
 
 const read = (rel) => readFileSync(path.join(distDir, rel), "utf8");
