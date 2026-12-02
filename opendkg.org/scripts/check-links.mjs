@@ -37,7 +37,7 @@ export function collectIds(html) {
 // Project sites keep their own markup conventions (scripts, inline styles, no
 // skip link), so only those umbrella conventions are skipped for them; links,
 // anchors, metadata and the sitemap are checked everywhere.
-const projectTrees = new Set(["axiom", "desktop", "graph", "veritytrail", "sidekick", "wiki"]);
+const projectTrees = new Set(["axiom", "desktop", "graph", "veritytrail", "sidekick", "wiki", "verifier"]);
 const inProjectTree = (rel = "") => projectTrees.has(rel.split(/[\\/]/)[0]);
 
 async function walkHtml(dir, root = dir) {

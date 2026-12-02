@@ -14,6 +14,7 @@ const PROJECT_SITES = [
   { src: "VerityTrail", out: "veritytrail" },
   { src: "Sidekick", out: "sidekick" },
   { src: "Wiki", out: "wiki" },
+  { src: "Verifier", out: "verifier" },
 ];
 
 const RESERVED_PUBLIC_DIRS = new Set(PROJECT_SITES.map((site) => site.out));

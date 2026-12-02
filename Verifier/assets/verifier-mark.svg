@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221F1A"/>
+      <stop offset="55%" stop-color="#171511"/>
+      <stop offset="100%" stop-color="#100F0C"/>
+    </linearGradient>
+    <linearGradient id="gold-stroke" x1="36" y1="24" x2="220" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7DC94"/>
+      <stop offset="48%" stop-color="#E5A93B"/>
+      <stop offset="100%" stop-color="#9A6817"/>
+    </linearGradient>
+    <linearGradient id="inner-plate" x1="56" y1="48" x2="200" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A251D"/>
+      <stop offset="100%" stop-color="#151310"/>
+    </linearGradient>
+    <linearGradient id="proof-emerald" x1="88" y1="128" x2="176" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer hexagonal cryptographic shield -->
+  <path d="M128 14L224 54V128C224 185 182 222 128 242C74 222 32 185 32 128V54L128 14Z"
+        fill="url(#bg-grad)" stroke="url(#gold-stroke)" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Inner beveled plate -->
+  <path d="M128 34L204 66V126C204 172 171 203 128 220C85 203 52 172 52 126V66L128 34Z"
+        fill="url(#inner-plate)" stroke="#3D3426" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Merkle tree branches -->
+  <path d="M128 74L92 110M128 74L164 110M92 110L76 144M92 110L108 144M164 110L148 144M164 110L180 144"
+        stroke="#E5A93B" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Merkle root & leaf nodes -->
+  <circle cx="128" cy="74" r="9" fill="#F3C969" stroke="#14120F" stroke-width="3"/>
+  <circle cx="92" cy="110" r="6" fill="#E5A93B"/>
+  <circle cx="164" cy="110" r="6" fill="#E5A93B"/>
+  <circle cx="76" cy="144" r="4.5" fill="#9A6817"/>
+  <circle cx="108" cy="144" r="4.5" fill="#9A6817"/>
+  <circle cx="148" cy="144" r="4.5" fill="#9A6817"/>
+  <circle cx="180" cy="144" r="4.5" fill="#9A6817"/>
+
+  <!-- Proof seal checkmark -->
+  <path d="M96 154L119 177L168 124"
+        stroke="url(#proof-emerald)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

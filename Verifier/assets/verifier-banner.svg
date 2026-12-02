@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="1400" height="420" fill="none">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191612"/>
+      <stop offset="55%" stop-color="#13110E"/>
+      <stop offset="100%" stop-color="#0E0D0B"/>
+    </linearGradient>
+    <linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221E18"/>
+      <stop offset="100%" stop-color="#171410"/>
+    </linearGradient>
+    <linearGradient id="gold-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B87D1E"/>
+      <stop offset="50%" stop-color="#F3C969"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="glow-amber" cx="20%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#E5A93B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E5A93B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-green" cx="86%" cy="78%" r="42%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1400" height="420" rx="14" fill="url(#canvas)"/>
+  <rect width="1400" height="420" rx="14" fill="url(#glow-amber)"/>
+  <rect width="1400" height="420" rx="14" fill="url(#glow-green)"/>
+  <rect x="1" y="1" width="1398" height="418" rx="13" stroke="#332C22" stroke-width="2"/>
+
+  <!-- Subtle grid lines -->
+  <g stroke="#26211A" stroke-width="1">
+    <line x1="0" y1="84" x2="1400" y2="84"/>
+    <line x1="0" y1="354" x2="1400" y2="354"/>
+  </g>
+
+  <!-- Header bar -->
+  <circle cx="48" cy="44" r="6" fill="#E5A93B"/>
+  <text x="68" y="49" fill="#F3C969" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">DKG V10 DETERMINISTIC VERIFICATION PIPELINE</text>
+  <rect x="1152" y="28" width="208" height="30" rx="15" fill="#172A22" stroke="#34D399" stroke-opacity="0.45"/>
+  <circle cx="1172" cy="43" r="4.5" fill="#34D399"/>
+  <text x="1186" y="48" fill="#A7F3D0" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700">ZERO UPLOADS · FAIL CLOSED</text>
+
+  <!-- Connector line -->
+  <line x1="160" y1="216" x2="1240" y2="216" stroke="url(#gold-line)" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.7"/>
+
+  <!-- Stage 1 -->
+  <g transform="translate(40, 122)">
+    <rect width="236" height="190" rx="10" fill="url(#card-bg)" stroke="#473D2E" stroke-width="1.5"/>
+    <rect x="18" y="18" width="84" height="24" rx="4" fill="#2A2215" stroke="#E5A93B" stroke-opacity="0.4"/>
+    <text x="28" y="34" fill="#F3C969" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">01 · INPUT</text>
+    <text x="18" y="74" fill="#F5F3EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Pack or UAL</text>
+    <text x="18" y="102" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Guarded pack.zip (CRC-32,</text>
+    <text x="18" y="121" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">25 MB cap, flat entries)</text>
+    <text x="18" y="140" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">or UAL + public N-Quads.</text>
+    <text x="18" y="170" fill="#E5A93B" font-family="ui-monospace, Menlo, monospace" font-size="11">SHA-256 pre-parse check</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(311, 122)">
+    <rect width="236" height="190" rx="10" fill="url(#card-bg)" stroke="#473D2E" stroke-width="1.5"/>
+    <rect x="18" y="18" width="116" height="24" rx="4" fill="#2A2215" stroke="#E5A93B" stroke-opacity="0.4"/>
+    <text x="28" y="34" fill="#F3C969" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">02 · CANONICAL</text>
+    <text x="18" y="74" fill="#F5F3EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">RDFC-1.0 Skolem</text>
+    <text x="18" y="102" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Full-partition blank-node</text>
+    <text x="18" y="121" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">skolemization + pinned</text>
+    <text x="18" y="140" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">dkg-core@10.1.3 term-canon.</text>
+    <text x="18" y="170" fill="#E5A93B" font-family="ui-monospace, Menlo, monospace" font-size="11">Rejects mixed skolem/blank</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(582, 122)">
+    <rect width="236" height="190" rx="10" fill="url(#card-bg)" stroke="#473D2E" stroke-width="1.5"/>
+    <rect x="18" y="18" width="102" height="24" rx="4" fill="#2A2215" stroke="#E5A93B" stroke-opacity="0.4"/>
+    <text x="28" y="34" fill="#F3C969" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">03 · MERKLE</text>
+    <text x="18" y="74" fill="#F5F3EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">V10 KA Root</text>
+    <text x="18" y="102" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">keccak256 leaf sort/dedupe,</text>
+    <text x="18" y="121" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">public || private structured</text>
+    <text x="18" y="140" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">root with V10 sentinels.</text>
+    <text x="18" y="170" fill="#E5A93B" font-family="ui-monospace, Menlo, monospace" font-size="11">No leaf-count heuristics</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(853, 122)">
+    <rect width="236" height="190" rx="10" fill="url(#card-bg)" stroke="#473D2E" stroke-width="1.5"/>
+    <rect x="18" y="18" width="110" height="24" rx="4" fill="#2A2215" stroke="#E5A93B" stroke-opacity="0.4"/>
+    <text x="28" y="34" fill="#F3C969" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">04 · ON-CHAIN</text>
+    <text x="18" y="74" fill="#F5F3EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Contract Gate</text>
+    <text x="18" y="102" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Checks eth_chainId and</text>
+    <text x="18" y="121" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">version() 10.1.x before</text>
+    <text x="18" y="140" fill="#A8A196" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">reading DKGKnowledgeAssets.</text>
+    <text x="18" y="170" fill="#E5A93B" font-family="ui-monospace, Menlo, monospace" font-size="11">Base · Base Sepolia · Gnosis</text>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(1124, 122)">
+    <rect width="236" height="190" rx="10" fill="#14231C" stroke="#34D399" stroke-width="1.8"/>
+    <rect x="18" y="18" width="104" height="24" rx="4" fill="#173427" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="28" y="34" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">05 · VERDICT</text>
+    <text x="18" y="74" fill="#F5F3EE" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700">Verdict v1</text>
+    <text x="18" y="102" fill="#C4DFD3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">Green only for live RPC</text>
+    <text x="18" y="121" fill="#C4DFD3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">verified_on_chain; Blue for</text>
+    <text x="18" y="140" fill="#C4DFD3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">offline pack consistency.</text>
+    <text x="18" y="170" fill="#6EE7B7" font-family="ui-monospace, Menlo, monospace" font-size="11">dkg-verify/v1 JSON schema</text>
+  </g>
+
+  <!-- Footer bar -->
+  <text x="40" y="392" fill="#8C857A" font-family="ui-monospace, Menlo, monospace" font-size="12">Pinned to OriginTrail/dkg v10.1.3 (4e3c028a) · CLI + Static Web App + &lt;verify-proof&gt; 35.5 KB gzip · Apache-2.0</text>
+  <text x="1116" y="392" fill="#F3C969" font-family="ui-monospace, Menlo, monospace" font-size="12">opendkg.org/verifier/</text>
+</svg>
