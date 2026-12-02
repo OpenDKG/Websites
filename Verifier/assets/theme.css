@@ -83,6 +83,7 @@ html, body {
 .logo-link.brand-lockup img {
   width: 30px;
   height: 30px;
+  border-radius: 6px;
   flex: 0 0 auto;
   filter: none;
 }
@@ -90,6 +91,7 @@ html, body {
 .footer-brand .brand-lockup img {
   width: 28px;
   height: 28px;
+  border-radius: 6px;
   flex: 0 0 auto;
   filter: none;
 }
