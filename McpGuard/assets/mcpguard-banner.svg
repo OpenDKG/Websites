@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C1016"/>
+      <stop offset="50%" stop-color="#121821"/>
+      <stop offset="100%" stop-color="#0B0F14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="520" y1="70" x2="880" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="420" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1398" height="418" rx="15" stroke="#253041" stroke-width="2"/>
+
+  <!-- Left: MCP Clients -->
+  <rect x="64" y="96" width="320" height="228" rx="12" fill="#11161F" stroke="#2B374A" stroke-width="1.5"/>
+  <text x="92" y="138" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">MCP CLIENTS</text>
+  <text x="92" y="176" fill="#F1F5F9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">AI Coding Hosts</text>
+  <text x="92" y="212" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Cursor · Claude Code · Codex</text>
+  <text x="92" y="236" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">OpenCode · Windsurf · Cline</text>
+  <rect x="92" y="264" width="264" height="36" rx="6" fill="#17202C" stroke="#2D3A4F"/>
+  <text x="108" y="287" fill="#CBD5E1" font-family="monospace" font-size="13">stdio JSON-RPC (2025 &amp; 2026)</text>
+
+  <!-- Arrow 1 -->
+  <path d="M388 210H496" stroke="#34D399" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M488 202L500 210L488 218" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center: Axiom.McpGuard -->
+  <rect x="506" y="56" width="388" height="308" rx="14" fill="#131B26" stroke="url(#accent)" stroke-width="2"/>
+  <text x="536" y="98" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8">TRANSPARENT STDIO PROXY · NATIVEAOT</text>
+  <text x="536" y="136" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700">Axiom.McpGuard.exe</text>
+  <rect x="536" y="158" width="328" height="34" rx="6" fill="#192331" stroke="#2B3A4F"/>
+  <text x="552" y="180" fill="#E2E8F0" font-family="monospace" font-size="13">1. Schema &amp; Server Identity Pinning</text>
+  <rect x="536" y="202" width="328" height="34" rx="6" fill="#192331" stroke="#2B3A4F"/>
+  <text x="552" y="224" fill="#E2E8F0" font-family="monospace" font-size="13">2. Path / Secret / Shell / MRTR / Tasks</text>
+  <rect x="536" y="246" width="328" height="34" rx="6" fill="#192331" stroke="#2B3A4F"/>
+  <text x="552" y="268" fill="#E2E8F0" font-family="monospace" font-size="13">3. Windows DPAPI1 HMAC Audit Chain</text>
+  <rect x="536" y="290" width="328" height="34" rx="6" fill="#122723" stroke="#265A4B"/>
+  <text x="552" y="312" fill="#6EE7B7" font-family="monospace" font-size="13">4. Axiom Named-Pipe IPC (Optional)</text>
+
+  <!-- Arrow 2 -->
+  <path d="M898 210H1006" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M998 202L1010 210L998 218" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Local MCP Servers -->
+  <rect x="1016" y="96" width="320" height="228" rx="12" fill="#11161F" stroke="#2B374A" stroke-width="1.5"/>
+  <text x="1044" y="138" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">LOCAL MCP SERVERS</text>
+  <text x="1044" y="176" fill="#F1F5F9" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Child Process Tree</text>
+  <text x="1044" y="212" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Filesystem · Git · Database · Shell</text>
+  <text x="1044" y="236" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15">Win32 Job Object (Kill-on-Close)</text>
+  <rect x="1044" y="264" width="264" height="36" rx="6" fill="#17202C" stroke="#2D3A4F"/>
+  <text x="1060" y="287" fill="#CBD5E1" font-family="monospace" font-size="13">Fail-closed on tools/call</text>
+</svg>
