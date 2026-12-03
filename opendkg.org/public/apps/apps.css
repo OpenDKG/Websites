@@ -101,6 +101,7 @@
 
 #filter-all:checked ~ .filter-bar label[for="filter-all"],
 #filter-security:checked ~ .filter-bar label[for="filter-security"],
+#filter-tools:checked ~ .filter-bar label[for="filter-tools"],
 #filter-ai:checked ~ .filter-bar label[for="filter-ai"],
 #filter-community:checked ~ .filter-bar label[for="filter-community"] {
   border-color: #d9dde1;
@@ -110,6 +111,7 @@
 
 #filter-all:checked ~ .filter-bar label[for="filter-all"] .filter-count,
 #filter-security:checked ~ .filter-bar label[for="filter-security"] .filter-count,
+#filter-tools:checked ~ .filter-bar label[for="filter-tools"] .filter-count,
 #filter-ai:checked ~ .filter-bar label[for="filter-ai"] .filter-count,
 #filter-community:checked ~ .filter-bar label[for="filter-community"] .filter-count {
   color: #3d434d;
@@ -117,6 +119,7 @@
 
 #filter-all:focus-visible ~ .filter-bar label[for="filter-all"],
 #filter-security:focus-visible ~ .filter-bar label[for="filter-security"],
+#filter-tools:focus-visible ~ .filter-bar label[for="filter-tools"],
 #filter-ai:focus-visible ~ .filter-bar label[for="filter-ai"],
 #filter-community:focus-visible ~ .filter-bar label[for="filter-community"] {
   outline: 2px solid var(--white);
@@ -124,6 +127,7 @@
 }
 
 #filter-security:checked ~ .app-grid .app-card:not([data-category="security"]),
+#filter-tools:checked ~ .app-grid .app-card:not([data-category="tools"]),
 #filter-ai:checked ~ .app-grid .app-card:not([data-category="ai"]),
 #filter-community:checked ~ .app-grid .app-card:not([data-category="community"]) {
   display: none;
