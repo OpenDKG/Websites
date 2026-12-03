@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F1D"/>
+      <stop offset="100%" stop-color="#141A30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0B0F1D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1400" height="420" rx="20" fill="url(#bg)"/>
+  <rect width="1400" height="420" rx="20" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1398" height="418" rx="19" stroke="#7C5CFF" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="56" y="54" fill="#8B99B8" font-family="ui-monospace, Consolas, monospace" font-size="14" letter-spacing="2">ORIGINTRAIL DKG v10  ·  AGENT-FIRST N8N MEMORY PIPELINE</text>
+
+  <!-- Node 1: n8n AI Agent / Workflow -->
+  <rect x="56" y="96" width="265" height="248" rx="16" fill="#161C33" stroke="#48CAE4" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="80" y="132" fill="#48CAE4" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.2">01 · N8N TRIGGER / AGENT</text>
+  <text x="80" y="164" fill="#F5F7FF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Stage Finding</text>
+  <text x="80" y="198" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">usableAsTool: true</text>
+  <text x="80" y="224" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">schema.org + PROV-O quads</text>
+  <text x="80" y="250" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Seals draft → Merkle root</text>
+  <rect x="78" y="284" width="220" height="38" rx="8" fill="#0B0F1D" stroke="#48CAE4" stroke-opacity="0.45"/>
+  <text x="92" y="308" fill="#E4ECFF" font-family="ui-monospace, Consolas, monospace" font-size="13">POST /wm/write → /finalize</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="325" y1="220" x2="386" y2="220" stroke="#7C5CFF" stroke-width="3"/>
+  <polygon points="392,220 380,213 380,227" fill="#7C5CFF"/>
+
+  <!-- Node 2: Curator Gate -->
+  <rect x="396" y="96" width="275" height="248" rx="16" fill="#161C33" stroke="#F5B64C" stroke-opacity="0.75" stroke-width="2"/>
+  <text x="420" y="132" fill="#F5B64C" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.2">02 · FAIL-CLOSED GATE</text>
+  <text x="420" y="164" fill="#F5F7FF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Curator Approval</text>
+  <text x="420" y="198" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Slack / Form / Wait workflow</text>
+  <text x="420" y="224" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Binds kaName + merkleRoot</text>
+  <text x="420" y="250" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Audits nonce &amp; approver</text>
+  <rect x="418" y="284" width="230" height="38" rx="8" fill="#0B0F1D" stroke="#F5B64C" stroke-opacity="0.5"/>
+  <text x="432" y="308" fill="#FFE8BC" font-family="ui-monospace, Consolas, monospace" font-size="13">confirmCuratorShare: true</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="675" y1="220" x2="736" y2="220" stroke="#7C5CFF" stroke-width="3"/>
+  <polygon points="742,220 730,213 730,227" fill="#7C5CFF"/>
+
+  <!-- Node 3: Shared Working Memory -->
+  <rect x="746" y="96" width="275" height="248" rx="16" fill="#161C33" stroke="#40D492" stroke-opacity="0.75" stroke-width="2"/>
+  <text x="770" y="132" fill="#40D492" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.2">03 · TEAM LAYER (SWM)</text>
+  <text x="770" y="164" fill="#F5F7FF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Share to Team</text>
+  <text x="770" y="198" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Verifies swmShared: true</text>
+  <text x="770" y="224" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Handles 409 / 503 / 422</text>
+  <text x="770" y="250" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">Never duplicates assets</text>
+  <rect x="768" y="284" width="230" height="38" rx="8" fill="#0B0F1D" stroke="#40D492" stroke-opacity="0.5"/>
+  <text x="782" y="308" fill="#C9FCE4" font-family="ui-monospace, Consolas, monospace" font-size="13">POST /swm/share (Curator)</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="1025" y1="220" x2="1086" y2="220" stroke="#7C5CFF" stroke-width="3"/>
+  <polygon points="1092,220 1080,213 1080,227" fill="#7C5CFF"/>
+
+  <!-- Node 4: Recall with Provenance -->
+  <rect x="1096" y="96" width="248" height="248" rx="16" fill="#161C33" stroke="#8B6EFF" stroke-opacity="0.8" stroke-width="2"/>
+  <text x="1120" y="132" fill="#B7A2FF" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.2">04 · GROUNDED RECALL</text>
+  <text x="1120" y="164" fill="#F5F7FF" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Recall Memory</text>
+  <text x="1120" y="198" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">WM ∪ SWM SPARQL query</text>
+  <text x="1120" y="224" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">trustWeight: 1.15 citations</text>
+  <text x="1120" y="250" fill="#B8C4DC" font-family="system-ui, sans-serif" font-size="15">round2PromotionReady</text>
+  <rect x="1118" y="284" width="204" height="38" rx="8" fill="#0B0F1D" stroke="#8B6EFF" stroke-opacity="0.5"/>
+  <text x="1132" y="308" fill="#E4DCFF" font-family="ui-monospace, Consolas, monospace" font-size="13">POST /api/query · ual: null</text>
+
+  <!-- Footer strip -->
+  <text x="56" y="388" fill="#8B99B8" font-family="ui-monospace, Consolas, monospace" font-size="13">n8n-nodes-origintrail-dkg@0.1.2  ·  31.5 kB  ·  0 Runtime Dependencies  ·  60 Unit + Live DKG 10.0.27 E2E  ·  MIT</text>
+</svg>

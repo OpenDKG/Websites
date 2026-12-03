@@ -16,6 +16,7 @@ const PROJECT_SITES = [
   { src: "Wiki", out: "wiki" },
   { src: "Verifier", out: "verifier" },
   { src: "Membridge", out: "membridge" },
+  { src: "n8n", out: "n8n" },
 ];
 
 const RESERVED_PUBLIC_DIRS = new Set(PROJECT_SITES.map((site) => site.out));

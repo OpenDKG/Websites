@@ -1,0 +1,282 @@
+<!doctype html>
+<!-- Source: OpenDKG/n8n-nodes-origintrail-dkg. Served at https://opendkg.org/n8n/ via the opendkg.org Pages build. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080C12">
+  <meta name="description" content="n8n-nodes-origintrail-dkg is an official-grade n8n community node and AI Agent tool for OriginTrail DKG v10 Working Memory and Shared Working Memory with fail-closed Curator approval and provenance-tagged SPARQL recall.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OriginTrail DKG for n8n — Agent Memory &amp; Curator SHARE Node">
+  <meta property="og:description" content="Stage research findings privately in DKG v10 Working Memory, share to team Shared Working Memory after Curator approval, and recall with provenance citations inside n8n.">
+  <meta property="og:image" content="https://opendkg.org/n8n/assets/n8n-dkg-banner.svg">
+  <link rel="canonical" href="https://opendkg.org/n8n/">
+  <meta property="og:url" content="https://opendkg.org/n8n/">
+  <title>OriginTrail DKG for n8n — Agent Memory &amp; DKG v10 Node</title>
+  <link rel="icon" type="image/svg+xml" href="assets/n8n-dkg-mark.svg">
+  <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/titanium.css">
+  <link rel="stylesheet" href="assets/refinements.css">
+  <link rel="stylesheet" href="assets/silver-home.css">
+  <link rel="stylesheet" href="assets/silver-effects.css">
+  <link rel="stylesheet" href="assets/nav-donate.css">
+  <link rel="stylesheet" href="assets/privacy-notice.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/privacy-notice.js" defer></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link brand-lockup" href="#top" aria-label="OriginTrail DKG for n8n — back to top">
+          <img src="assets/n8n-dkg-mark.svg" width="30" height="30" alt="">
+          <span class="brand-lockup-name">DKG for n8n</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#demo">Demo Video</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#operations">Operations</a>
+          <a href="#install">Install</a>
+          <a href="#security">Security</a>
+          <a class="nav-donate" href="https://opendkg.org/donate/"><img src="assets/icons/ethereum.png" alt="" width="9" height="15">Donate</a>
+          <a class="nav-opendkg" href="https://opendkg.org/">OpenDKG</a>
+        </nav>
+        <a class="nav-cta" href="#install">Install Node <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="#demo">Demo Video</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#operations">Operations</a>
+        <a href="#install">Install</a>
+        <a href="#security">Security</a>
+        <a class="nav-donate" href="https://opendkg.org/donate/"><img src="assets/icons/ethereum.png" alt="" width="9" height="15">Donate</a>
+        <a class="nav-opendkg" href="https://opendkg.org/">OpenDKG</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-marker"></span> N8N COMMUNITY NODE &amp; AI AGENT TOOL</div>
+          <h1 id="hero-title">DKG v10 agent memory.<br><em>Native inside n8n.</em></h1>
+          <p class="hero-intro">Stage research findings privately in OriginTrail DKG v10 Working Memory, share finalized Knowledge Assets to Shared Working Memory only after an explicit Curator approval gate, and recall layer-tagged memory with provenance citations — with zero runtime dependencies.</p>
+          <div class="hero-actions">
+            <a href="#demo" class="button button-primary">Watch 1m 48s Demo <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a href="https://www.npmjs.com/package/n8n-nodes-origintrail-dkg" class="text-link" rel="noopener">View on npm <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/OpenDKG/n8n-nodes-origintrail-dkg" class="text-link" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="platform-line"><span class="platform-dash"></span> <strong>n8n-nodes-origintrail-dkg@0.1.2</strong><span class="dot">·</span><strong>31.5 kB · 0 deps</strong><span class="dot">·</span><strong>usableAsTool: true</strong></div>
+        </div>
+        <div class="hero-visual" aria-label="OriginTrail DKG workflow running inside n8n">
+          <img class="hero-shield" src="assets/n8n-dkg-mark.svg" width="240" height="240" alt="" aria-hidden="true">
+          <div class="dashboard-frame">
+            <img src="assets/demo-recall-json.png" width="1440" height="900" alt="n8n Recall from SWM output showing swmShared true, trustWeight 1.15, and a live DKG SPARQL binding" loading="eager" fetchpriority="high">
+          </div>
+          <div class="visual-caption"><span class="caption-pulse"></span> Live DKG 10.0.27 E2E verified <span class="caption-divider"></span> npm provenance &amp; @n8n/scan-community-package PASSED</div>
+        </div>
+      </section>
+
+      <div class="trust-strip" aria-label="Core engineering guarantees">
+        <div class="shell strip-inner">
+          <span>31.5 KB · ZERO RUNTIME DEPS</span>
+          <span>FAIL-CLOSED CURATOR SHARE</span>
+          <span>60 UNIT + LIVE DKG E2E</span>
+          <span>NPM PROVENANCE VERIFIED</span>
+        </div>
+      </div>
+
+      <section class="section shell" id="demo" aria-labelledby="demo-title">
+        <div class="section-label">NARRATED 1080P WALKTHROUGH</div>
+        <div class="section-head">
+          <h2 id="demo-title">See WM → SWM → Recall<br><span>running live in n8n.</span></h2>
+          <p>This 1m 48s narrated walkthrough covers the three-layer DKG v10 memory model, the fail-closed Curator approval gate, live n8n workflow execution against DKG 10.0.27, structured provenance JSON output, and security verification.</p>
+        </div>
+        <div class="demo-video-frame">
+          <video class="demo-video" controls preload="metadata" poster="assets/demo-workflow.png" playsinline>
+            <source src="assets/demo.mp4" type="video/mp4">
+            Your browser does not support embedded MP4 playback. <a href="assets/demo.mp4">Download demo.mp4</a>.
+          </video>
+        </div>
+      </section>
+
+      <section class="section shell banner-showcase" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-label">THREE-LAYER V10 ARCHITECTURE</div>
+        <div class="section-head">
+          <h2 id="architecture-title">Private drafts by default.<br><span>Explicit Curator promotion.</span></h2>
+          <p>Working Memory is always private. Agents stage schema.org and PROV-O claims, seal a deterministic Merkle root, and hand off to a Curator approval step (Slack, Telegram, or Wait/Form) before anything enters Shared Working Memory.</p>
+        </div>
+        <div class="banner-frame">
+          <img src="assets/n8n-dkg-banner.svg" width="1400" height="420" alt="OriginTrail DKG for n8n pipeline: Stage Finding in Working Memory, Curator Approval Gate, Share to Team in Shared Working Memory, and Recall Memory with provenance" loading="lazy">
+        </div>
+        <div class="pipeline-summary" aria-label="Four-stage agent memory loop">
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">01 · STAGE</span>
+            <h3>Private Working Memory</h3>
+            <p><code>Stage Finding</code> inspects agent-scoped drafts, writes schema.org + PROV-O quads, and seals a Merkle root by default.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">02 · APPROVE</span>
+            <h3>Curator Gate</h3>
+            <p>Approval binds to the exact <code>kaName</code> and <code>merkleRoot</code> with an audit nonce, approver ID, and timestamp.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">03 · SHARE</span>
+            <h3>Shared Working Memory</h3>
+            <p><code>Share to Team</code> fails closed unless <code>confirmCuratorShare</code> is true, verifies <code>swmShared: true</code>, and handles 409/503/422 recovery.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">04 · RECALL</span>
+            <h3>Grounded Citations</h3>
+            <p><code>Recall Memory</code> queries WM &amp; SWM with tokenized SPARQL matching, returning <code>trustWeight: 1.15</code> and <code>round2PromotionReady: true</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="operations" aria-labelledby="operations-title">
+        <div class="section-label">AGENT-FIRST SURFACE + LIFECYCLE</div>
+        <div class="section-head">
+          <h2 id="operations-title">Three agent operations.<br><span>Nine advanced controls.</span></h2>
+          <p>Designed with <code>usableAsTool: true</code> so n8n AI Agents can attach Stage Finding, Recall Memory, and Share to Team directly with <code>$fromAI(...)</code> parameters, while operators keep full Knowledge Asset lifecycle control.</p>
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Operation</th>
+                <th>DKG v10 Endpoint</th>
+                <th>Behavior &amp; Safety Contract</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Agent Memory</code></td>
+                <td><code>Stage Finding</code></td>
+                <td><code>POST /wm/write → /wm/finalize</code></td>
+                <td>Creates/pulls draft, writes schema.org + PROV-O quads, seals Merkle root. Never auto-shares.</td>
+              </tr>
+              <tr>
+                <td><code>Agent Memory</code></td>
+                <td><code>Recall Memory</code></td>
+                <td><code>POST /api/memory/search</code> / <code>/api/query</code></td>
+                <td>Probes memory search, falls back to tokenized lexical SPARQL; returns layer-tagged provenance.</td>
+              </tr>
+              <tr>
+                <td><code>Agent Memory</code></td>
+                <td><code>Share to Team</code></td>
+                <td><code>POST /swm/share</code></td>
+                <td>Curator-authority SHARE. Fails closed without confirmation; polls existing/recovery jobs.</td>
+              </tr>
+              <tr>
+                <td><code>Graph Query</code></td>
+                <td><code>Execute Query</code></td>
+                <td><code>POST /api/query</code></td>
+                <td>Read-only SPARQL against <code>working-memory</code> or <code>shared-working-memory</code> with agent scoping.</td>
+              </tr>
+              <tr>
+                <td><code>KA Lifecycle</code></td>
+                <td><code>Create / Write / Finalize / Pull / Discard / Inspect / Job Status</code></td>
+                <td><code>/api/knowledge-assets/*</code></td>
+                <td>Low-level deterministic draft management and share-job inspection for custom workflows.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section shell" id="install" aria-labelledby="install-title">
+        <div class="section-label">INSTALL IN TWO MINUTES</div>
+        <div class="section-head">
+          <h2 id="install-title">Community Nodes UI<br><span>or npm install.</span></h2>
+          <p>Install directly inside any self-hosted n8n instance, add an agent-scoped OriginTrail DKG API credential, and import one of the two shipped starter workflows.</p>
+        </div>
+
+        <div class="code-grid">
+          <div class="code-card">
+            <div class="code-card-head">1. n8n Self-Hosted UI <span>Recommended</span></div>
+            <pre><code>1. Open Settings → Community Nodes
+2. Click Install and enter:
+   n8n-nodes-origintrail-dkg
+3. Add an OriginTrail DKG API credential
+   (use an agent-scoped token, never node-admin)</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">2. CLI / n8n 2.x User Folder <span>npm</span></div>
+            <pre><code>cd ~/.n8n/nodes
+npm install n8n-nodes-origintrail-dkg
+
+# Verify the published package &amp; provenance
+npx @n8n/scan-community-package n8n-nodes-origintrail-dkg@0.1.2</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="security" aria-labelledby="security-title">
+        <div class="section-label">SECURITY &amp; PROVENANCE</div>
+        <div class="section-head">
+          <h2 id="security-title">Built for strict n8n<br><span>and DKG v10 boundaries.</span></h2>
+          <p>Talks exclusively to the operator-configured DKG node URL. No telemetry, no third-party network egress, no install scripts, and no module-level identity caching across credentials.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-badge">ZERO DEPS</span>
+            <h3>31.5 kB Clean Tarball</h3>
+            <p>Ships with zero runtime dependencies and uses n8n's native <code>httpRequestWithAuthentication</code>. Passes <code>@n8n/scan-community-package</code> with npm provenance.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">CREDENTIAL ISOLATION</span>
+            <h3>Per-Execution Identity Cache</h3>
+            <p><code>DkgClient</code> caches <code>/api/agent/identity</code> strictly per execution instance — two credentials or workflows can never leak agent identities across nodes.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">RESILIENCE</span>
+            <h3>Full Share Recovery Matrix</h3>
+            <p>Polls <code>409 existingJobId</code> and <code>503 recoveryJobId</code> without replaying, treats post-commit repair as committed handoff, and never creates duplicate replacement KAs.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="open-source" aria-labelledby="oss-title">
+        <div class="cta-band">
+          <div>
+            <div class="section-label">OPEN SOURCE · MIT LICENSE</div>
+            <h2 id="oss-title">Bring DKG v10 memory to your n8n agents.</h2>
+            <p>Independent community node for the OriginTrail DKG v10 public HTTP API. Includes two importable starter workflows, 60 unit tests, and live DKG 10.0.27 E2E verification.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-primary" href="https://github.com/OpenDKG/n8n-nodes-origintrail-dkg" rel="noopener">GitHub Repository <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a class="button button-secondary" href="https://www.npmjs.com/package/n8n-nodes-origintrail-dkg" rel="noopener">npm Package</a>
+            <a class="button button-secondary" href="https://opendkg.org/apps/">All OpenDKG Apps</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="brand-lockup" href="#top" aria-label="OriginTrail DKG for n8n — back to top">
+            <img src="assets/n8n-dkg-mark.svg" width="28" height="28" alt="">
+            <span class="brand-lockup-name">DKG for n8n</span>
+          </a>
+          <p>n8n community node and AI Agent tool for OriginTrail DKG v10 Working and Shared Working Memory. Open-source under the MIT License.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://opendkg.org/">OpenDKG</a>
+          <a href="https://opendkg.org/apps/">Apps</a>
+          <a href="https://opendkg.org/privacy/">Privacy</a>
+          <a href="https://opendkg.org/donate/">Donate</a>
+          <a href="https://www.npmjs.com/package/n8n-nodes-origintrail-dkg" rel="noopener">npm</a>
+          <a href="https://github.com/OpenDKG/n8n-nodes-origintrail-dkg" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
