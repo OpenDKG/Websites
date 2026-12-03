@@ -9,7 +9,7 @@ const distDir = process.env.OPENDKG_SITE_DIR
   ? path.resolve(process.env.OPENDKG_SITE_DIR)
   : path.resolve(opendkgDir, "..", "dist");
 
-const SITES = ["desktop", "graph", "veritytrail", "sidekick", "wiki", "verifier"];
+const SITES = ["desktop", "graph", "veritytrail", "sidekick", "wiki", "verifier", "membridge"];
 const UNPUBLISHED_SITES = ["desktop", "graph", "veritytrail"];
 
 function existsExactCase(baseDir, relPath) {
