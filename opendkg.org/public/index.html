@@ -45,10 +45,10 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-marker"></span>Independent initiative</p>
         <h1 id="hero-title">Software for<br>privacy, security<br> <em>and everyday use.</em></h1>
-        <p class="lede">OpenDKG is a small collaborative initiative building free, local-first applications, connectors and tools. The six projects below start from concrete problems: securing AI agents on your machine, running a local AI gateway with shared memory, verifying neuro-symbolic knowledge vaults, running isolated security assurance checks, sharing cited MCP findings, and moderating scams in Telegram groups.</p>
+        <p class="lede">OpenDKG is a small collaborative initiative building free, local-first applications, connectors and developer tools — spanning AI agent security, encrypted local memory, neuro-symbolic knowledge vaults, independent DKG V10 verification, and community moderation.</p>
         <div class="actions">
           <a class="button" href="/apps/">Browse all apps <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="text-link" href="#projects">See the six projects</a>
+          <a class="text-link" href="#projects">Browse by category</a>
           <a class="text-link" href="https://github.com/OpenDKG" rel="noopener">github.com/OpenDKG <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -57,88 +57,102 @@
         <div class="index-top">
           <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span id="index-title">OpenDKG / Projects</span>
-          <span>08</span>
+          <span>10</span>
         </div>
-        <a class="index-row" href="/axiom/">
-          <span class="num">01</span>
-          <span class="index-copy">
-            <span class="name">Axiom</span>
-            <span class="desc">Security for AI agents on your computer</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/desktop/">
-          <span class="num">02</span>
-          <span class="index-copy">
-            <span class="name">OpenDKG Desktop</span>
-            <span class="desc">Local AI gateway &amp; 3-layer agent memory</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/graph/">
-          <span class="num">03</span>
-          <span class="index-copy">
-            <span class="name">DKG Graph Local</span>
-            <span class="desc">Zero-gas neuro-symbolic knowledge vault</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/veritytrail/">
-          <span class="num">04</span>
-          <span class="index-copy">
-            <span class="name">VerityTrail</span>
-            <span class="desc">Local security assurance lab &amp; VM checks</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/sidekick/">
-          <span class="num">05</span>
-          <span class="index-copy">
-            <span class="name">DKG Sidekick</span>
-            <span class="desc">Floating Pocket Bot, encrypted groups &amp; DKG V10</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/wiki/">
-          <span class="num">06</span>
-          <span class="index-copy">
-            <span class="name">OpenDKG Workspace</span>
-            <span class="desc">Local-first AI wiki, MCP hub &amp; DKG V10 graph</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/verifier/">
-          <span class="num">07</span>
-          <span class="index-copy">
-            <span class="name">Evidence Verifier</span>
-            <span class="desc">Zero-node DKG V10 content &amp; proof verifier</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="/membridge/">
-          <span class="num">08</span>
-          <span class="index-copy">
-            <span class="name">membridge</span>
-            <span class="desc">Encrypted local memory daemon &amp; 5-call DKG V10 bridge</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="https://dkgswarm.com/" rel="noopener">
-          <span class="num">09</span>
-          <span class="index-copy">
-            <span class="name">DKG Swarm</span>
-            <span class="desc">Shared knowledge for AI assistants</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="index-row" href="https://tracabot.com/" rel="noopener">
-          <span class="num">10</span>
-          <span class="index-copy">
-            <span class="name">TRACaBot</span>
-            <span class="desc">Scam checks for Telegram groups</span>
-          </span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+        <input class="home-filter-input" type="radio" name="hero-index-filter" id="idx-all" checked>
+        <input class="home-filter-input" type="radio" name="hero-index-filter" id="idx-security">
+        <input class="home-filter-input" type="radio" name="hero-index-filter" id="idx-tools">
+        <input class="home-filter-input" type="radio" name="hero-index-filter" id="idx-ai">
+        <input class="home-filter-input" type="radio" name="hero-index-filter" id="idx-community">
+        <div class="index-tabs" role="group" aria-label="Filter project index">
+          <label class="index-tab" for="idx-all">All <span>10</span></label>
+          <label class="index-tab" for="idx-security">Security <span>3</span></label>
+          <label class="index-tab" for="idx-tools">Tools <span>2</span></label>
+          <label class="index-tab" for="idx-ai">AI &amp; Data <span>3</span></label>
+          <label class="index-tab" for="idx-community">Community <span>2</span></label>
+        </div>
+        <div class="index-grid">
+          <a class="index-row" href="/axiom/" data-category="security">
+            <span class="num">01</span>
+            <span class="index-copy">
+              <span class="name">Axiom</span>
+              <span class="desc">AI agent security</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/membridge/" data-category="tools">
+            <span class="num">02</span>
+            <span class="index-copy">
+              <span class="name">membridge</span>
+              <span class="desc">Encrypted memory &amp; DKG bridge</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/verifier/" data-category="security">
+            <span class="num">03</span>
+            <span class="index-copy">
+              <span class="name">Evidence Verifier</span>
+              <span class="desc">Zero-node DKG V10 verifier</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/desktop/" data-category="tools">
+            <span class="num">04</span>
+            <span class="index-copy">
+              <span class="name">OpenDKG Desktop</span>
+              <span class="desc">Local AI gateway &amp; memory</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/veritytrail/" data-category="security">
+            <span class="num">05</span>
+            <span class="index-copy">
+              <span class="name">VerityTrail</span>
+              <span class="desc">Security assurance lab</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/wiki/" data-category="ai">
+            <span class="num">06</span>
+            <span class="index-copy">
+              <span class="name">OpenDKG Workspace</span>
+              <span class="desc">Local-first AI wiki &amp; MCP hub</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/graph/" data-category="ai">
+            <span class="num">07</span>
+            <span class="index-copy">
+              <span class="name">DKG Graph Local</span>
+              <span class="desc">Neuro-symbolic knowledge vault</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="/sidekick/" data-category="community">
+            <span class="num">08</span>
+            <span class="index-copy">
+              <span class="name">DKG Sidekick</span>
+              <span class="desc">Pocket Bot &amp; encrypted groups</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="https://dkgswarm.com/" rel="noopener" data-category="ai">
+            <span class="num">09</span>
+            <span class="index-copy">
+              <span class="name">DKG Swarm</span>
+              <span class="desc">Shared MCP knowledge</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="index-row" href="https://tracabot.com/" rel="noopener" data-category="community">
+            <span class="num">10</span>
+            <span class="index-copy">
+              <span class="name">TRACaBot</span>
+              <span class="desc">Telegram scam moderation</span>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
         <p class="index-foot">Ten independent projects · <a href="/apps/">Open Apps Directory →</a></p>
       </aside>
     </section>
@@ -153,15 +167,29 @@
     <section class="section shell" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <p class="eyebrow"><span class="eyebrow-marker"></span>Public work</p>
-        <h2 id="projects-title">Nine projects. <em>Pick one.</em></h2>
+        <h2 id="projects-title">Ten projects. <em>Pick a category.</em></h2>
         <div class="section-sub">
-          <p>DKG Sidekick has a public v1.2.0 Windows release, OpenDKG Workspace (DKG-Wiki) ships with one-shot local and Docker installers, and Evidence Verifier ships as an open-source Demo Preview with 1-line installers; Axiom, OpenDKG Desktop, DKG Graph Local and VerityTrail are in active development; DKG Swarm and TRACaBot are live. Each project has its own site and release status.</p>
+          <p>Filter by Security, Tools &amp; SDKs, AI &amp; Knowledge, or Community. DKG Sidekick ships v1.2.0, OpenDKG Workspace ships one-shot installers, Evidence Verifier and membridge ship open-source previews; Axiom, OpenDKG Desktop, DKG Graph Local and VerityTrail are in active development; DKG Swarm and TRACaBot are live.</p>
           <a class="text-link" href="/apps/">Open the Apps directory →</a>
         </div>
       </div>
 
+      <input class="home-filter-input" type="radio" name="home-proj-filter" id="proj-all" checked>
+      <input class="home-filter-input" type="radio" name="home-proj-filter" id="proj-security">
+      <input class="home-filter-input" type="radio" name="home-proj-filter" id="proj-tools">
+      <input class="home-filter-input" type="radio" name="home-proj-filter" id="proj-ai">
+      <input class="home-filter-input" type="radio" name="home-proj-filter" id="proj-community">
+
+      <div class="home-filter-bar" role="group" aria-label="Filter projects by category">
+        <label class="home-filter-pill" for="proj-all">All <span class="home-filter-count">(10)</span></label>
+        <label class="home-filter-pill" for="proj-security">Security <span class="home-filter-count">(3)</span></label>
+        <label class="home-filter-pill" for="proj-tools">Tools &amp; SDKs <span class="home-filter-count">(2)</span></label>
+        <label class="home-filter-pill" for="proj-ai">AI &amp; Knowledge <span class="home-filter-count">(3)</span></label>
+        <label class="home-filter-pill" for="proj-community">Community <span class="home-filter-count">(2)</span></label>
+      </div>
+
       <div class="cards">
-        <article class="card">
+        <article class="card" data-category="security">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/axiom/assets/axiom-silver-shield.webp" alt="" width="28" height="28">
@@ -190,7 +218,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="tools">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/desktop/assets/icon.svg" alt="" width="28" height="28">
@@ -217,7 +245,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="ai">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/graph/assets/app-icon.png" alt="" width="28" height="28">
@@ -244,7 +272,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="security">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/veritytrail/assets/veritytrail-mark.svg" alt="" width="28" height="28">
@@ -265,7 +293,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="community">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/sidekick/assets/icon.svg" alt="" width="28" height="28">
@@ -294,7 +322,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="ai">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/wiki/assets/icon.svg" alt="" width="28" height="28">
@@ -323,7 +351,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="security">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/verifier/assets/verifier-mark.jpg" alt="" width="28" height="28">
@@ -352,7 +380,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="tools">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <img src="/membridge/assets/membridge-mark.svg" alt="" width="28" height="28">
@@ -377,7 +405,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="ai">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="#cad0d7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true" focusable="false">
@@ -405,7 +433,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-category="community">
           <div class="card-top">
             <span class="card-logo" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="#cad0d7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true" focusable="false">
@@ -484,7 +512,43 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
               </span>
               <div>
-                <p class="milestone-tag"><a href="/axiom/">Axiom</a> &middot; Development build</p>
+                <p class="milestone-tag"><a href="/sidekick/">DKG Sidekick</a> <span class="milestone-pill">v1.2.0</span></p>
+                <p class="milestone-copy">Public Windows desktop release for personal working memory, encrypted team groups, and MCP handoffs.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <span class="milestone-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
+              </span>
+              <div>
+                <p class="milestone-tag"><a href="/wiki/">OpenDKG Workspace</a> <span class="milestone-pill">Installers</span></p>
+                <p class="milestone-copy">Local-first AI wiki, 11-tool MCP hub, and visual DKG V10 graph with one-shot local and Docker setup.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <span class="milestone-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
+              </span>
+              <div>
+                <p class="milestone-tag"><a href="/verifier/">Evidence Verifier</a> <span class="milestone-pill">Preview 0.1.0</span></p>
+                <p class="milestone-copy">Zero-node, zero-upload DKG V10 content verifier available in the browser, CLI, and Web Component.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <span class="milestone-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
+              </span>
+              <div>
+                <p class="milestone-tag"><a href="/membridge/">membridge</a> <span class="milestone-pill">v0.1.0-demo</span></p>
+                <p class="milestone-copy">Encrypted local SQLite3MC memory daemon, signed rule snapshots, 5-tool MCP adapter, and DKG V10 bridge.</p>
+              </div>
+            </li>
+            <li class="milestone">
+              <span class="milestone-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
+              </span>
+              <div>
+                <p class="milestone-tag"><a href="/axiom/">Axiom</a> <span class="milestone-pill">Dev build</span></p>
                 <p class="milestone-copy">Windows x64 is a development build pending clean-machine QA. Ubuntu 24.04 amd64 and Intel macOS are previews. Not audited or production-ready.</p>
               </div>
             </li>
@@ -493,17 +557,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
               </span>
               <div>
-                <p class="milestone-tag"><a href="https://dkgswarm.com/" rel="noopener">DKG Swarm</a></p>
-                <p class="milestone-copy">Shared, source-linked memory for MCP assistants.</p>
-              </div>
-            </li>
-            <li class="milestone">
-              <span class="milestone-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8 12.4 2.7 2.7 5.3-5.6"/></svg>
-              </span>
-              <div>
-                <p class="milestone-tag"><a href="https://tracabot.com/" rel="noopener">TRACaBot</a></p>
-                <p class="milestone-copy">Telegram scam checks that keep evidence for review.</p>
+                <p class="milestone-tag"><a href="https://dkgswarm.com/" rel="noopener">DKG Swarm</a> &amp; <a href="https://tracabot.com/" rel="noopener">TRACaBot</a></p>
+                <p class="milestone-copy">Shared, source-linked memory for MCP assistants and Telegram scam checks that keep evidence for review.</p>
               </div>
             </li>
           </ul>
@@ -524,7 +579,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
               </span>
               <div>
-                <p class="milestone-tag"><a href="/desktop/">OpenDKG Desktop</a> &middot; Active development</p>
+                <p class="milestone-tag"><a href="/desktop/">OpenDKG Desktop</a> <span class="milestone-pill">Active development</span></p>
                 <p class="milestone-copy">Local AI gateway and three-layer agent memory. Source and builds are not public yet.</p>
               </div>
             </li>
@@ -533,7 +588,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
               </span>
               <div>
-                <p class="milestone-tag"><a href="/graph/">DKG Graph Local</a> &middot; Active development</p>
+                <p class="milestone-tag"><a href="/graph/">DKG Graph Local</a> <span class="milestone-pill">Active development</span></p>
                 <p class="milestone-copy">Windows x64 first (build not public yet). macOS and Linux desktop packages are planned for v1.0.0; source is not public yet.</p>
               </div>
             </li>
@@ -542,7 +597,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
               </span>
               <div>
-                <p class="milestone-tag"><a href="/veritytrail/">VerityTrail</a> &middot; Active development</p>
+                <p class="milestone-tag"><a href="/veritytrail/">VerityTrail</a> <span class="milestone-pill">Active development</span></p>
                 <p class="milestone-copy">Release-candidate hardening is in progress; source and builds are not public yet.</p>
               </div>
             </li>
@@ -551,8 +606,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
               </span>
               <div>
-                <p class="milestone-tag">Axiom &middot; Release checks</p>
-                <p class="milestone-copy">Clean-machine QA has to close before any stable label. Until then, Windows x64 stays a development build.</p>
+                <p class="milestone-tag">Axiom &middot; Thin Guard &amp; Release checks</p>
+                <p class="milestone-copy">Clean-machine QA has to close before any stable label, alongside lightweight Rust guard and SignPath Windows signing.</p>
               </div>
             </li>
           </ul>
@@ -573,8 +628,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 12h.01"/></svg>
               </span>
               <div>
-                <p class="milestone-tag">Shared documentation</p>
-                <p class="milestone-copy">Cross-project developer guides that explain how the tools fit together without hiding each project&#39;s limits.</p>
+                <p class="milestone-tag">Stateless community publish relay</p>
+                <p class="milestone-copy">Opt-in gateway so lightweight desktop apps using membridge can contribute vetted findings without local RocksDB growth.</p>
               </div>
             </li>
             <li class="milestone">
@@ -582,8 +637,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 12h.01"/></svg>
               </span>
               <div>
-                <p class="milestone-tag">Community contributions</p>
-                <p class="milestone-copy">More maintainer-reviewed connectors and integrations from contributors, kept under the same public review.</p>
+                <p class="milestone-tag">Shared cross-project developer docs</p>
+                <p class="milestone-copy">Integration blueprints showing how Axiom, membridge, Evidence Verifier, and Workspace compose without hiding each tool&#39;s limits.</p>
               </div>
             </li>
             <li class="milestone">
@@ -591,8 +646,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 12h.01"/></svg>
               </span>
               <div>
-                <p class="milestone-tag">Clearer status reporting</p>
-                <p class="milestone-copy">A single place that tracks public status and claim evidence across every project.</p>
+                <p class="milestone-tag">Community connectors &amp; status tracking</p>
+                <p class="milestone-copy">More maintainer-reviewed connectors and a single place that tracks public status and claim evidence across every project.</p>
               </div>
             </li>
           </ul>
