@@ -458,3 +458,43 @@ html, body {
   aspect-ratio: 16 / 9;
   background: #080c16;
 }
+
+/* 2x2 Live DKG v10 Node Verification gallery */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.proof-card {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(124, 92, 255, 0.28);
+  background: rgba(14, 18, 32, 0.88);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+.proof-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.proof-card figcaption {
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft, #c6cee2);
+}
+
+.proof-card figcaption strong {
+  color: var(--ink, #f5f7ff);
+}
+
+@media (max-width: 820px) {
+  .proof-grid {
+    grid-template-columns: 1fr;
+  }
+}
