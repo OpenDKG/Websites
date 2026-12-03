@@ -1,0 +1,323 @@
+<!doctype html>
+<!-- Source: OpenDKG/membridge. Served at https://opendkg.org/membridge/ via the opendkg.org Pages build. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080C12">
+  <meta name="description" content="membridge is a local-first encrypted memory daemon and 5-call OriginTrail DKG V10 bridge in Rust. Embed encrypted SQLite + FTS5 memory, Ed25519 signed snapshots, and crash-safe DKG V10 publishing into desktop apps and AI agents with zero local Oxigraph or RocksDB bloat.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="membridge — Local-First Encrypted Memory Daemon &amp; DKG V10 Bridge">
+  <meta property="og:description" content="Embed encrypted local memory, 0-second Ed25519-signed snapshots, and a 5-call OriginTrail DKG V10 bridge into desktop software and AI agents.">
+  <meta property="og:image" content="https://opendkg.org/membridge/assets/membridge-banner.svg">
+  <link rel="canonical" href="https://opendkg.org/membridge/">
+  <meta property="og:url" content="https://opendkg.org/membridge/">
+  <title>membridge — Local-First Encrypted Memory &amp; DKG V10 Bridge</title>
+  <link rel="icon" type="image/svg+xml" href="assets/membridge-mark.svg">
+  <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/titanium.css">
+  <link rel="stylesheet" href="assets/refinements.css">
+  <link rel="stylesheet" href="assets/silver-home.css">
+  <link rel="stylesheet" href="assets/silver-effects.css">
+  <link rel="stylesheet" href="assets/nav-donate.css">
+  <link rel="stylesheet" href="assets/privacy-notice.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/privacy-notice.js" defer></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link brand-lockup" href="#top" aria-label="membridge — back to top">
+          <img src="assets/membridge-mark.svg" width="30" height="30" alt="">
+          <span class="brand-lockup-name">membridge</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#architecture">Architecture</a>
+          <a href="#contract">5-Call API</a>
+          <a href="#integrate">Integrate</a>
+          <a href="#security">Security</a>
+          <a href="#open-source">Open source</a>
+          <a class="nav-donate" href="https://opendkg.org/donate/"><img src="assets/icons/ethereum.png" alt="" width="9" height="15">Donate</a>
+          <a class="nav-opendkg" href="https://opendkg.org/">OpenDKG</a>
+        </nav>
+        <a class="nav-cta" href="#integrate">Integrate Now <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="#architecture">Architecture</a>
+        <a href="#contract">5-Call API</a>
+        <a href="#integrate">Integrate</a>
+        <a href="#security">Security</a>
+        <a href="#open-source">Open source</a>
+        <a class="nav-donate" href="https://opendkg.org/donate/"><img src="assets/icons/ethereum.png" alt="" width="9" height="15">Donate</a>
+        <a class="nav-opendkg" href="https://opendkg.org/">OpenDKG</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-marker"></span> ENTERPRISE LOCAL-FIRST MEMORY INFRASTRUCTURE</div>
+          <h1 id="hero-title">Encrypted local memory.<br><em>5-call DKG V10 bridge.</em></h1>
+          <p class="hero-intro">Embed encrypted SQLite + FTS5 working memory, 0-second Ed25519-signed rule snapshots, and crash-safe OriginTrail DKG V10 publishing into any desktop application or AI agent — with zero local Node.js, zero Oxigraph/RocksDB bloat, and sub-500ms cold start.</p>
+          <div class="hero-actions">
+            <a href="#integrate" class="button button-primary">Integration Guide <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a href="https://github.com/OpenDKG/membridge" class="text-link" rel="noopener">View source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="platform-line"><span class="platform-dash"></span> Single Rust binary <strong>membridged</strong><span class="dot">·</span><strong>TypeScript &amp; Python SDKs</strong><span class="dot">·</span><strong>5-tool MCP stdio</strong></div>
+        </div>
+        <div class="hero-visual" aria-label="membridged runtime and five-call contract overview">
+          <img class="hero-shield" src="assets/membridge-mark.svg" width="240" height="240" alt="" aria-hidden="true">
+          <div class="dashboard-frame">
+            <img src="assets/membridge-hero.svg" width="1280" height="800" alt="membridged daemon status, five-call TypeScript SDK example, and crash-safe DKG V10 outbox state machine" loading="eager" fetchpriority="high">
+          </div>
+          <div class="visual-caption"><span class="caption-pulse"></span> Single-owner encrypted SQLite3MC <span class="caption-divider"></span> Live Base Sepolia UAL verified · v0.1.0-demo</div>
+        </div>
+      </section>
+
+      <div class="trust-strip" aria-label="Core engineering guarantees">
+        <div class="shell strip-inner">
+          <span>ZERO LOCAL ROCKSDB / OXIGRAPH</span>
+          <span>DPAPI &amp; ARGON2ID ENCRYPTION</span>
+          <span>ED25519 SIGNED SNAPSHOTS</span>
+          <span>134 / 134 AUTOMATED CHECKS</span>
+        </div>
+      </div>
+
+      <section class="section shell banner-showcase" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-label">HOW IT WORKS</div>
+        <div class="section-head">
+          <h2 id="architecture-title">Decouple local speed<br><span>from full-node sync.</span></h2>
+          <p>Embedding a full OriginTrail DKG V10 node inside a desktop product forces Node.js 22+, Oxigraph/RocksDB compaction growth, and a 30-minute initial sync. <code>membridged</code> keeps reads and local memory instant and encrypted on disk, while delegating optional sharing and on-chain publishing to a BYO node or remote relay.</p>
+        </div>
+        <div class="banner-frame">
+          <img src="assets/membridge-banner.svg" width="1400" height="420" alt="System topology showing Desktop apps, MCP stdio agents, and thin SDKs connecting over loopback HTTP to membridged, which manages encrypted SQLite3MC, Ed25519 snapshots, and an optional BYO DKG V10 node" loading="lazy">
+        </div>
+        <div class="pipeline-summary" aria-label="Five-stage lifecycle">
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">01 · REMEMBER</span>
+            <h3>Local Encrypted Write</h3>
+            <p>Writes directly to SQLite3MC (WAL + FTS5) with an RFC 8785 canonical SHA-256 content hash. Defaults to <code>visibility: "local"</code>.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">02 · FIND</span>
+            <h3>Escaped FTS5 + Rules</h3>
+            <p>Neutralizes all FTS5 operators by construction and optionally merges read-only verified rules from signed <code>.mbsnap</code> bundles.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">03 · SHARE</span>
+            <h3>Free SWM Uplift</h3>
+            <p>Explicitly promotes a local record to DKG V10 Shared Working Memory using a bare <code>contextGraphId</code> with policy pre-flight checks.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">04 · PUBLISH</span>
+            <h3>Crash-Safe VM Mint</h3>
+            <p>Persists each remote step (<code>create -&gt; write -&gt; finalize -&gt; share -&gt; publish</code>) and recovers UALs on restart without duplicate assets.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">05 · MAINTAIN</span>
+            <h3>Pull &amp; Prune</h3>
+            <p><code>snapshot pull</code> fetches signed bundles over HTTPS with an 8 MiB cap; <code>prune</code> drops old audit rows and runs <code>VACUUM</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="contract" aria-labelledby="contract-title">
+        <div class="section-label">MINIMAL SURFACE CONTRACT</div>
+        <div class="section-head">
+          <h2 id="contract-title">Five deterministic calls.<br><span>Zero 33-tool cognitive load.</span></h2>
+          <p>Both the HTTP-only SDKs and the <code>membridge-mcp</code> stdio adapter expose the exact same five-operation contract. Multiple apps — such as Axiom, Claude Code, and Cursor — share one encrypted daemon concurrently without SQLite lock conflicts.</p>
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>SDK Method</th>
+                <th>MCP Tool</th>
+                <th>HTTP Route</th>
+                <th>Behavior &amp; Offline Contract</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>remember(input)</code></td>
+                <td><code>memory_remember</code></td>
+                <td><code>POST /v1/remember</code></td>
+                <td>Writes local encrypted Working Memory (<code>&lt;10ms</code>, offline, free).</td>
+              </tr>
+              <tr>
+                <td><code>find(query)</code></td>
+                <td><code>memory_find</code></td>
+                <td><code>POST /v1/find</code></td>
+                <td>Parameterized SQLite + escaped FTS5 search; optional read-only snapshot merge + <code>rulesStatus</code>.</td>
+              </tr>
+              <tr>
+                <td><code>share(id, opts)</code></td>
+                <td><code>memory_share</code></td>
+                <td><code>POST /v1/share</code></td>
+                <td>Enqueues durable WM -&gt; SWM share (free on DKG V10; requires no ETH/TRAC).</td>
+              </tr>
+              <tr>
+                <td><code>publish(id, opts)</code></td>
+                <td><code>memory_publish</code></td>
+                <td><code>POST /v1/publish</code></td>
+                <td>Enqueues durable SWM -&gt; VM publish with <code>publishEpochs</code> and optional <code>expectedAccessPolicy</code> guard.</td>
+              </tr>
+              <tr>
+                <td><code>getJob(jobId)</code></td>
+                <td><code>memory_job</code></td>
+                <td><code>GET /v1/jobs/:id</code></td>
+                <td>Returns outbox stage, status (<code>queued | running | blocked | succeeded | failed</code>), and verified UAL.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section shell" id="integrate" aria-labelledby="integrate-title">
+        <div class="section-label">EMBED IN YOUR SOFTWARE</div>
+        <div class="section-head">
+          <h2 id="integrate-title">Drop into desktop apps,<br><span>agents, and services.</span></h2>
+          <p>Run <code>membridged</code> as a managed child process with a custom <code>--data-dir</code> off <code>C:</code>, read the current-user-only session token, and connect via TypeScript, Python, or MCP stdio.</p>
+        </div>
+
+        <div class="code-grid">
+          <div class="code-card">
+            <div class="code-card-head">1. Launch Managed Daemon <span>Windows / Linux</span></div>
+            <pre><code># Local-first mode (works offline, configurable data dir)
+membridged.exe serve `
+  --data-dir "D:\AppData\membridge" `
+  --port 47192
+
+# Optional BYO DKG V10 node or remote relay
+membridged.exe serve `
+  --data-dir "D:\AppData\membridge" `
+  --node-url "https://dkg-node.example" `
+  --node-token-file "D:\AppData\dkg.token"</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">2. TypeScript Thin Client <span>Zero native addons</span></div>
+            <pre><code>import { readFileSync } from "node:fs";
+import { createMembridgeClient } from "membridge-client";
+
+const token = readFileSync("D:\\AppData\\membridge\\session.token", "utf8").trim();
+const mem = createMembridgeClient({ baseUrl: "http://127.0.0.1:47192", token });
+
+const item = await mem.remember({
+  namespace: "axiom-workspace",
+  type: "finding",
+  title: "Policy violation blocked",
+  tags: ["security", "high"],
+  data: { ruleId: "BB-042" },
+});
+const res = await mem.find({ text: "policy violation", includeSnapshots: true });</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">3. MCP stdio Adapter <span>Claude Code / Cursor</span></div>
+            <pre><code>{
+  "mcpServers": {
+    "membridge": {
+      "command": "C:\\Program Files\\membridge\\membridge-mcp.exe",
+      "args": ["--base-url", "http://127.0.0.1:47192"]
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">4. Signed Snapshots &amp; Retention <span>HTTPS pull + VACUUM</span></div>
+            <pre><code># Pull, verify Ed25519 signature, check anti-rollback &amp; apply
+membridged.exe snapshot pull `
+  --url "https://rules.example/baseline.mbsnap" `
+  --keys "registry.json" `
+  --data-dir "D:\AppData\membridge"
+
+# Keep disk footprint flat: prune old audits/jobs + VACUUM
+membridged.exe prune --data-dir "D:\AppData\membridge" --retain-days 30</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="security" aria-labelledby="security-title">
+        <div class="section-label">SECURITY &amp; STORAGE INVARIANTS</div>
+        <div class="section-head">
+          <h2 id="security-title">Hardened for enterprise<br><span>desktop boundaries.</span></h2>
+          <p>Every trust boundary is enforced by construction — no unauthenticated localhost endpoints, no wildcard CORS, no silent plaintext fallback, and no locally fabricated UALs.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-badge">IPC HARDENING</span>
+            <h3>Loopback Host &amp; Bearer Guard</h3>
+            <p>Binds strictly to <code>127.0.0.1</code> with an exact <code>Host</code> check, constant-time 256-bit per-session Bearer verification, and explicit Electron <code>Origin: null</code> allowance only after token auth succeeds.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">AT-REST ENCRYPTION</span>
+            <h3>SQLite3MC + OS Keystore</h3>
+            <p>Encrypts Working Memory with SQLite3 Multiple Ciphers in WAL mode. Master keys are wrapped via Windows DPAPI (with current-user DACL) or Linux Secret Service / Argon2id passphrase, plus explicit offline recovery export.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">SNAPSHOT INTEGRITY</span>
+            <h3>Ed25519 &amp; Anti-Rollback</h3>
+            <p>Signed baseline and delta bundles require a pinned curator key registry supporting rotation and revocation, monotonic version enforcement, 8 MiB / 32 MiB decompression caps, and atomic transaction swap.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">PRIVACY GUARD</span>
+            <h3>Context Graph Policy Pre-Flight</h3>
+            <p><code>published</code> never implies public access. Optional <code>expectedAccessPolicy: "private"</code> queries target Context Graph metadata on the V10 node and aborts before upload on any mismatch.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">CRASH SAFETY</span>
+            <h3>Idempotent Resumable Outbox</h3>
+            <p>Payloads are frozen as JSON-LD at enqueue time. Each remote step persists its handle before advancing, and HTTP 409 conflicts on retry recover the minted UAL from node history instead of minting duplicates.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">ZERO BLOAT</span>
+            <h3>Bounded Local Footprint</h3>
+            <p>Zero local Oxigraph or RocksDB compaction growth on laptops. Superseded snapshot records are pruned atomically on update, and <code>membridged prune</code> compacts old audit and terminal job history.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="open-source" aria-labelledby="oss-title">
+        <div class="cta-band">
+          <div>
+            <div class="section-label">OPEN SOURCE · MIT LICENSE</div>
+            <h2 id="oss-title">Ready to embed in your desktop app or agent stack.</h2>
+            <p>Independent client for the OriginTrail DKG V10 public HTTP API. Zero telemetry, reproducible Windows 11 MSVC &amp; Linux builds, and 134 automated Rust, TypeScript, MCP, and Python verification checks.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-primary" href="https://github.com/OpenDKG/membridge" rel="noopener">GitHub Repository <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a class="button button-secondary" href="https://opendkg.org/apps/">All OpenDKG Apps</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="brand-lockup" href="#top" aria-label="membridge — back to top">
+            <img src="assets/membridge-mark.svg" width="28" height="28" alt="">
+            <span class="brand-lockup-name">membridge</span>
+          </a>
+          <p>Local-first encrypted memory daemon and 5-call OriginTrail DKG V10 bridge. Independent open-source project under the MIT License.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://opendkg.org/">OpenDKG</a>
+          <a href="https://opendkg.org/apps/">Apps</a>
+          <a href="https://opendkg.org/privacy/">Privacy</a>
+          <a href="https://opendkg.org/donate/">Donate</a>
+          <a href="https://github.com/OpenDKG/membridge" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
