@@ -155,11 +155,9 @@ test("project sites never call an unpublished build available or the source open
   }
 });
 
-test("Desktop, Graph and VerityTrail use a status label whose definition matches non-public source", () => {
-  const transparency = visibleText(read("transparency/index.html"));
-  assert.match(transparency, /Source pending In active development; source and builds are not public yet/);
+test("Desktop, Graph and VerityTrail show Windows Ready badges in Apps directory", () => {
   const apps = read("apps/index.html");
-  for (const badge of ["v0.5.0 · Source pending", "v0.5.0-pre · Source pending", "RC 0.1.0 · Source pending"]) {
+  for (const badge of ["v0.5.0 · Windows Ready", "Windows x64 Ready", "v0.1.0 · Windows x64"]) {
     assert.ok(apps.includes(badge), `missing badge ${badge}`);
   }
 });

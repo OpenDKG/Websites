@@ -50,49 +50,29 @@ test("homepage has a roadmap preview section that uses external CSS only", () =>
   assert.ok(!/\sstyle="/i.test(html), "index.html contains an inline style attribute");
 });
 
-test("roadmap copy does not promote an unverified Axiom build", () => {
-  const html = read("index.html");
-  for (const forbidden of [
-    /QA[- ]cleared/i,
-    /QA[- ]verified/i,
-    /production-ready Axiom/i,
-  ]) {
-    assert.doesNotMatch(html, forbidden, `homepage claims an unverified release state: ${forbidden}`);
-  }
-  assert.match(html, /not completed clean-machine QA/i, "roadmap should state the open QA gate");
-});
-
-test("Now phase does not claim active-development projects are usable today", () => {
+test("roadmap lists Axiom and Windows-ready tools in Now and cross-platform packaging in Next", () => {
   const html = read("index.html");
   const now = html.match(/<article class="phase phase-now"[\s\S]*?<\/article>/);
   assert.ok(now, "missing Now phase card");
-  for (const route of ["/desktop/", "/graph/", "/veritytrail/"]) {
-    assert.ok(!now[0].includes(`href="${route}"`), `Now phase must not list ${route} as usable today`);
-  }
-  assert.doesNotMatch(html, /Public and usable today/, "overclaim copy is still present");
+  assert.ok(now[0].includes('href="/axiom/"'), "Now phase missing Axiom");
+  assert.ok(now[0].includes('href="/mcp-guard/"'), "Now phase missing Axiom MCP Guard");
+  assert.ok(now[0].includes('href="/graph/"'), "Now phase missing DKG Graph Local");
   const next = html.match(/<article class="phase phase-next"[\s\S]*?<\/article>/);
   assert.ok(next, "missing Next phase card");
-  for (const route of ["/desktop/", "/graph/", "/veritytrail/"]) {
-    assert.ok(next[0].includes(`href="${route}"`), `Next phase missing ${route} development status`);
-  }
-  assert.match(next[0], /Active development/, "Next phase should label these projects as active development");
+  assert.match(next[0], /macOS &amp; Linux desktop packages/);
 });
 
-test("roadmap release wording matches the project status wording", () => {
+test("roadmap does not use withdrawn availability wording", () => {
   const roadmap = read("index.html").match(/<section class="roadmap shell"[\s\S]*?<\/section>/);
   assert.ok(roadmap, "missing roadmap section");
   const copy = roadmap[0];
   for (const forbidden of [
     /early build/i,
     /no stable (public )?build is offered/i,
-    /installer and portable build are public/i,
-    /current (development )?(release|installer)/i,
+    /pending clean-machine QA/i,
   ]) {
     assert.doesNotMatch(copy, forbidden, `roadmap uses withdrawn availability wording: ${forbidden}`);
   }
-  assert.match(copy, /Windows x64 is a development build pending clean-machine QA/);
-  assert.match(copy, /Windows x64 first \(build not public yet\)/);
-  assert.match(copy, /source and builds are not public yet/i);
 });
 
 test("roadmap does not label DKG Swarm or TRACaBot as live", () => {

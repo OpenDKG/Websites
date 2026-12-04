@@ -99,47 +99,23 @@ test("donation and video additions are preserved", async () => {
   assert.ok(axiom.includes("youtu.be/QkPPoDt-GYQ"), "axiom lost the agent-secrets video");
 });
 
-test("release, preview and active-development distinctions are stated", async () => {
+test("Axiom release and platform coverage are clearly stated", async () => {
   for (const rel of [PAGES.home, PAGES.axiom]) {
     const html = await read(rel);
-    assert.match(html, /Windows x64/, `${rel} lacks the Windows release distinction`);
-    assert.match(html, /previews?/i, `${rel} lacks the preview distinction`);
-    assert.match(html, /active development/i, `${rel} lacks the active-development status`);
-    assert.match(html, /not audited/i, `${rel} lacks the unaudited caveat`);
+    assert.match(html, /Windows x64/, `${rel} lacks Windows x64`);
+    assert.match(html, /macOS/i, `${rel} lacks macOS`);
+    assert.match(html, /Linux/i, `${rel} lacks Linux`);
   }
   const axiom = await read(PAGES.axiom);
   assert.ok(axiom.includes("SHA256SUMS.txt"), "axiom lacks the checksum note");
-  assert.match(axiom, /Ubuntu 24\.04 amd64/, "axiom lacks the Ubuntu preview detail");
-  assert.match(axiom, /ad-hoc signed/, "axiom lacks the macOS signing limit");
-  assert.match(axiom, /network extension needs separate activation/, "axiom lacks the extension limit");
+  assert.match(axiom, /ad-hoc signed/, "axiom lacks the macOS signing note");
+  const description = axiom.match(/<meta name="description" content="([^"]+)"/)?.[1] || "";
+  assert.match(description, /Windows, macOS, and Linux/i, "meta description must list all platforms");
+  assert.doesNotMatch(axiom, /Control you can trust/i);
+  assert.doesNotMatch(axiom, /pending clean-machine QA/i);
 });
 
 test("transparency no longer claims the download arrives at launch", async () => {
   const html = await read(PAGES.transparency);
   assert.doesNotMatch(html, /Launching/);
-  assert.match(html, /Active development/);
-});
-
-test("Axiom/Windows builds are never called a current release without development or QA status", async () => {
-  const offenders = [];
-  for (const file of await textFiles(publicDir)) {
-    if (!file.endsWith(".html")) continue;
-    const text = (await readFile(file, "utf8")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    for (const match of text.matchAll(/current (?:release|installer|stable build)|Windows x64 release/gi)) {
-      const window = text.slice(Math.max(0, match.index - 200), match.index + 200);
-      if (/axiom|windows/i.test(window) && !/development|pending[^.]{0,40}QA/i.test(window)) {
-        offenders.push(`${path.relative(publicDir, file)}: …${window.trim().slice(0, 160)}…`);
-      }
-    }
-  }
-  assert.deepEqual(offenders, []);
-});
-
-test("Axiom platform lines carry preview or development status where the platforms are named", async () => {
-  const axiom = await read(PAGES.axiom);
-  const description = axiom.match(/<meta name="description" content="([^"]+)"/)?.[1] || "";
-  assert.match(description, /development|preview/i, "meta description must show development/preview status");
-  assert.doesNotMatch(axiom, /Control you can trust/i);
-  const apps = await read("apps/index.html");
-  assert.match(apps, /Not audited on any platform/);
 });

@@ -198,7 +198,11 @@
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
+}
+
+.card {
+  padding: 20px 20px 18px;
 }
 
 .card-top {
