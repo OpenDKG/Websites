@@ -8,8 +8,15 @@ body{background:var(--bg)}
 .hero h1{font-weight:600;letter-spacing:-.048em}
 .hero h1 em{color:#a8adb5}
 .hero-shield{opacity:.17}
-.dashboard-frame img{aspect-ratio:auto;object-fit:contain}
-.dashboard-frame{border-color:#555b64;border-radius:5px}
+.dashboard-frame img{aspect-ratio:auto;object-fit:contain;display:block;width:100%;height:auto}
+.dashboard-frame a{display:block;cursor:zoom-in}
+.dashboard-frame{border-color:rgba(148,163,184,.34);border-radius:14px;overflow:hidden;box-shadow:0 36px 90px rgba(0,0,0,.68),0 0 48px rgba(56,189,248,.14)}
+.home-page .hero{grid-template-columns:1fr;min-height:auto;gap:42px;padding-block:64px 52px;justify-items:center}
+.home-page .hero-copy{max-width:780px;text-align:center;margin-inline:auto;display:flex;flex-direction:column;align-items:center}
+.home-page .hero-intro{max-width:640px;margin-inline:auto}
+.home-page .hero-actions,.home-page .platform-line{justify-content:center}
+.home-page .hero-visual{width:100%;max-width:1180px;margin-inline:auto}
+.home-page .hero-shield{opacity:.12;top:-90px;right:-20px}
 .threat-panel,.step,.platform-card,.reporting,.community-brand,.download-box{border-color:#3d4148;border-radius:4px}
 .threat-panel:hover,.platform-card:hover{border-color:#7b838e}
 .section-head{column-gap:52px}
