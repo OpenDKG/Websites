@@ -1,4 +1,4 @@
-/* DKG Sidekick — Axiom-aligned graphite & satin titanium design system (OpenDKG). */
+/* DKG Sidekick — Quiet Obsidian & Frosted Glass design system (OpenDKG). */
 @font-face {
   font-family: "Manrope";
   src: url("fonts/Manrope-var.ttf") format("truetype");
@@ -16,22 +16,22 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0b0e17;
-  --paper: #0f1320;
-  --surface: #151a2b;
-  --border: rgba(167, 139, 250, 0.16);
-  --border-strong: rgba(167, 139, 250, 0.28);
-  --white: #f4f6fc;
-  --soft: #c4cbe0;
-  --muted: #8e98b5;
-  --accent: #a78bfa;
-  --accent-strong: #8b5cf6;
-  --mint: #2dd4bf;
-  --violet: #a78bfa;
-  --titanium-panel: linear-gradient(148deg, rgba(28, 33, 56, 0.86), rgba(14, 18, 31, 0.96) 74%);
-  --titanium-button: linear-gradient(145deg, #ddd6fe, #a78bfa 58%, #2dd4bf 125%);
-  --window-shadow: 0 28px 64px rgb(4 6 14 / 62%), 0 0 42px rgba(139, 92, 246, 0.14);
-  --cut: 8px;
+  --bg: #090a0d;
+  --paper: #0e1015;
+  --surface: #14171e;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --white: #f3f4f6;
+  --soft: #cbd5e1;
+  --muted: #8b95a7;
+  --accent: #f3f4f6;
+  --accent-strong: #ffffff;
+  --mint: #34d399;
+  --violet: #cbd5e1;
+  --titanium-panel: linear-gradient(155deg, #171a22, #111318 76%);
+  --titanium-button: linear-gradient(145deg, #ffffff, #e5e7eb 100%);
+  --window-shadow: 0 32px 84px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --cut: 10px;
   --container: 1240px;
 }
 
@@ -41,14 +41,14 @@ body {
   margin: 0;
   overflow-x: clip;
   background:
-    radial-gradient(ellipse 760px 520px at 88% 8%, rgba(139, 92, 246, 0.17), transparent 72%),
-    radial-gradient(ellipse 620px 440px at 14% 16%, rgba(45, 212, 191, 0.10), transparent 72%),
+    radial-gradient(ellipse 720px 460px at 84% 6%, rgba(255, 255, 255, 0.04), transparent 72%),
+    radial-gradient(ellipse 560px 400px at 14% 18%, rgba(52, 211, 153, 0.045), transparent 72%),
     var(--bg);
   color: var(--white);
   font: 400 15.5px/1.72 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(167, 139, 250, 0.35); color: #ffffff; }
+::selection { background: rgba(243, 244, 246, 0.24); color: #ffffff; }
 a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
 button { font: inherit; }
@@ -70,10 +70,10 @@ button { font: inherit; }
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 80;
-  background: rgb(11 14 23 / 90%);
+  background: rgb(9 10 13 / 88%);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 .nav-bar {
   height: 76px;
@@ -117,12 +117,12 @@ button { font: inherit; }
 .nav-cta {
   display: inline-flex; align-items: center; gap: 10px;
   white-space: nowrap; text-decoration: none;
-  font-weight: 750; font-size: 12.5px; color: #ede9fe;
-  border: 1px solid rgba(167, 139, 250, 0.42); border-radius: 5px;
-  padding: 10px 15px; background: rgba(139, 92, 246, 0.14);
-  transition: background .2s, border-color .2s;
+  font-weight: 700; font-size: 12.5px; color: #0b0d12;
+  border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 10px;
+  padding: 9px 15px; background: #f3f4f6;
+  transition: background .2s, border-color .2s, transform .18s;
 }
-.nav-cta:hover { background: rgba(139, 92, 246, 0.26); border-color: rgba(196, 181, 253, 0.7); }
+.nav-cta:hover { background: #ffffff; border-color: #ffffff; transform: translateY(-1px); }
 .link-arrow { width: 15px; height: 15px; flex-shrink: 0; }
 
 .menu-toggle {
@@ -147,7 +147,7 @@ h1, h2, h3, h4 {
   letter-spacing: -.04em;
 }
 .eyebrow, .section-label {
-  color: #b4a5f8;
+  color: #cbd5e1;
   font-size: 10.5px;
   letter-spacing: .16em;
   font-weight: 800;
