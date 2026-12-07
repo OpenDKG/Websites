@@ -1,22 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bg" x1="128" y1="96" x2="896" y2="928" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#161f29"/>
-      <stop offset="100%" stop-color="#0b0f14"/>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b2432"/>
+      <stop offset="50%" stop-color="#0d131d"/>
+      <stop offset="100%" stop-color="#06090f"/>
     </linearGradient>
-    <linearGradient id="prism" x1="256" y1="224" x2="768" y2="800" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#5eead4"/>
-      <stop offset="55%" stop-color="#14b8a6"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+    <linearGradient id="topArm" x1="26" y1="12" x2="38" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="leftArm" x1="13" y1="36" x2="31" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="rightArm" x1="51" y1="36" x2="33" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="core" x1="25" y1="26" x2="39" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
     </linearGradient>
   </defs>
-  <rect x="24" y="24" width="976" height="976" rx="236" fill="url(#bg)" stroke="#273545" stroke-width="20"/>
-  <polygon points="512,188 784,348 784,676 512,836 240,676 240,348" fill="rgba(20,184,166,0.08)" stroke="url(#prism)" stroke-width="34" stroke-linejoin="round"/>
-  <path d="M512 296L312 648H712L512 296Z" stroke="#f1f5f9" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M512 296V528M312 648L512 528M712 648L512 528" stroke="#5eead4" stroke-width="26" stroke-linecap="round"/>
-  <circle cx="512" cy="296" r="52" fill="#f8fafc"/>
-  <circle cx="312" cy="648" r="52" fill="#f8fafc"/>
-  <circle cx="712" cy="648" r="52" fill="#f8fafc"/>
-  <circle cx="512" cy="528" r="68" fill="#0b0f14" stroke="#38bdf8" stroke-width="30"/>
-  <circle cx="512" cy="528" r="28" fill="#5eead4"/>
+  <rect x="2" y="2" width="60" height="60" rx="15.5" fill="url(#bg)" stroke="#334155" stroke-width="1.6"/>
+  <polygon points="32,12 38,16 38,29 32,25 26,29 26,16" fill="url(#topArm)" stroke="#bae6fd" stroke-opacity="0.7" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="26,31 32,39 20,46 14,42 14,36" fill="url(#leftArm)" stroke="#7dd3fc" stroke-opacity="0.68" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="38,31 50,36 50,42 44,46 32,39" fill="url(#rightArm)" stroke="#5eead4" stroke-opacity="0.7" stroke-width="1.1" stroke-linejoin="round"/>
+  <polygon points="32,24.5 39.5,29 32,33.5 24.5,29" fill="#bae6fd"/>
+  <polygon points="24.5,29 32,33.5 32,42 24.5,37.5" fill="#0284c7"/>
+  <polygon points="39.5,29 39.5,37.5 32,42 32,33.5" fill="url(#core)"/>
+  <polygon points="32,24.5 39.5,29 39.5,37.5 32,42 24.5,37.5 24.5,29" stroke="#e0f2fe" stroke-opacity="0.85" stroke-width="1.1" stroke-linejoin="round"/>
 </svg>
