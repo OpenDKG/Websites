@@ -4,7 +4,7 @@
       src: "assets/screenshots/sidekick-expanded.png",
       alt: "DKG Sidekick expanded desktop workspace with calm dark themes, color-coded left tools rail, Pocket Bot mascot, and auto-expanding composer",
       label: "DKG SIDEKICK — CALM THEMES & FULL SIDEBAR",
-      badge: "7 THEMES · v1.5.1",
+      badge: "7 THEMES · v1.5.2",
       eyebrow: "MODE 01 · FULL PANEL & EDGE SIDEBAR",
       heading: "Notes, Stickies, Plans, Groups & AI Handoffs in 7 tactile themes.",
       desc: "Switch effortlessly between Warm Paper, Mineral Marble, Brushed Platinum, Frosted Fluid Glass, Quiet Obsidian, Smoked Titanium, and Warm Espresso. Expand to a full-height top-to-taskbar sidebar with zero visual glare.",
