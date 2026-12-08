@@ -2,19 +2,24 @@
 
 .services-home {
   border-top: 1px solid var(--border);
+  padding-block: 68px;
+}
+
+.services-home .section-head {
+  margin-bottom: 28px;
 }
 
 .services-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 
 .pillar-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 26px 24px 24px;
+  gap: 10px;
+  padding: 20px 20px 18px;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--panel);
@@ -111,14 +116,14 @@
 
 /* 4-step compact strip */
 .process-strip {
-  margin-top: 26px;
+  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .process-step {
-  padding: 18px 18px 16px;
+  padding: 14px 15px 13px;
   border: 1px solid var(--border);
   border-radius: 7px;
   background: #14171b;
@@ -129,7 +134,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .process-num {
@@ -152,20 +157,20 @@
 }
 
 .process-step h3 {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--white);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .process-step p {
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 
 .services-home-bar {
-  margin-top: 26px;
-  padding: 20px 24px;
+  margin-top: 18px;
+  padding: 15px 20px;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: #14171c;
@@ -173,7 +178,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px 28px;
+  gap: 14px 22px;
 }
 
 .pay-pills {
@@ -204,18 +209,30 @@
 }
 
 /* ============================================================
-   /services/ subpage components
+   /services/ subpage components (compact rhythm)
    ============================================================ */
+
+.svc-page .page-hero {
+  padding-block: 52px 36px;
+}
+
+.svc-page .section {
+  padding-block: 52px;
+}
+
+.svc-page .section-head {
+  margin-bottom: 28px;
+}
 
 .svc-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
   align-items: end;
-  gap: 36px 52px;
+  gap: 28px 44px;
 }
 
 .svc-hero-card {
-  padding: 24px 26px;
+  padding: 20px 22px;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--panel);
@@ -359,14 +376,14 @@
 .svc-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 
 .svc-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 26px 24px 22px;
+  gap: 11px;
+  padding: 20px 20px 18px;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--panel);
@@ -465,11 +482,11 @@
 .lifecycle-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 18px;
 }
 
 .lifecycle-card {
-  padding: 28px 26px;
+  padding: 22px 22px;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--panel);
@@ -529,13 +546,13 @@
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .price-card {
   display: flex;
   flex-direction: column;
-  padding: 24px 22px;
+  padding: 20px 19px;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--panel);
@@ -544,6 +561,11 @@
 .price-card--featured {
   border-color: rgb(94 234 212 / 46%);
   background: linear-gradient(155deg, #212c30, #161a1f 74%);
+}
+
+.price-card--security {
+  border-color: rgb(251 191 36 / 44%);
+  background: linear-gradient(155deg, #2a261d, #16181c 74%);
 }
 
 .price-tier {
@@ -556,6 +578,21 @@
 
 .price-card--featured .price-tier {
   color: #99f6e4;
+}
+
+.price-card--security .price-tier {
+  color: #fde68a;
+}
+
+.price-card--security .price-cta {
+  border-color: rgb(251 191 36 / 52%);
+  background: rgb(251 191 36 / 12%);
+  color: #fef3c7;
+}
+
+.price-card--security .price-cta:hover {
+  background: rgb(251 191 36 / 22%);
+  border-color: #fde68a;
 }
 
 .price-card h3 {

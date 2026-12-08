@@ -41,7 +41,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="svc-page">
     <section class="page-hero" aria-labelledby="services-hero-title">
       <div class="shell svc-hero-grid">
         <div>
@@ -208,9 +208,8 @@
             <p>Design and build verifiable knowledge systems on OriginTrail DKG V10, turning unstructured documents and databases into source-cited Knowledge Assets and Context Graphs.</p>
             <ul class="svc-list">
               <li>PDF / database to Knowledge Asset &amp; Context Graph pipelines</li>
-              <li>OT-RFC-27 Neuro-Symbolic Marketplace &amp; relayer integrations</li>
-              <li>Zero-gas Working Memory (WM / SWM) &amp; Oxigraph/RDF engines</li>
-              <li>Custom DKG nodes, verifiers, and light-client bridges</li>
+              <li>OT-RFC-27 Marketplace &amp; relayer integrations</li>
+              <li>Zero-gas Working Memory (WM / SWM) &amp; Oxigraph engines</li>
             </ul>
             <p class="svc-proof">Shipped proof: <a href="/graph/">DKG Graph Local</a>, <a href="/desktop/">OpenDKG Desktop</a>, <a href="/verifier/">Evidence Verifier</a>, <a href="/membridge/">membridge</a>.</p>
           </article>
@@ -229,30 +228,28 @@
             <ul class="svc-list">
               <li>Custom Telegram, Discord, Slack, and web operations bots</li>
               <li>Model Context Protocol (MCP) servers &amp; private AI gateways</li>
-              <li>n8n workflow automation &amp; CRM/ERP/knowledge-base connectors</li>
-              <li>Local LLM deployments (Ollama/vLLM) with secret redaction</li>
+              <li>n8n automation, CRM/docs connectors &amp; local LLMs</li>
             </ul>
             <p class="svc-proof">Shipped proof: <a href="/n8n/">DKG for n8n</a>, <a href="/sidekick/">DKG Sidekick</a>, <a href="/wiki/">OpenDKG Workspace</a>, <a href="https://tracabot.com/" rel="noopener">TRACaBot</a>.</p>
           </article>
 
-          <article class="svc-card">
+          <article class="svc-card" id="cybersecurity">
             <div class="svc-card-head">
               <span class="svc-icon svc-icon--amber" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.6 3 8.3 7 9.5 4-1.2 7-4.9 7-9.5V6l-7-3z"/><path d="m9 12 2 2 4.5-4.5"/></svg>
               </span>
               <div class="svc-card-meta">
-                <p class="svc-card-tag">03 · Assurance &amp; Crypto</p>
-                <h3>Security Audits &amp; Hardening</h3>
+                <p class="svc-card-tag">03 · Dedicated Security Practice</p>
+                <h3>Cybersecurity &amp; Pentesting</h3>
               </div>
             </div>
-            <p>Hands-on security reviews and defensive engineering for AI agents, smart contracts, desktop software, and cryptographic infrastructure before launch.</p>
+            <p>Dedicated offensive and defensive security engagements — scoped and priced separately from general product development.</p>
             <ul class="svc-list">
-              <li>Manual code &amp; pre-mainnet smart-contract / economic audits</li>
-              <li>AI agent &amp; MCP tool-execution security guardrails</li>
-              <li>Red-team pentesting, SAST/SBOM &amp; reproducible audit trails</li>
-              <li>Post-quantum (PQC) signing wrappers &amp; hybrid TLS 1.3 proxies</li>
+              <li>Web, API, desktop &amp; infrastructure penetration testing</li>
+              <li>Pre-mainnet smart-contract &amp; tokenomic security audits</li>
+              <li>AI agent / MCP guardrails, SAST/SBOM &amp; PQC hardening</li>
             </ul>
-            <p class="svc-proof">Shipped proof: <a href="/axiom/">Axiom</a>, <a href="/mcp-guard/">Axiom MCP Guard</a>, <a href="/veritytrail/">VerityTrail</a>.</p>
+            <p class="svc-proof">Shipped proof: <a href="/axiom/">Axiom</a>, <a href="/mcp-guard/">Axiom MCP Guard</a>, <a href="/veritytrail/">VerityTrail</a> · <a href="#pricing-security">Dedicated pricing →</a></p>
           </article>
 
           <article class="svc-card">
@@ -269,8 +266,7 @@
             <ul class="svc-list">
               <li>Native desktop apps (Tauri v2, Rust, TypeScript, React, .NET)</li>
               <li>Zero-bloat websites &amp; Cloudflare Workers / Pages backends</li>
-              <li>Local-first SQLite / encrypted vault architectures &amp; OS Keychain</li>
-              <li>CI/CD pipelines, installers, and Docker / Linux deployment</li>
+              <li>Local-first encrypted vaults, CI/CD &amp; Docker packaging</li>
             </ul>
             <p class="svc-proof">Shipped proof: <a href="/apps/">12 applications &amp; developer tools</a> across Windows, macOS, Linux, and Web.</p>
           </article>
@@ -287,10 +283,9 @@
             </div>
             <p>Evidence-driven investigation before you commit capital or engineering months — turning ambiguous technical questions into actionable specifications.</p>
             <ul class="svc-list">
-              <li>Protocol, RFC, and architecture feasibility &amp; threat modeling</li>
+              <li>Protocol, RFC &amp; architecture feasibility / threat modeling</li>
               <li>Tokenomic &amp; game-theoretic mechanism stress analysis</li>
-              <li>Competitive technical benchmarking &amp; vendor due diligence</li>
-              <li>Rapid throwaway or production-path PoC validation</li>
+              <li>Competitive benchmarking &amp; rapid PoC validation</li>
             </ul>
             <p class="svc-proof">Delivered as reproducible reports, PoC repositories, and clear go/no-go decision briefs.</p>
           </article>
@@ -307,10 +302,9 @@
             </div>
             <p>Credible, developer-respected communication for technical products — without hype or generic marketing fluff.</p>
             <ul class="svc-list">
-              <li>High-trust product landing pages &amp; interactive web showcases</li>
-              <li>Developer documentation, quickstarts, and integration blueprints</li>
-              <li>Technical articles, launch campaigns, and ecosystem positioning</li>
-              <li>Community onboarding, GitHub workflows, and moderation setup</li>
+              <li>High-trust product landing pages &amp; developer docs</li>
+              <li>Technical articles, launch campaigns &amp; positioning</li>
+              <li>Community onboarding, GitHub workflows &amp; moderation</li>
             </ul>
             <p class="svc-proof">Shipped proof: <a href="/">opendkg.org</a> and its complete multi-product documentation sites.</p>
           </article>
@@ -392,27 +386,11 @@
 
         <div class="pricing-grid">
           <article class="price-card">
-            <span class="price-tier">Step 01 · Entry</span>
-            <h3>Explore Call</h3>
-            <p class="price-amount">Free</p>
-            <p class="price-sub">30–45 min · No obligation</p>
-            <p class="price-desc">Talk directly with the builders about your problem, goals, and technical constraints.</p>
-            <ul class="price-list">
-              <li>Honest feasibility &amp; risk review</li>
-              <li>Build vs. buy recommendations</li>
-              <li>Written scope &amp; fixed or milestone quote</li>
-            </ul>
-            <div class="price-foot">
-              <a class="price-cta" href="mailto:contact@opendkg.org?subject=Free%20Explore%20Call%20—%20OpenDKG">Book free call</a>
-            </div>
-          </article>
-
-          <article class="price-card">
             <span class="price-tier">Fixed-Scope · Small</span>
             <h3>Starter Sprint</h3>
             <p class="price-amount">$600 – $1,800</p>
-            <p class="price-sub">Typical delivery: 3–10 days</p>
-            <p class="price-desc">Best for targeted automations, focused reviews, research briefs, or fast web launches.</p>
+            <p class="price-sub">Delivery: 3–10 days · Free Explore call</p>
+            <p class="price-desc">Targeted bots, research briefs, starter MCP servers, or fast product sites.</p>
             <ul class="price-list">
               <li>Telegram / Discord / Slack / n8n bot ($600+)</li>
               <li>Zero-bloat product landing site ($800+)</li>
@@ -425,19 +403,36 @@
           </article>
 
           <article class="price-card price-card--featured">
-            <span class="price-tier">Most Popular · Build</span>
+            <span class="price-tier">Engineering · Build</span>
             <h3>Production Build</h3>
             <p class="price-amount">$2,500 – $8,500</p>
             <p class="price-sub">Milestone-based · 2–6 weeks</p>
-            <p class="price-desc">Full production engineering for business AI integrations, custom DKG apps, and manual audits.</p>
+            <p class="price-desc">Full production engineering for company AI integrations, custom DKG apps, and software MVPs.</p>
             <ul class="price-list">
-              <li>Company AI &amp; bot workflow integration</li>
-              <li>Production MCP server with auth &amp; guardrails</li>
-              <li>Custom DKG V10 app or desktop/web MVP</li>
-              <li>Manual security &amp; smart-contract audit sprint</li>
+              <li>Business AI &amp; bot workflow integration</li>
+              <li>Production MCP server with auth &amp; caps</li>
+              <li>Custom DKG V10 Context Graph or app MVP</li>
+              <li>Technical docs, CI/CD &amp; clean handover</li>
             </ul>
             <div class="price-foot">
               <a class="price-cta" href="mailto:contact@opendkg.org?subject=Production%20Build%20Inquiry%20—%20OpenDKG">Start a build</a>
+            </div>
+          </article>
+
+          <article class="price-card price-card--security" id="pricing-security">
+            <span class="price-tier">Dedicated · Security</span>
+            <h3>Cybersecurity &amp; Pentesting</h3>
+            <p class="price-amount">$1,500 – $9,500</p>
+            <p class="price-sub">Scoped separately · Custom for Enterprise</p>
+            <p class="price-desc">Standalone offensive testing, manual code &amp; contract audits, and defensive hardening.</p>
+            <ul class="price-list">
+              <li>Focused app / API / MCP pentest ($1,500 – $3,000)</li>
+              <li>Manual code &amp; smart-contract audit ($3,500 – $9,500)</li>
+              <li>AI agent guardrails &amp; PQC hardening</li>
+              <li>Pre-mainnet &amp; enterprise red-team: Custom</li>
+            </ul>
+            <div class="price-foot">
+              <a class="price-cta" href="mailto:contact@opendkg.org?subject=Cybersecurity%20%26%20Pentesting%20Inquiry%20—%20OpenDKG">Request security quote</a>
             </div>
           </article>
 
@@ -446,12 +441,12 @@
             <h3>Maintenance &amp; Custom</h3>
             <p class="price-amount">From $450/mo</p>
             <p class="price-sub">Or Custom Quote for Organizations</p>
-            <p class="price-desc">Predictable monthly care for live systems, or custom multi-month engagements for companies and protocols.</p>
+            <p class="price-desc">Predictable monthly care for live systems, or custom multi-month engagements for companies.</p>
             <ul class="price-list">
               <li>Care &amp; patching retainer: $450 – $1,400/mo</li>
               <li>Enterprise AI rollouts: Custom / On Inquiry</li>
-              <li>Protocol &amp; PQC security: Custom / On Inquiry</li>
-              <li>Dedicated founder + community squad</li>
+              <li>Dedicated protocol &amp; long-term R&amp;D: Custom</li>
+              <li>Founders + vetted community squad</li>
             </ul>
             <div class="price-foot">
               <a class="price-cta" href="mailto:contact@opendkg.org?subject=Maintenance%20%2F%20Enterprise%20Inquiry%20—%20OpenDKG">Request custom quote</a>
@@ -460,8 +455,9 @@
         </div>
 
         <div class="pricing-note">
-          <span><strong>Accepted payments:</strong> Standard USD / EUR invoice (bank wire) or direct crypto settlement in <strong>$TRAC</strong>, <strong>USDC</strong>, or <strong>ETH</strong> (Base / Ethereum).</span>
+          <span><strong>Free first step:</strong> Every project starts with a free 30–45 min Explore call and written quote. Settle in <strong>USD / EUR Fiat</strong> (invoice) or <strong>Crypto ($TRAC, USDC, ETH)</strong>.</span>
           <div class="pay-pills" aria-label="Accepted payment methods">
+            <span class="pay-pill">Free Explore Call</span>
             <span class="pay-pill">USD / EUR Fiat</span>
             <span class="pay-pill">$TRAC</span>
             <span class="pay-pill">USDC</span>
