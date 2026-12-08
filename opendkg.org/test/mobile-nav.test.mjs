@@ -14,6 +14,7 @@ const read = (rel) => readFileSync(path.join(distDir, rel), "utf8");
 const PRIMARY_NAV_HREFS = [
   "/#projects",
   "/apps/",
+  "/services/",
   "/#open-source",
   "/#roadmap",
   "/donate/",
@@ -43,8 +44,8 @@ test("mobile CSS keeps all primary nav links visible and wraps cleanly", () => {
   );
 });
 
-test("primary nav keeps all 6 links and active aria-current across /, /apps/, /donate/, and 404", () => {
-  for (const rel of ["index.html", "apps/index.html", "donate/index.html", "404.html"]) {
+test("primary nav keeps all 7 links and active aria-current across /, /apps/, /services/, /donate/, and 404", () => {
+  for (const rel of ["index.html", "apps/index.html", "services/index.html", "donate/index.html", "404.html"]) {
     const html = read(rel);
     const navMatch = html.match(/<nav class="nav" aria-label="Primary">([\s\S]*?)<\/nav>/);
     assert.ok(navMatch, `${rel} missing primary nav`);
@@ -53,5 +54,6 @@ test("primary nav keeps all 6 links and active aria-current across /, /apps/, /d
   }
 
   assert.match(read("apps/index.html"), /<a href="\/apps\/" aria-current="page">/);
+  assert.match(read("services/index.html"), /<a href="\/services\/" aria-current="page">/);
   assert.match(read("donate/index.html"), /<a class="nav-donate" href="\/donate\/" aria-current="page">/);
 });

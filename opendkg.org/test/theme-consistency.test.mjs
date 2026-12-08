@@ -13,6 +13,7 @@ const UMBRELLA_PAGES = [
   "index.html",
   "404.html",
   "apps/index.html",
+  "services/index.html",
   "donate/index.html",
   "transparency/index.html",
   "privacy/index.html",
@@ -33,6 +34,7 @@ test("all non-vendored umbrella pages share the Graphite & Titanium dark theme a
   }
 
   for (const rel of [
+    "services/index.html",
     "transparency/index.html",
     "privacy/index.html",
     "DKGSwarm/index.html",
