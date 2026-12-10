@@ -670,3 +670,15 @@ h1, h2, h3, h4 {
 @media (max-width: 540px) {
   .steps, .platform-grid { grid-template-columns: 1fr; }
 }
+
+/* Self-hosted Demo Video Player (strict CSP compliant, zero inline styles) */
+.demo-video-frame {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b0c0e;
+}
