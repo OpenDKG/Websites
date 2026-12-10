@@ -738,12 +738,16 @@ h1, h2, h3, h4 {
 
 /* Self-hosted Demo Video Player (strict CSP compliant, zero inline styles) */
 .demo-video-frame {
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
 }
 .demo-video {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   background: #0b0c0e;
 }
