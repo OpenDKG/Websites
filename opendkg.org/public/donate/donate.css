@@ -108,3 +108,66 @@
 .stripe-status-note {
   margin-top: 10px;
 }
+
+.stripe-tier-group {
+  margin-top: 12px;
+}
+
+.stripe-section-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  opacity: 0.85;
+}
+
+.stripe-section-label span {
+  font-weight: 400;
+  text-transform: none;
+  opacity: 0.7;
+  margin-left: 6px;
+}
+
+.stripe-tier-choice {
+  opacity: 0.75;
+}
+
+.stripe-tier-choice.is-selected {
+  opacity: 1;
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.stripe-primary-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.stripe-primary-cta {
+  font-weight: 600;
+}
+
+.stripe-onetime-toggle {
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.78;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.stripe-onetime-toggle:hover {
+  opacity: 1;
+}
+
+.stripe-onetime-panel {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}

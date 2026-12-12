@@ -19,6 +19,38 @@ if (button && address && status) {
 const stripeConsent = document.querySelector("#stripe-consent");
 const stripeButtons = document.querySelectorAll(".stripe-pay-btn");
 const stripeStatus = document.querySelector("#stripe-status");
+const recurringChoices = document.querySelectorAll(".stripe-tier-choice");
+const recurringCta = document.querySelector("#stripe-recurring-cta");
+const oneTimeToggle = document.querySelector("#stripe-onetime-toggle");
+const oneTimePanel = document.querySelector("#stripe-onetime-panel");
+
+if (recurringChoices.length > 0 && recurringCta) {
+  recurringChoices.forEach((choice) => {
+    choice.addEventListener("click", () => {
+      recurringChoices.forEach((c) => {
+        c.classList.remove("is-selected");
+        c.setAttribute("aria-pressed", "false");
+      });
+      choice.classList.add("is-selected");
+      choice.setAttribute("aria-pressed", "true");
+      const url = choice.getAttribute("data-stripe-url") || "";
+      const label = choice.getAttribute("data-label") || "$10/mo";
+      recurringCta.setAttribute("data-stripe-url", url);
+      recurringCta.textContent = `Support ${label} via Stripe ↗`;
+    });
+  });
+}
+
+if (oneTimeToggle && oneTimePanel) {
+  oneTimeToggle.addEventListener("click", () => {
+    const opening = oneTimePanel.hidden;
+    oneTimePanel.hidden = !opening;
+    oneTimeToggle.setAttribute("aria-expanded", opening ? "true" : "false");
+    oneTimeToggle.textContent = opening
+      ? "Hide one-time payment options ▴"
+      : "Or give a one-time payment ▾";
+  });
+}
 
 if (stripeConsent && stripeButtons.length > 0) {
   const syncStripe = () => {
@@ -28,7 +60,7 @@ if (stripeConsent && stripeButtons.length > 0) {
     });
     if (stripeStatus) {
       stripeStatus.textContent = ok
-        ? "Select an amount above to open secure Stripe Checkout in a new tab (USD)."
+        ? "Ready — click the button above to open secure Stripe Checkout in a new tab (USD)."
         : "Check the consent box above to unlock Stripe Checkout.";
     }
   };

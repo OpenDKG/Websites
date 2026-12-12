@@ -52,14 +52,33 @@
         <input type="checkbox" id="stripe-consent">
         <span>I understand this is a voluntary open-source support contribution and I agree to the <a href="/privacy/#payments">Privacy Policy</a>, including the international transfer and processing of payment data by <a href="https://stripe.com/privacy" rel="noopener">Stripe</a> (including to the United States and, where required, card networks, banks, and applicable regulators).</span>
       </label>
-      <div class="stripe-buttons" id="stripe-buttons">
-        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/eVq4gB4MH2HnbHa13AcfK00" disabled>$3 ↗</button>
-        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm00ldjd0zf26A6nUcfK01" disabled>$5 ↗</button>
-        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIcN7a71bdTh1u4fMcfK02" disabled>$10 ↗</button>
-        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/9B600l5QL95L7qU13AcfK04" disabled>$20 ↗</button>
-        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/aFabJ34MH6XDh1u9A6cfK05" disabled>$50 ↗</button>
-        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled>Custom ($3+) ↗</button>
+
+      <div class="stripe-tier-group">
+        <p class="stripe-section-label">Monthly recurring support <span>cancel anytime</span></p>
+        <div class="stripe-buttons" id="stripe-recurring-tiers" role="radiogroup" aria-label="Monthly recurring amount">
+          <button type="button" class="button stripe-tier-choice is-selected" data-label="$10/mo" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" aria-pressed="true">$10 / mo</button>
+          <button type="button" class="button stripe-tier-choice" data-label="$25/mo" data-stripe-url="https://buy.stripe.com/fZu7sN92XbdT26AeUqcfK07" aria-pressed="false">$25 / mo</button>
+          <button type="button" class="button stripe-tier-choice" data-label="$50/mo" data-stripe-url="https://buy.stripe.com/5kQcN7djd81H12w27EcfK08" aria-pressed="false">$50 / mo</button>
+        </div>
+        <div class="stripe-primary-row">
+          <button type="button" class="button stripe-primary-cta stripe-pay-btn" id="stripe-recurring-cta" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" disabled>Support $10/mo via Stripe ↗</button>
+          <button type="button" class="stripe-onetime-toggle" id="stripe-onetime-toggle" aria-expanded="false" aria-controls="stripe-onetime-panel">Or give a one-time payment ▾</button>
+        </div>
       </div>
+
+      <div class="stripe-onetime-panel" id="stripe-onetime-panel" hidden>
+        <p class="stripe-section-label">One-time contribution <span>USD</span></p>
+        <div class="stripe-buttons">
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/eVq4gB4MH2HnbHa13AcfK00" disabled>$3 ↗</button>
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm00ldjd0zf26A6nUcfK01" disabled>$5 ↗</button>
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIcN7a71bdTh1u4fMcfK02" disabled>$10 ↗</button>
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm4gBfrl5Tz4eI4fMcfK09" disabled>$25 ↗</button>
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/aFabJ34MH6XDh1u9A6cfK05" disabled>$50 ↗</button>
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIdRbbb5eq55iMdQmcfK0a" disabled>$100 ↗</button>
+          <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled>Custom tip ($3+) ↗</button>
+        </div>
+      </div>
+
       <p class="donate-note stripe-status-note" id="stripe-status">Check the consent box above to unlock Stripe Checkout.</p>
     </section>
 
