@@ -128,7 +128,8 @@ function pageBasics(html, rel = "") {
   const projectPage = inProjectTree(rel);
   if (!projectPage && !/class="skip"/i.test(html)) errors.push("missing skip link");
   let scriptCheckedHtml = html.replace('<script src="/assets/privacy-notice.js" defer></script>', '');
-  if (rel.split(path.sep).join("/") === "donate/index.html") {
+  const normRel = rel.split(path.sep).join("/");
+  if (normRel === "donate/index.html" || normRel === "support/index.html") {
     scriptCheckedHtml = scriptCheckedHtml.replace('<script src="/donate/donate.js" defer></script>', '');
   }
   if (!projectPage && /<script\b/i.test(scriptCheckedHtml)) errors.push("contains a script element");
