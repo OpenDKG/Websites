@@ -27,6 +27,7 @@
 | [`VerityTrail/`](VerityTrail/) | [`https://opendkg.org/veritytrail/`](https://opendkg.org/veritytrail/) | **VerityTrail** — Graphite Dark & Steel Blue site for the local security assurance lab, SAST/SBOM, isolated VM/WSL2 runs, and read-only AI audits |
 | [`Sidekick/`](Sidekick/) | [`https://opendkg.org/sidekick/`](https://opendkg.org/sidekick/) | **DKG Sidekick** — Axiom-style titanium/graphite site for the floating desktop Pocket Bot, OriginTrail DKG V10 working memory, encrypted groups, and Umanitek Agent Blackbox guardrails |
 | [`Wiki/`](Wiki/) | [`https://opendkg.org/wiki/`](https://opendkg.org/wiki/) | **OpenDKG Workspace (DKG-Wiki)** — Obsidian/Cobalt/Teal site for the local-first TipTap wiki, AI Notebook, 11-tool MCP Agent Hub, Yjs whiteboards, and OriginTrail DKG V10 knowledge graph |
+| [`Recant/`](Recant/) | [`https://opendkg.org/recant/`](https://opendkg.org/recant/) | **Recant** — Obsidian Titanium & Verification Teal/Amber site for the local-first scholarly retraction & correction register, 5 importers, SQLite WAL, and read-only MCP server |
 
 ## Architecture & Privacy
 

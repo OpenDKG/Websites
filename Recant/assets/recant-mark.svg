@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shield-rim" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8E2EC"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="shield-bg" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#15202E"/>
+      <stop offset="100%" stop-color="#090E16"/>
+    </linearGradient>
+    <linearGradient id="retract-slash" x1="20" y1="45" x2="45" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="52%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#080C12"/>
+  <path d="M32 7L52 16.5V31.5C52 44.2 43.3 53.2 32 57C20.7 53.2 12 44.2 12 31.5V16.5L32 7Z" fill="url(#shield-bg)" stroke="url(#shield-rim)" stroke-width="2.6"/>
+  <path d="M32 22L22.5 36.5L41.5 40.5L32 22Z" stroke="#2DD4BF" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"/>
+  <circle cx="32" cy="22" r="3.6" fill="#2DD4BF"/>
+  <circle cx="22.5" cy="36.5" r="3.6" fill="#2DD4BF"/>
+  <circle cx="41.5" cy="40.5" r="3.6" fill="#2DD4BF"/>
+  <path d="M21 44.5L44.5 20.5" stroke="url(#retract-slash)" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

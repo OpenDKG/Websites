@@ -18,6 +18,7 @@ const PROJECT_SITES = [
   { src: "Membridge", out: "membridge" },
   { src: "n8n", out: "n8n" },
   { src: "McpGuard", out: "mcp-guard" },
+  { src: "Recant", out: "recant" },
 ];
 
 const RESERVED_PUBLIC_DIRS = new Set(PROJECT_SITES.map((site) => site.out));

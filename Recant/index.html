@@ -1,0 +1,367 @@
+<!doctype html>
+<!-- Source: OpenDKG/recant. Served at https://opendkg.org/recant/ via the opendkg.org Pages build. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080C12">
+  <meta name="description" content="Recant is a free, open-source, local-first register of retractions, corrections, expressions of concern and fact-checks that AI agents check before citing a source.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recant — Retraction &amp; Correction Register for AI Agents">
+  <meta property="og:description" content="Check DOIs, arXiv IDs, PubMed IDs and URLs against local SQLite or OriginTrail DKG V10 before your AI agent cites a retracted paper. Read-only template-only MCP server.">
+  <meta property="og:image" content="https://opendkg.org/recant/assets/recant-hero.jpg">
+  <link rel="canonical" href="https://opendkg.org/recant/">
+  <meta property="og:url" content="https://opendkg.org/recant/">
+  <title>Recant — Retraction &amp; Correction Register for AI Agents</title>
+  <link rel="icon" type="image/svg+xml" href="assets/recant-mark.svg">
+  <link rel="apple-touch-icon" href="assets/recant-icon.jpg">
+  <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/titanium.css">
+  <link rel="stylesheet" href="assets/refinements.css">
+  <link rel="stylesheet" href="assets/silver-home.css">
+  <link rel="stylesheet" href="assets/silver-effects.css">
+  <link rel="stylesheet" href="assets/nav-donate.css">
+  <link rel="stylesheet" href="assets/privacy-notice.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/copy-install.js" defer></script>
+  <script src="assets/privacy-notice.js" defer></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link brand-lockup" href="#top" aria-label="Recant — back to top">
+          <img src="assets/recant-mark.svg" width="30" height="30" alt="">
+          <span class="brand-lockup-name">Recant</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#architecture">How it works</a>
+          <a href="#preview">Output</a>
+          <a href="#verdicts">Verdicts</a>
+          <a href="#install">Install &amp; MCP</a>
+          <a href="#security">Security</a>
+          <a class="nav-donate" href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+          <a class="nav-opendkg" href="https://opendkg.org/">OpenDKG</a>
+        </nav>
+        <a class="nav-cta" href="#install">Install v0.4.2 <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="#architecture">How it works</a>
+        <a href="#preview">Output</a>
+        <a href="#verdicts">Verdicts</a>
+        <a href="#install">Install &amp; MCP</a>
+        <a href="#security">Security</a>
+        <a class="nav-donate" href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+        <a class="nav-opendkg" href="https://opendkg.org/">OpenDKG</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-marker"></span> OPENDKG · CITATION INTEGRITY · APACHE-2.0 · v0.4.2</div>
+          <h1 id="hero-title">Check every source.<br><em>Stop citing retracted work.</em></h1>
+          <p class="hero-intro">Recant is a local-first, append-only register of scholarly retractions, corrections, expressions of concern and fact-checks. AI agents query a read-only <code>check_sources</code> MCP tool against local SQLite or OriginTrail DKG V10 before citing a paper.</p>
+
+          <div class="install-box" aria-label="One-shot install command">
+            <div class="install-box-label">ONE-SHOT INSTALL <span>Node.js 22+ · SQLite default on Node 24+</span></div>
+            <div class="install-cmd-row">
+              <code id="install-cmd">npm install -g @opendkg/recant</code>
+              <button class="copy-btn" type="button" data-copy-target="install-cmd">Copy</button>
+            </div>
+            <p class="install-alt">Zero-install check: <code>npx -y @opendkg/recant check 10.5555/orig.0001</code></p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#install" class="button button-primary">Quick Start &amp; MCP <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a href="https://github.com/OpenDKG/recant" class="text-link" rel="noopener">View source on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="platform-line"><span class="platform-dash"></span> <strong>Zero runtime deps</strong><span class="dot">·</span><strong>5 scholarly importers</strong><span class="dot">·</span><strong>SQLite WAL + DKG V10</strong><span class="dot">·</span><strong>@opendkg/recant on npm</strong></div>
+        </div>
+        <div class="hero-visual" aria-label="Recant citation integrity gateway illustration">
+          <img class="hero-shield" src="assets/recant-icon.jpg" width="240" height="240" alt="Recant brushed titanium shield emblem with teal citation nodes and warm amber retraction mark">
+          <div class="dashboard-frame">
+            <img src="assets/recant-hero.jpg" width="1280" height="720" alt="Recant dark titanium verification gateway filtering retracted papers before they reach AI agent citations" loading="eager" fetchpriority="high">
+          </div>
+          <div class="visual-caption"><span class="caption-pulse"></span> Read-only MCP &amp; CLI <span class="caption-divider"></span> Local SQLite WAL · Optional OriginTrail DKG V10</div>
+        </div>
+      </section>
+
+      <div class="trust-strip" aria-label="Core engineering guarantees">
+        <div class="shell strip-inner">
+          <span>SCOPED TRUST REGISTRY</span>
+          <span>5 SCHOLARLY IMPORTERS</span>
+          <span>TEMPLATE-ONLY MCP FIREWALL</span>
+          <span>ZERO TELEMETRY · APACHE-2.0</span>
+        </div>
+      </div>
+
+      <section class="section shell banner-showcase" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-label">HOW IT WORKS</div>
+        <div class="section-head">
+          <h2 id="architecture-title">Append-only provenance.<br><span>Deterministic verdicts.</span></h2>
+          <p>Recant never overwrites history and never labels an unknown paper "verified". It normalises DOIs, arXiv IDs, PubMed IDs and publisher landing pages into canonical IRIs, expands typed <code>same-work</code> aliases, replays notices chronologically under your local trust registry, and returns a clean, injection-safe verdict.</p>
+        </div>
+        <div class="banner-frame">
+          <img src="assets/recant-banner.svg" width="1400" height="420" alt="Architecture diagram showing scholarly importers and CLI feeding Recant canonical IRIs, typed aliases, local trust registry, SQLite/JSONL/DKG V10 storage, and template-only MCP and CLI verdicts" loading="lazy">
+        </div>
+        <div class="pipeline-summary" aria-label="Five-stage Recant pipeline">
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">01 · NORMALISE</span>
+            <h3>Canonical IRIs</h3>
+            <p>Resolves DOIs, arXiv IDs, PMIDs, URLs and publisher landing pages (Springer, Wiley, PLOS, Taylor &amp; Francis) with <code>DOI ↔ PMID</code> alias expansion.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">02 · INGEST</span>
+            <h3>5 Importers &amp; Sync</h3>
+            <p>Streams Retraction Watch CSV and syncs PubMed, Europe PMC, Crossref and OpenAlex (<code>include_pulled=true</code>) with cursors, run logs and quarantine.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">03 · TRUST</span>
+            <h3>Scoped Authority</h3>
+            <p>Keys authority by verified <code>issuerId</code> scoped to DOI prefix, ISSN or <code>global</code>. Self-declared roles without trust stay capped at <code>caution</code>.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">04 · REPLAY</span>
+            <h3>Chronological Engine</h3>
+            <p>Replays notices in date order, resolves precedence by tier, scopes reinstatements to the issuing authority, and surfaces equal-weight conflicts as <code>disputed</code>.</p>
+          </article>
+          <article class="pipeline-step">
+            <span class="pipeline-step-tag">05 · SERVE</span>
+            <h3>MCP, CLI &amp; Library</h3>
+            <p>Exposes read-only <code>check_sources</code> over stdio MCP, <code>recant check / explain / doctor</code> CLI, Ed25519 snapshots and an in-process DKG-Wiki adapter.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="preview" aria-labelledby="preview-title">
+        <div class="section-label">HOW THE APPLICATION LOOKS</div>
+        <div class="section-head">
+          <h2 id="preview-title">Built for terminals, CI<br><span>and AI agent loops.</span></h2>
+          <p>Recant runs silently in your terminal, CI pipeline or MCP host. Exit code <code>1</code> flags any <code>do-not-cite</code> citation automatically, <code>explain</code> prints the full audit trace, and MCP returns structured JSON alongside template-only text.</p>
+        </div>
+
+        <div class="terminal-grid">
+          <article class="terminal-card">
+            <div class="terminal-head">recant check <span>CLI &amp; stdin</span></div>
+            <pre class="terminal-body"><span class="v-dim">$ echo "As shown in doi:10.5555/orig.0001" | recant check</span>
+
+<span class="v-dnc">[DO NOT CITE]</span> doi:10.5555/orig.0001
+    Retracted on 2024-01-10 per Retraction Watch.
+    Evidence: https://doi.org/10.5555/retract.0001
+
+<span class="v-caution">[CAUTION]</span> url:https://example.com/viral-claim
+    Rated "false" by an unverified source on 2026-11-30.
+    coverage: issuer authority is out of scope
+
+<span class="v-dim"># exits 1 whenever any source is do-not-cite</span></pre>
+          </article>
+
+          <article class="terminal-card">
+            <div class="terminal-head">recant explain &amp; doctor <span>Audit trace</span></div>
+            <pre class="terminal-body"><span class="v-dim">$ recant explain 10.5555/orig.0001</span>
+subject  https://doi.org/10.5555/orig.0001
+verdict  <span class="v-dnc">do-not-cite</span>
+alias    same-work -&gt; pmid:12345678
+issuer   importer:retraction-watch (tier-1, in-scope)
+active   1 event · 2 observations · 0 cleared
+
+<span class="v-dim">$ recant doctor</span>
+backend sqlite
+<span class="v-ok">OK  </span> store: 54210 notice(s), SQLite format accepted
+<span class="v-ok">OK  </span> aliases: 41890 alias link(s), format accepted
+<span class="v-ok">OK  </span> trust: 3 trusted issuer(s)</pre>
+          </article>
+
+          <article class="terminal-card">
+            <div class="terminal-head">MCP: check_sources <span>Read-only JSON-RPC</span></div>
+            <pre class="terminal-body">{
+  "checked": 1,
+  "results": [{
+    "subject": "https://doi.org/10.5555/orig.0001",
+    "verdict": "<span class="v-dnc">do-not-cite</span>",
+    "summary": "Retracted on 2024-01-10 per Retraction Watch.",
+    "matchedViaAlias": { "kind": "same-work" },
+    "corroboration": { "independent": 2 },
+    "coverage": {
+      "sources": ["retraction-watch", "pubmed"],
+      "entityType": "paper",
+      "outOfScope": false
+    }
+  }]
+}</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="verdicts" aria-labelledby="verdicts-title">
+        <div class="section-label">VERDICT SEMANTICS</div>
+        <div class="section-head">
+          <h2 id="verdicts-title">Four explicit verdicts.<br><span>Never a false "OK".</span></h2>
+          <p>Every check returns one of four unambiguous states plus <code>coverage</code> metadata (synced sources, timestamps, entity type and scope status) so an agent knows both what was found and what the register does not cover.</p>
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Verdict</th>
+                <th>When it triggers</th>
+                <th>Agent &amp; CLI behaviour</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-dnc">do-not-cite</span></td>
+                <td>Active <code>retraction</code> or <code>withdrawal</code> from a registered <code>tier-1</code> issuer inside its DOI / ISSN / global scope.</td>
+                <td>CLI exits <code>1</code>; agent refuses to cite and surfaces the official HTTPS notice link.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-caution">caution</span></td>
+                <td><code>expression-of-concern</code>, <code>correction</code>, <code>fact-check</code> (false/misleading), unregistered/out-of-scope retraction, or equal-weight dispute.</td>
+                <td>Reports verdict, evidence URL, <code>disputed</code> flag, and <code>citeInstead</code> when a corrected version exists.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-clear">no-active-notice</span></td>
+                <td>Historical notices exist, but none is currently in effect (e.g. reinstated by the same authority or superseded by a later "true" rating).</td>
+                <td>Labelled <code>NO ACTIVE NOTICE - history exists</code>; full trail stays inspectable via <code>recant explain</code>.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-unknown">not-in-register</span></td>
+                <td>No matching notice or alias exists in the configured local or DKG register.</td>
+                <td>Explicitly labelled <code>NO NOTICES - not verified</code>; never implies a clean bill of health.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section shell" id="install" aria-labelledby="install-title">
+        <div class="section-label">INSTALL &amp; QUICK SETUP</div>
+        <div class="section-head">
+          <h2 id="install-title">One command to install.<br><span>One config block for MCP.</span></h2>
+          <p>Install globally from npm or run directly with <code>npx</code>. SQLite WAL is the automatic default on Node 24+ (JSONL fallback on Node 22). Connect any MCP-compatible agent in seconds without cloning the repository.</p>
+        </div>
+
+        <div class="code-grid">
+          <div class="code-card">
+            <div class="code-card-head">1. One-Shot Install &amp; First Check <span>CLI · npm</span></div>
+            <pre><code># Install globally (or run ad-hoc with npx -y @opendkg/recant ...)
+npm install -g @opendkg/recant
+
+# Trust an issuer and record or check a retraction
+recant add --subject 10.5555/orig.0001 --kind retraction \
+  --date 2024-01-10 --evidence https://doi.org/10.5555/orig.0001.notice \
+  --issuer publisher --issuer-id issuer:example --issuer-name "Example Press"
+
+recant trust add issuer:example --tier tier-1 --scope global --name "Example Press"
+recant check 10.5555/orig.0001</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">2. AI Agent MCP Config <span>Cursor · Claude · Codex · OpenCode</span></div>
+            <pre><code>{
+  "mcpServers": {
+    "recant": {
+      "command": "npx",
+      "args": ["-y", "@opendkg/recant", "mcp"],
+      "env": {
+        "RECANT_DB": "/path/to/.recant/notices.sqlite"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">3. Import &amp; Incremental Sync <span>5 Scholarly Sources</span></div>
+            <pre><code># Trust the importers you rely on
+recant trust add importer:retraction-watch --tier tier-1 --scope global
+recant trust add importer:pubmed --tier tier-1 --scope global
+recant trust add importer:crossref --tier tier-1 --scope global
+
+# Stream Retraction Watch CSV or sync live scholarly registries
+recant sync retraction-watch --file retraction_watch.csv
+recant sync pubmed --since 2026-12-01
+recant sync status</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">4. Signed Snapshots &amp; Library API <span>Ed25519 · TypeScript</span></div>
+            <pre><code># Generate Ed25519 keys, sign a manifest, and verify with a pinned key
+recant snapshot keygen --out .recant/keys
+RECANT_BACKEND=local recant snapshot --out snapshots/ \
+  --sign-key .recant/keys/snapshot-private.pem
+recant snapshot verify snapshots/manifest.json \
+  --public-key .recant/keys/snapshot-public.pem</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="security" aria-labelledby="security-title">
+        <div class="section-label">SECURITY &amp; EPISTEMIC INVARIANTS</div>
+        <div class="section-head">
+          <h2 id="security-title">Hardened against spoofing<br><span>and prompt injection.</span></h2>
+          <p>A shared retraction register is an adversarial input surface. Recant isolates untrusted notice text from AI agents, scopes issuer authority strictly, and keeps every lookup local unless you explicitly enable an upstream importer or DKG node.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-badge">PROMPT-INJECTION FIREWALL</span>
+            <h3>Template-Only MCP Output</h3>
+            <p>Raw notice <code>reason</code> text and untrusted payload <code>issuer.name</code> fields never enter the MCP response. Display names come from your local trust registry, and evidence links reject non-HTTPS, credentialed, loopback, link-local and private IPv4/IPv6 hosts.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">SCOPED AUTHORITY</span>
+            <h3>No Hash Squatting or Spoofing</h3>
+            <p>Notice IDs include <code>issuer.id</code> so community records cannot block publisher retractions. Equal-tier contradictions surface as <code>disputed</code>, reinstatements are scoped to the issuing authority, and <code>recant mcp</code> reloads <code>trust.json</code> dynamically.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">OPTIONAL DKG V10</span>
+            <h3>Local-First Today, DKG Ready</h3>
+            <p>Runs 100% locally on SQLite WAL with zero telemetry and zero gas. Optionally set <code>RECANT_BACKEND=dkg</code> to share notices as RDF Knowledge Assets in an OriginTrail DKG V10 Context Graph, or embed <code>createRecantModule</code> in-process in OpenDKG Workspace.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell" id="download" aria-labelledby="download-title">
+        <div class="cta-band">
+          <div>
+            <div class="section-label">OPEN SOURCE · APACHE-2.0 · v0.4.2</div>
+            <h2 id="download-title">Install @opendkg/recant from npm.</h2>
+            <p>Published via npm Trusted Publishing (OIDC) with zero runtime dependencies, a 1,050-case gold-set evaluation harness, and SQLite scale benchmarks. Inspect the source, run <code>recant doctor</code>, or wire <code>check_sources</code> into your AI coding workflow today.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button button-primary" href="https://www.npmjs.com/package/@opendkg/recant" rel="noopener">View on npm <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a class="button button-secondary" href="https://github.com/OpenDKG/recant" rel="noopener">GitHub Repository</a>
+            <a class="button button-secondary" href="https://opendkg.org/apps/">All OpenDKG Apps</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="brand-lockup" href="#top" aria-label="Recant — back to top">
+            <img src="assets/recant-mark.svg" width="28" height="28" alt="">
+            <span class="brand-lockup-name">Recant</span>
+          </a>
+          <p>Shared retraction, correction and fact-check register for AI agents in the OpenDKG ecosystem. Free open-source software under the Apache-2.0 License.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://opendkg.org/">OpenDKG</a>
+          <a href="https://opendkg.org/apps/">Apps</a>
+          <a href="https://opendkg.org/wiki/">Workspace</a>
+          <a href="https://opendkg.org/privacy/">Privacy</a>
+          <a href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span> Support</a>
+          <a href="https://github.com/OpenDKG/recant" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

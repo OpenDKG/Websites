@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B111A"/>
+      <stop offset="55%" stop-color="#0F1723"/>
+      <stop offset="100%" stop-color="#080C12"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162232"/>
+      <stop offset="100%" stop-color="#0E1622"/>
+    </linearGradient>
+    <linearGradient id="teal-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="420" rx="16" fill="url(#bg)"/>
+  <g stroke="#1D2B3E" stroke-width="1" opacity="0.55">
+    <path d="M0 70H1400M0 140H1400M0 210H1400M0 280H1400M0 350H1400"/>
+    <path d="M140 0V420M280 0V420M420 0V420M560 0V420M700 0V420M840 0V420M980 0V420M1120 0V420M1260 0V420"/>
+  </g>
+
+  <!-- Left: Importers & Writers -->
+  <rect x="44" y="54" width="286" height="312" rx="14" fill="url(#card)" stroke="#24364C" stroke-width="1.5"/>
+  <text x="68" y="88" fill="#2DD4BF" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.4">01 · SOURCES &amp; WRITERS</text>
+  <text x="68" y="114" fill="#F1F5F9" font-family="SpaceGrotesk,Manrope,system-ui,sans-serif" font-size="20" font-weight="700">5 Scholarly Importers</text>
+  <rect x="68" y="136" width="238" height="36" rx="8" fill="#0B131E" stroke="#1E3247"/>
+  <text x="82" y="159" fill="#CBD5E1" font-family="ui-monospace,Consolas,monospace" font-size="13">Retraction Watch CSV (stream)</text>
+  <rect x="68" y="182" width="238" height="36" rx="8" fill="#0B131E" stroke="#1E3247"/>
+  <text x="82" y="205" fill="#CBD5E1" font-family="ui-monospace,Consolas,monospace" font-size="13">PubMed · Europe PMC</text>
+  <rect x="68" y="228" width="238" height="36" rx="8" fill="#0B131E" stroke="#1E3247"/>
+  <text x="82" y="251" fill="#CBD5E1" font-family="ui-monospace,Consolas,monospace" font-size="13">Crossref · OpenAlex</text>
+  <rect x="68" y="274" width="238" height="36" rx="8" fill="#0B131E" stroke="#1E3247"/>
+  <text x="82" y="297" fill="#FBBF24" font-family="ui-monospace,Consolas,monospace" font-size="13">recant add / recant sync</text>
+  <text x="68" y="344" fill="#8A9BB0" font-family="Manrope,system-ui,sans-serif" font-size="12.5">Cursors, run logs &amp; quarantine</text>
+
+  <!-- Arrow 1 -->
+  <path d="M330 210H392" stroke="url(#teal-line)" stroke-width="2.5"/>
+  <path d="M385 203L395 210L385 217" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Middle: Core Register & Trust Engine -->
+  <rect x="398" y="40" width="520" height="340" rx="16" fill="url(#card)" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1.6"/>
+  <text x="424" y="74" fill="#F59E0B" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.4">02 · RECANT CORE ENGINE</text>
+  <text x="424" y="102" fill="#F8FAFC" font-family="SpaceGrotesk,Manrope,system-ui,sans-serif" font-size="22" font-weight="700">Normalise · Replay · Scope Trust</text>
+
+  <rect x="424" y="124" width="224" height="104" rx="10" fill="#0B121C" stroke="#22354B"/>
+  <text x="440" y="149" fill="#2DD4BF" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">CANONICAL IRIs &amp; ALIASES</text>
+  <text x="440" y="174" fill="#CBD5E1" font-family="Manrope,system-ui,sans-serif" font-size="13">DOI · arXiv · PMID · URLs</text>
+  <text x="440" y="196" fill="#CBD5E1" font-family="Manrope,system-ui,sans-serif" font-size="13">Publisher landing-page extract</text>
+  <text x="440" y="216" fill="#8A9BB0" font-family="ui-monospace,Consolas,monospace" font-size="12">same-work (DOI &lt;-&gt; PMID)</text>
+
+  <rect x="666" y="124" width="228" height="104" rx="10" fill="#0B121C" stroke="#22354B"/>
+  <text x="682" y="149" fill="#F59E0B" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">LOCAL TRUST REGISTRY</text>
+  <text x="682" y="174" fill="#CBD5E1" font-family="Manrope,system-ui,sans-serif" font-size="13">tier-1..tier-3 · DOI / ISSN / global</text>
+  <text x="682" y="196" fill="#CBD5E1" font-family="Manrope,system-ui,sans-serif" font-size="13">Chronological replay + tier rules</text>
+  <text x="682" y="216" fill="#FB7185" font-family="ui-monospace,Consolas,monospace" font-size="12">Disputed = caution + links</text>
+
+  <rect x="424" y="246" width="470" height="110" rx="10" fill="#0A1019" stroke="#243850"/>
+  <text x="440" y="272" fill="#94A3B8" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">APPEND-ONLY STORAGE BACKENDS</text>
+  <rect x="440" y="288" width="142" height="50" rx="8" fill="#0F2326" stroke="#2DD4BF" stroke-opacity="0.55"/>
+  <text x="454" y="310" fill="#2DD4BF" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">SQLite WAL</text>
+  <text x="454" y="328" fill="#94A3B8" font-family="Manrope,system-ui,sans-serif" font-size="11.5">Default (Node 24+)</text>
+
+  <rect x="594" y="288" width="136" height="50" rx="8" fill="#121C2A" stroke="#324865"/>
+  <text x="608" y="310" fill="#E2E8F0" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">JSONL File</text>
+  <text x="608" y="328" fill="#94A3B8" font-family="Manrope,system-ui,sans-serif" font-size="11.5">Ed25519 snapshots</text>
+
+  <rect x="742" y="288" width="138" height="50" rx="8" fill="#1C1914" stroke="#F59E0B" stroke-opacity="0.5"/>
+  <text x="756" y="310" fill="#FBBF24" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">DKG V10</text>
+  <text x="756" y="328" fill="#94A3B8" font-family="Manrope,system-ui,sans-serif" font-size="11.5">Optional SWM</text>
+
+  <!-- Arrow 2 -->
+  <path d="M918 210H980" stroke="url(#teal-line)" stroke-width="2.5"/>
+  <path d="M973 203L983 210L973 217" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Agent & Human Surfaces -->
+  <rect x="986" y="54" width="370" height="312" rx="14" fill="url(#card)" stroke="#24364C" stroke-width="1.5"/>
+  <text x="1010" y="88" fill="#FB7185" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" letter-spacing="1.4">03 · VERDICTS &amp; AGENT FIREWALL</text>
+  <text x="1010" y="114" fill="#F1F5F9" font-family="SpaceGrotesk,Manrope,system-ui,sans-serif" font-size="20" font-weight="700">Read-Only MCP &amp; CLI</text>
+
+  <rect x="1010" y="136" width="322" height="58" rx="8" fill="#2A1219" stroke="#FB7185" stroke-opacity="0.55"/>
+  <text x="1026" y="159" fill="#FDA4AF" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">[DO NOT CITE]  doi:10.5555/orig.0001</text>
+  <text x="1026" y="180" fill="#CBD5E1" font-family="Manrope,system-ui,sans-serif" font-size="12">Template-only summary + HTTPS evidence URL</text>
+
+  <rect x="1010" y="206" width="322" height="58" rx="8" fill="#261D0F" stroke="#F59E0B" stroke-opacity="0.55"/>
+  <text x="1026" y="229" fill="#FCD34D" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">[CAUTION]  expression-of-concern / disputed</text>
+  <text x="1026" y="250" fill="#CBD5E1" font-family="Manrope,system-ui,sans-serif" font-size="12">Unverified issuers capped · zero raw free text</text>
+
+  <rect x="1010" y="276" width="322" height="66" rx="8" fill="#0B131E" stroke="#22354B"/>
+  <text x="1026" y="300" fill="#2DD4BF" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">MCP: check_sources · CLI: check / explain</text>
+  <text x="1026" y="322" fill="#94A3B8" font-family="Manrope,system-ui,sans-serif" font-size="12">In-process DKG-Wiki adapter · recant doctor</text>
+</svg>
