@@ -10,3 +10,9 @@
 .mobile-nav a.nav-donate {
   min-height: 44px;
 }
+
+.nav-heart {
+  color: #f43f5e;
+  font-size: 13px;
+  line-height: 1;
+}
