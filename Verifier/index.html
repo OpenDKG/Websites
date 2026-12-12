@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <!-- Source: a-51-50/evidence-kit-and-universal-verifier. Served at https://opendkg.org/verifier/ via the opendkg.org Pages build. -->
 <html lang="en">
 <head>
@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#11100E">
   <meta name="description" content="Evidence Kit & Universal Verifier is an independent, zero-node, zero-upload verifier for OriginTrail DKG V10 Knowledge Assets. Verify pack.zip or UAL + N-Quads in the browser, via CLI (Windows/macOS/Linux), or with the 35.5 KB <verify-proof> Web Component.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Evidence Kit & Universal Verifier — Independent DKG V10 Content Verifier">
+  <meta property="og:title" content="Evidence Kit & Universal Verifier â€” Independent DKG V10 Content Verifier">
   <meta property="og:description" content="Zero-node, zero-upload verification of DKG V10 Merkle commitments. Static web app, cross-platform CLI, and embeddable <verify-proof> Web Component.">
   <meta property="og:image" content="https://opendkg.org/verifier/assets/app-screenshot.png">
   <link rel="canonical" href="https://opendkg.org/verifier/">
   <meta property="og:url" content="https://opendkg.org/verifier/">
-  <title>Evidence Kit &amp; Universal Verifier — Independent DKG V10 Verifier</title>
+  <title>Evidence Kit &amp; Universal Verifier â€” Independent DKG V10 Verifier</title>
   <link rel="icon" type="image/jpeg" href="assets/verifier-mark.jpg">
   <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
@@ -31,7 +31,7 @@
   <div class="site-frame">
     <header class="site-header">
       <div class="shell nav-bar">
-        <a class="logo-link brand-lockup" href="#top" aria-label="Evidence Verifier — back to top">
+        <a class="logo-link brand-lockup" href="#top" aria-label="Evidence Verifier â€” back to top">
           <img src="assets/verifier-mark.jpg" width="30" height="30" alt="">
           <span class="brand-lockup-name">Evidence Verifier</span>
         </a>
@@ -64,19 +64,19 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-marker"></span> INDEPENDENT DKG V10 CONTENT VERIFIER</div>
           <h1 id="hero-title">Check the proof,<br><em>not the claim.</em></h1>
-          <p class="hero-intro">Verify whether an RDF payload matches an OriginTrail DKG V10 Knowledge Asset commitment — without running a DKG node, without uploading a single byte, and without trusting a vendor page.</p>
+          <p class="hero-intro">Verify whether an RDF payload matches an OriginTrail DKG V10 Knowledge Asset commitment â€” without running a DKG node, without uploading a single byte, and without trusting a vendor page.</p>
           <div class="hero-actions">
             <a href="app/" class="button button-primary">Open Web Verifier <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a href="#platforms" class="text-link">1-line CLI install <span aria-hidden="true">→</span></a>
+            <a href="#platforms" class="text-link">1-line CLI install <span aria-hidden="true">â†’</span></a>
           </div>
-          <div class="platform-line"><span class="platform-dash"></span> Runs in <strong>any browser</strong><span class="dot">·</span><strong>Windows · macOS · Linux CLI</strong><span class="dot">·</span><strong>&lt;verify-proof&gt;</strong></div>
+          <div class="platform-line"><span class="platform-dash"></span> Runs in <strong>any browser</strong><span class="dot">Â·</span><strong>Windows Â· macOS Â· Linux CLI</strong><span class="dot">Â·</span><strong>&lt;verify-proof&gt;</strong></div>
         </div>
         <div class="hero-visual" aria-label="Evidence Kit & Universal Verifier web app screenshot">
           <img class="hero-shield" src="assets/verifier-mark.jpg" width="240" height="240" alt="" aria-hidden="true">
           <div class="dashboard-frame">
             <img src="assets/app-screenshot.png" width="1280" height="800" alt="Evidence Kit and Universal Verifier web interface showing a verified_on_chain verdict for a Base Sepolia Knowledge Asset" loading="eager" fetchpriority="high">
           </div>
-          <div class="visual-caption"><span class="caption-pulse"></span> Live zero-upload web app <span class="caption-divider"></span> Base Sepolia live check · Preview 0.1.0</div>
+          <div class="visual-caption"><span class="caption-pulse"></span> Live zero-upload web app <span class="caption-divider"></span> Base Sepolia live check Â· Preview 0.1.0</div>
         </div>
       </section>
 
@@ -100,27 +100,27 @@
         </div>
         <div class="pipeline-summary" aria-label="Five-step pipeline summary">
           <article class="pipeline-step">
-            <span class="pipeline-step-tag">01 · INPUT</span>
+            <span class="pipeline-step-tag">01 Â· INPUT</span>
             <h3>Pack or UAL</h3>
             <p>Reads guarded <code>pack.zip</code> (CRC-32, streaming inflate cap, flat entries, pre-parse SHA-256) or explicit UAL + N-Quads.</p>
           </article>
           <article class="pipeline-step">
-            <span class="pipeline-step-tag">02 · CANONICAL</span>
+            <span class="pipeline-step-tag">02 Â· CANONICAL</span>
             <h3>RDFC-1.0 Skolem</h3>
             <p>Full-partition blank-node mapping and pinned <code>dkg-core@10.1.3</code> <code>term-canon</code>. Fails closed on mixed skolem/blank inputs.</p>
           </article>
           <article class="pipeline-step">
-            <span class="pipeline-step-tag">03 · MERKLE</span>
+            <span class="pipeline-step-tag">03 Â· MERKLE</span>
             <h3>V10 KA Root</h3>
             <p>Computes <code>keccak256</code> leaf hashes, sorts &amp; deduplicates, and pairs <code>publicRoot || privateDataHash</code> with V10 sentinels.</p>
           </article>
           <article class="pipeline-step">
-            <span class="pipeline-step-tag">04 · ON-CHAIN</span>
+            <span class="pipeline-step-tag">04 Â· ON-CHAIN</span>
             <h3>Contract Gate</h3>
             <p>Verifies <code>eth_chainId</code> and <code>DKGKnowledgeAssets.version()</code> (<code>10.1.x</code>) before reading root history on Base, Base Sepolia, or Gnosis.</p>
           </article>
           <article class="pipeline-step">
-            <span class="pipeline-step-tag is-proof">05 · VERDICT</span>
+            <span class="pipeline-step-tag is-proof">05 Â· VERDICT</span>
             <h3>Verdict v1</h3>
             <p>Emits strict <code>dkg-verify/v1</code> JSON: Green only for live <code>verified_on_chain</code>, Blue for offline consistency, Red on mismatch.</p>
           </article>
@@ -142,8 +142,8 @@
               <span class="panel-index">BYTE INTEGRITY &amp; PROVENANCE</span>
             </div>
             <h3>Reproduced locally, checked against pinned contracts.</h3>
-            <p>Every leaf hash, blank-node ID, and structured root is recomputed on your device using pinned <code>@origintrail-official/dkg-core@10.1.3</code> rules. Only <code>kaId</code>-scoped JSON-RPC reads leave the browser — zero payload bytes are ever uploaded.</p>
-            <div class="panel-foot">Green = verified_on_chain · Blue = pack_consistent_offline <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></div>
+            <p>Every leaf hash, blank-node ID, and structured root is recomputed on your device using pinned <code>@origintrail-official/dkg-core@10.1.3</code> rules. Only <code>kaId</code>-scoped JSON-RPC reads leave the browser â€” zero payload bytes are ever uploaded.</p>
+            <div class="panel-foot">Green = verified_on_chain Â· Blue = pack_consistent_offline <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></div>
           </article>
           <article class="threat-panel">
             <div class="panel-heading">
@@ -153,8 +153,8 @@
               <span class="panel-index">EXPLICIT NON-GOALS</span>
             </div>
             <h3>Not a truth oracle, not a reverse-lookup indexer.</h3>
-            <p>A matching Merkle root proves integrity after anchoring — never that a claim was factually true before anchoring, nor that privileged <code>setMerkleRoots</code>/<code>popMerkleRoot</code> calls never rewrote history. Unsigned offline packs never display green.</p>
-            <div class="panel-foot">No reverse lookup · Explicit UAL or pack.zip required <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></div>
+            <p>A matching Merkle root proves integrity after anchoring â€” never that a claim was factually true before anchoring, nor that privileged <code>setMerkleRoots</code>/<code>popMerkleRoot</code> calls never rewrote history. Unsigned offline packs never display green.</p>
+            <div class="panel-foot">No reverse lookup Â· Explicit UAL or pack.zip required <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></div>
           </article>
         </div>
       </section>
@@ -208,7 +208,7 @@
             <div class="os-surface">
               <div class="os-surface-top">
                 <span class="os-label">CORE ENGINE / VERDICT V1</span>
-                <span class="os-dots">● ● ●</span>
+                <span class="os-dots">â— â— â—</span>
               </div>
               <div class="os-insight">
                 <img class="os-insight-mark" src="assets/verifier-mark.jpg" width="56" height="56" alt="" loading="lazy">
@@ -290,7 +290,7 @@
           <div class="section-label">1-LINE INSTALLERS &amp; PLATFORMS</div>
           <div class="section-head">
             <h2 id="platforms-title">Native CLI everywhere.<br><span>Windows, macOS &amp; Linux.</span></h2>
-            <p>Built on pure TypeScript and Node.js 22+ with zero native binary lock-in. Install <code>dkg-verify</code> in one command on Windows, macOS, or Linux — or embed the 35.5 KB Web Component in any browser.</p>
+            <p>Built on pure TypeScript and Node.js 22+ with zero native binary lock-in. Install <code>dkg-verify</code> in one command on Windows, macOS, or Linux â€” or embed the 35.5 KB Web Component in any browser.</p>
           </div>
           <div class="install-grid" aria-label="One-line CLI installers">
             <div class="install-card">
@@ -308,7 +308,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg>
               </span>
               <strong>Windows</strong>
-              <span class="platform-badge is-ready">1-Line PowerShell · Node 22+</span>
+              <span class="platform-badge is-ready">1-Line PowerShell Â· Node 22+</span>
               <p>Installs <code>dkg-verify.cmd</code> into <code>%LOCALAPPDATA%\dkg-verify\bin</code> and adds it to your user PATH automatically.</p>
             </article>
             <article class="platform-card">
@@ -316,7 +316,7 @@
                 <img src="assets/icons/apple.svg" width="44" height="44" alt="" loading="lazy">
               </span>
               <strong>macOS &amp; Linux</strong>
-              <span class="platform-badge is-ready">1-Line curl | sh · Node 22+</span>
+              <span class="platform-badge is-ready">1-Line curl | sh Â· Node 22+</span>
               <p>Installs an executable <code>dkg-verify</code> wrapper into <code>~/.local/bin</code> with zero root privileges required.</p>
             </article>
             <article class="platform-card">
@@ -324,7 +324,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               </span>
               <strong>Browser &amp; &lt;verify-proof&gt;</strong>
-              <span class="platform-badge is-warn">Static Web App · 35.5 KB gz</span>
+              <span class="platform-badge is-warn">Static Web App Â· 35.5 KB gz</span>
               <p>Chrome &amp; Firefox verified, WCAG 2 A/AA axe-core audited, with lazy-loaded C2PA WASM isolated from the main bundle.</p>
             </article>
           </div>
@@ -336,7 +336,7 @@
           <div>
             <div class="section-label">OPENDKG ECOSYSTEM</div>
             <h2 id="community-title">Open source.<br><span>Independently auditable.</span></h2>
-            <p>Evidence Kit &amp; Universal Verifier is an independent open-source project within OpenDKG — licensed under Apache-2.0 and built for anyone who wants to verify OriginTrail DKG V10 commitments without running a node.</p>
+            <p>Evidence Kit &amp; Universal Verifier is an independent open-source project within OpenDKG â€” licensed under Apache-2.0 and built for anyone who wants to verify OriginTrail DKG V10 commitments without running a node.</p>
             <a class="text-link" href="https://github.com/a-51-50/evidence-kit-and-universal-verifier" target="_blank" rel="noopener noreferrer">Open repository on GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
           </div>
           <div class="community-brand">
@@ -350,15 +350,15 @@
       <section class="section shell download-section" id="download" aria-labelledby="download-title">
         <div class="download-box">
           <div>
-            <div class="eyebrow"><span class="eyebrow-marker"></span> LIVE ZERO-INSTALL WEB APP · CLI · WEB COMPONENT</div>
+            <div class="eyebrow"><span class="eyebrow-marker"></span> LIVE ZERO-INSTALL WEB APP Â· CLI Â· WEB COMPONENT</div>
             <h2 id="download-title">Zero install required.<br><span>Verify in your browser now.</span></h2>
-            <p>Current status: open-source <strong>Preview 0.1.0</strong> — a live zero-upload Web Verifier hosted directly on this site, paired with the cross-platform <code>dkg-verify</code> CLI (Windows, macOS, Linux) and the 35.5 KB <code>&lt;verify-proof&gt;</code> Web Component. Verified with 123/123 automated tests and 5/5 live Base Sepolia Knowledge Assets.</p>
+            <p>Current status: open-source <strong>Preview 0.1.0</strong> â€” a live zero-upload Web Verifier hosted directly on this site, paired with the cross-platform <code>dkg-verify</code> CLI (Windows, macOS, Linux) and the 35.5 KB <code>&lt;verify-proof&gt;</code> Web Component. Verified with 123/123 automated tests and 5/5 live Base Sepolia Knowledge Assets.</p>
           </div>
           <div class="download-actions">
             <a class="button button-primary" href="app/">Open Web Verifier <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             <a class="text-link" href="https://github.com/a-51-50/evidence-kit-and-universal-verifier" target="_blank" rel="noopener noreferrer">Source &amp; CLI on GitHub</a>
-            <a class="text-link" href="https://opendkg.org/donate/"><img src="assets/icons/ethereum.png" alt="" width="12" height="20">Donate crypto</a>
-            <span>Apache-2.0 · Preview 0.1.0 · Zero uploads · 123/123 tests + 5/5 live Base Sepolia KAs verified.</span>
+            <a class="text-link" href="https://opendkg.org/support/"><img src="assets/icons/ethereum.png" alt="" width="12" height="20">Support OpenDKG</a>
+            <span>Apache-2.0 Â· Preview 0.1.0 Â· Zero uploads Â· 123/123 tests + 5/5 live Base Sepolia KAs verified.</span>
           </div>
         </div>
       </section>
@@ -367,7 +367,7 @@
     <footer class="site-footer">
       <div class="shell footer-main">
         <div class="footer-brand">
-          <a class="brand-lockup" href="#top" aria-label="Evidence Verifier — back to top">
+          <a class="brand-lockup" href="#top" aria-label="Evidence Verifier â€” back to top">
             <img src="assets/verifier-mark.jpg" width="28" height="28" loading="lazy" alt="">
             <span class="brand-lockup-name">Evidence Verifier</span>
           </a>
@@ -384,8 +384,8 @@
         </div>
       </div>
       <div class="shell footer-bottom">
-        <span>© <span id="year">2026</span> Evidence Kit &amp; Universal Verifier contributors · OpenDKG.</span>
-        <span>Independent open-source verifier · Not an official OriginTrail, Umanitek, or C2PA product.</span>
+        <span>Â© <span id="year">2026</span> Evidence Kit &amp; Universal Verifier contributors Â· OpenDKG.</span>
+        <span>Independent open-source verifier Â· Not an official OriginTrail, Umanitek, or C2PA product.</span>
       </div>
     </footer>
   </div>

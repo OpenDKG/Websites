@@ -1,4 +1,4 @@
-import test from "node:test";
+﻿import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
@@ -93,7 +93,7 @@ test("no private canonical upstream is referenced from public pages", async () =
 test("donation and video additions are preserved", async () => {
   assert.ok((await read(PAGES.home)).includes('href="/donate/"'), "home lost the donate link");
   const axiom = await read(PAGES.axiom);
-  assert.ok(axiom.includes('href="https://opendkg.org/donate/"'), "axiom lost the donate link");
+  assert.ok(axiom.includes('href="https://opendkg.org/support/"'), "axiom lost the donate link");
   assert.ok(axiom.includes('id="videos"'), "axiom lost the videos section");
   assert.ok(axiom.includes("youtu.be/mbIE4DqWYQU"), "axiom lost the explainer video");
   assert.ok(axiom.includes("youtu.be/QkPPoDt-GYQ"), "axiom lost the agent-secrets video");
