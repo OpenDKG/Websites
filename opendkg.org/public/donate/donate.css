@@ -543,3 +543,40 @@
     flex-direction: column;
   }
 }
+
+@media (max-width: 640px) {
+  .donate-page {
+    padding-block: 32px 56px;
+  }
+  .donate-card,
+  .stripe-col,
+  .impact-card {
+    padding: 16px;
+  }
+  .stripe-card-header,
+  .stripe-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .payment-brands {
+    width: 100%;
+  }
+  .trust-pills {
+    gap: 8px;
+  }
+  .trust-pill {
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .stripe-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stripe-pill,
+  .stripe-cta {
+    min-height: 46px;
+    font-size: 14px;
+  }
+}
