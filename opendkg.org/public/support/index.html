@@ -60,11 +60,51 @@
     <section class="donate-card" aria-labelledby="card-title">
       <div class="donate-method">
         <div>
-          <h2 id="card-title">Card &amp; Fiat Donations <span>COMING SOON</span></h2>
-          <p>Stripe / direct card checkout is being prepared and will be added here soon.</p>
+          <h2 id="card-title">Card Support <span>STRIPE</span></h2>
+          <p>Voluntary open-source support contribution processed securely by Stripe.</p>
         </div>
       </div>
-      <p class="donate-note">In the meantime, you can support the project via Ethereum above or by contributing on GitHub.</p>
+      <p class="donate-note"><strong>What you are supporting:</strong> Voluntary funding for independent open-source development of Axiom and OpenDKG. No physical goods or paid license are required — all software remains free under GPL-3.0-or-later. Charges appear on your statement as <strong>OPENDKG SUPPORT</strong>. For any billing questions, email <a href="mailto:contact@opendkg.org">contact@opendkg.org</a>.</p>
+      <label class="donate-consent" style="display:flex;align-items:flex-start;gap:10px;margin:14px 0 12px;font-size:0.88rem;line-height:1.45;cursor:pointer;">
+        <input type="checkbox" id="stripe-consent" style="margin-top:3px;flex-shrink:0;">
+        <span>I understand this is a voluntary open-source support contribution and I agree to the <a href="/privacy/#payments">Privacy Policy</a>, including the international transfer and processing of payment data by <a href="https://stripe.com/privacy" rel="noopener">Stripe</a> (including to the United States and, where required, card networks, banks, and applicable regulators).</span>
+      </label>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="button" id="stripe-checkout-btn" data-stripe-url="" disabled style="opacity:0.55;cursor:not-allowed;">Support with Card via Stripe ↗</button>
+        <span class="donate-note" id="stripe-status" style="margin:0;">Check the consent box above to continue.</span>
+      </div>
+      <script>
+        (function () {
+          var cb = document.getElementById('stripe-consent');
+          var btn = document.getElementById('stripe-checkout-btn');
+          var st = document.getElementById('stripe-status');
+          if (!cb || !btn) return;
+          var url = (btn.getAttribute('data-stripe-url') || '').trim();
+          function sync() {
+            var ready = cb.checked && url.length > 0;
+            btn.disabled = !cb.checked;
+            btn.style.opacity = cb.checked ? '1' : '0.55';
+            btn.style.cursor = cb.checked ? 'pointer' : 'not-allowed';
+            if (!cb.checked) {
+              st.textContent = 'Check the consent box above to continue.';
+            } else if (!url) {
+              st.textContent = 'Stripe checkout link is being finalized — Ethereum (ETH) above is live now.';
+            } else {
+              st.textContent = 'Opens secure Stripe Checkout in a new tab.';
+            }
+          }
+          cb.addEventListener('change', sync);
+          btn.addEventListener('click', function () {
+            if (!cb.checked) return;
+            if (!url) {
+              st.textContent = 'Stripe checkout link is being finalized — Ethereum (ETH) above is live now.';
+              return;
+            }
+            window.open(url, '_blank', 'noopener,noreferrer');
+          });
+          sync();
+        })();
+      </script>
     </section>
 
     <section class="donate-card" aria-labelledby="community-title">
