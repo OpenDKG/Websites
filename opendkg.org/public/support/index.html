@@ -40,23 +40,6 @@
     <h1>Support OpenDKG &amp; Axiom</h1>
     <p class="donate-intro">Axiom and OpenDKG are independent, open-source security and privacy tools with zero tracking, zero ads, and no corporate backing. Your support keeps development, threat feeds, and cross-platform builds running.</p>
 
-    <section class="donate-card" aria-labelledby="eth-title">
-      <div class="donate-method">
-        <img class="donate-mark" src="/assets/ethereum.png" alt="" width="48" height="48">
-        <div>
-          <h2 id="eth-title">Ethereum <span>ETH</span></h2>
-          <p>Ethereum mainnet — available now</p>
-        </div>
-      </div>
-      <label for="eth-address">Recipient address</label>
-      <div class="donate-address">
-        <textarea id="eth-address" rows="2" readonly spellcheck="false" aria-describedby="eth-network">0xFac745f39D832BC6A7B6D7F306928aBDC2C6a8ED</textarea>
-        <button type="button" class="button" id="copy-address" hidden>Copy address</button>
-      </div>
-      <p class="donate-note" id="eth-network">Send only ETH on Ethereum mainnet to this address.</p>
-      <p class="donate-status" id="copy-status" role="status"></p>
-    </section>
-
     <section class="donate-card" aria-labelledby="card-title">
       <div class="donate-method">
         <div>
@@ -104,6 +87,23 @@
           sync();
         })();
       </script>
+    </section>
+
+    <section class="donate-card" aria-labelledby="eth-title">
+      <div class="donate-method">
+        <img class="donate-mark" src="/assets/ethereum.png" alt="" width="48" height="48">
+        <div>
+          <h2 id="eth-title">Ethereum <span>ETH</span></h2>
+          <p>Ethereum mainnet — available now</p>
+        </div>
+      </div>
+      <label for="eth-address">Recipient address</label>
+      <div class="donate-address">
+        <textarea id="eth-address" rows="2" readonly spellcheck="false" aria-describedby="eth-network">0xFac745f39D832BC6A7B6D7F306928aBDC2C6a8ED</textarea>
+        <button type="button" class="button" id="copy-address" hidden>Copy address</button>
+      </div>
+      <p class="donate-note" id="eth-network">Send only ETH on Ethereum mainnet to this address.</p>
+      <p class="donate-status" id="copy-status" role="status"></p>
     </section>
 
     <section class="donate-card" aria-labelledby="community-title">
