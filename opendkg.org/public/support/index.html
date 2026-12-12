@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support &amp; Donate | OpenDKG</title>
-  <meta name="description" content="Support Axiom and OpenDKG development with a donation or by contributing on GitHub.">
+  <title>Support OpenDKG &amp; Axiom</title>
+  <meta name="description" content="Back independent, ad-free open-source security &amp; privacy software. Support OpenDKG and Axiom via Stripe (monthly or one-time) or Ethereum.">
   <meta name="theme-color" content="#111317">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Support &amp; Donate | OpenDKG">
-  <meta property="og:description" content="Support Axiom and OpenDKG development with ETH donations (card / Stripe coming soon) or GitHub contributions.">
+  <meta property="og:title" content="Support OpenDKG &amp; Axiom">
+  <meta property="og:description" content="Help fund servers, domains, threat intelligence feeds, and active development of Axiom and OpenDKG.">
   <meta property="og:url" content="https://opendkg.org/support/">
   <link rel="canonical" href="https://opendkg.org/support/">
   <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
@@ -31,32 +31,74 @@
         <a href="/apps/">Apps</a>
         <a href="/#open-source">Open source</a>
         <a href="/#roadmap">Roadmap</a>
-        <a class="nav-donate" href="/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+        <a class="nav-donate" href="/support/" aria-current="page"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
         <a class="nav-github" href="https://github.com/OpenDKG" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
-  <main class="shell donate-page" id="main">
-    <h1>Support OpenDKG &amp; Axiom</h1>
-    <p class="donate-intro">Axiom and OpenDKG are independent, open-source security and privacy tools with zero tracking, zero ads, and no corporate backing. Your support keeps development, threat feeds, and cross-platform builds running.</p>
 
-    <section class="donate-card" aria-labelledby="card-title">
-      <div class="donate-method">
-        <div>
-          <h2 id="card-title">Card Support <span>STRIPE</span></h2>
-          <p>Voluntary open-source support contribution processed securely by Stripe.</p>
+  <main class="shell donate-page" id="main">
+    <section class="support-hero">
+      <p class="support-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>INDEPENDENT OPEN-SOURCE SECURITY</p>
+      <h1>Keep OpenDKG &amp; Axiom free, fast, and independent.</h1>
+      <p class="donate-intro">Every tool we build — Axiom Firewall, Privacy Shield, ThreatBridge Observatory, DKG Sidekick, and OpenDKG Workspace — ships with zero ads, zero tracking, and zero paywalls. Community support directly funds our servers, domains, daily threat intelligence feeds, and cross-platform builds.</p>
+      <div class="trust-pills" aria-label="Project commitments">
+        <span class="trust-pill">100% Open-Source · GPL-3.0</span>
+        <span class="trust-pill">Zero Telemetry · Zero Ads</span>
+        <span class="trust-pill">Encrypted Checkout via Stripe</span>
+      </div>
+    </section>
+
+    <!-- Primary Card Support (Stripe) -->
+    <section class="donate-card stripe-hero-card" aria-labelledby="card-title">
+      <div class="stripe-card-header">
+        <div class="donate-method">
+          <div class="stripe-shield-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l7 3v6c0 5-3.4 9.3-7 11-3.6-1.7-7-6-7-11V5l7-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="card-title">Support by Card <span class="badge-stripe">STRIPE</span></h2>
+            <p>Choose a monthly contribution or a one-time tip in USD. Cancel recurring support anytime.</p>
+          </div>
+        </div>
+
+        <div class="payment-brands" aria-label="Accepted payment methods">
+          <span class="pay-brand pay-visa" title="Visa">
+            <svg viewBox="0 0 48 16" width="38" height="13" aria-hidden="true"><text x="24" y="13" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-style="italic" font-size="13" fill="#ffffff">VISA</text></svg>
+          </span>
+          <span class="pay-brand pay-mc" title="Mastercard">
+            <svg viewBox="0 0 36 22" width="28" height="17" aria-hidden="true"><circle cx="13" cy="11" r="8" fill="#eb001b"/><circle cx="23" cy="11" r="8" fill="#f79e1b" fill-opacity="0.88"/></svg>
+          </span>
+          <span class="pay-brand pay-amex" title="American Express">
+            <svg viewBox="0 0 48 16" width="38" height="13" aria-hidden="true"><text x="24" y="12.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10.5" fill="#7dd3fc">AMEX</text></svg>
+          </span>
+          <span class="pay-brand pay-wallet" title="Apple Pay">
+            <svg viewBox="0 0 58 16" width="48" height="13" aria-hidden="true"><text x="29" y="12.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#e2e8f0">Apple Pay</text></svg>
+          </span>
+          <span class="pay-brand pay-wallet" title="Google Pay">
+            <svg viewBox="0 0 58 16" width="48" height="13" aria-hidden="true"><text x="29" y="12.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="10.5" fill="#e2e8f0">G Pay</text></svg>
+          </span>
+          <span class="pay-brand pay-link" title="Stripe Link">
+            <svg viewBox="0 0 44 16" width="34" height="13" aria-hidden="true"><text x="22" y="12.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="10.5" fill="#34d399">link</text></svg>
+          </span>
         </div>
       </div>
-      <p class="donate-note"><strong>What you are supporting:</strong> Voluntary funding for independent open-source development of Axiom and OpenDKG. No physical goods or paid license are required — all software remains free under GPL-3.0-or-later. Charges appear on your statement as <strong>OPENDKG SUPPORT</strong>. For any billing questions, email <a href="mailto:contact@opendkg.org">contact@opendkg.org</a>.</p>
+
       <label class="donate-consent">
         <input type="checkbox" id="stripe-consent">
-        <span>I understand this is a voluntary open-source support contribution and I agree to the <a href="/privacy/#payments">Privacy Policy</a>, including the international transfer and processing of payment data by <a href="https://stripe.com/privacy" rel="noopener">Stripe</a> (including to the United States and, where required, card networks, banks, and applicable regulators).</span>
+        <span>I understand this is a voluntary open-source support contribution (software remains free under GPL-3.0) and I agree to the <a href="/privacy/#payments">Privacy Policy</a>, including international payment processing by <a href="https://stripe.com/privacy" rel="noopener">Stripe</a> (including the United States, card networks, banks, and applicable regulators).</span>
       </label>
 
       <div class="stripe-columns">
-        <div class="stripe-col">
+        <div class="stripe-col stripe-col-featured">
           <div>
-            <p class="stripe-section-label">Monthly recurring <span>cancel anytime</span></p>
+            <div class="stripe-col-head">
+              <p class="stripe-section-label">Monthly recurring <span>cancel anytime</span></p>
+              <span class="col-tag">SUSTAINS INFRASTRUCTURE</span>
+            </div>
             <div class="stripe-grid stripe-grid-2" id="stripe-recurring-tiers" role="radiogroup" aria-label="Monthly recurring amount">
               <button type="button" class="stripe-pill stripe-tier-choice" data-label="$5/mo" data-stripe-url="https://buy.stripe.com/dRm00l7YTgyd5iMfYucfK0b" aria-pressed="false">$5<span>/mo</span></button>
               <button type="button" class="stripe-pill stripe-tier-choice is-selected" data-label="$10/mo" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" aria-pressed="true">$10<span>/mo</span></button>
@@ -69,7 +111,10 @@
 
         <div class="stripe-col">
           <div>
-            <p class="stripe-section-label">One-time payment <span>USD</span></p>
+            <div class="stripe-col-head">
+              <p class="stripe-section-label">One-time contribution <span>USD</span></p>
+              <span class="col-tag col-tag-muted">ANY AMOUNT HELPS</span>
+            </div>
             <div class="stripe-grid stripe-grid-3">
               <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/eVq4gB4MH2HnbHa13AcfK00" disabled>$3</button>
               <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm00ldjd0zf26A6nUcfK01" disabled>$5</button>
@@ -79,42 +124,92 @@
               <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIdRbbb5eq55iMdQmcfK0a" disabled>$100</button>
             </div>
           </div>
-          <button type="button" class="stripe-pill stripe-custom-btn stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled>Custom amount ($3+) ↗</button>
+          <button type="button" class="stripe-pill stripe-custom-btn stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled>Choose a custom amount ($3+) ↗</button>
         </div>
       </div>
 
-      <p class="donate-note stripe-status-note" id="stripe-status">Check the consent box above to unlock Stripe Checkout.</p>
+      <div class="stripe-footer-bar">
+        <p class="donate-note stripe-status-note" id="stripe-status">Check the consent box above to unlock Stripe Checkout.</p>
+        <p class="stripe-descriptor-note">Bank statement: <strong>OPENDKG SUPPORT</strong> · Billing help: <a href="mailto:contact@opendkg.org">contact@opendkg.org</a></p>
+      </div>
     </section>
 
-    <section class="donate-card" aria-labelledby="eth-title">
-      <div class="donate-method">
-        <img class="donate-mark" src="/assets/ethereum.png" alt="" width="48" height="48">
-        <div>
-          <h2 id="eth-title">Ethereum <span>ETH</span></h2>
-          <p>Ethereum mainnet — available now</p>
-        </div>
+    <!-- Where Your Support Goes -->
+    <section class="impact-section" aria-labelledby="impact-title">
+      <div class="impact-header">
+        <p class="support-eyebrow">WHY YOUR SUPPORT MATTERS</p>
+        <h2 id="impact-title">Directly funding servers, domains, production &amp; protection.</h2>
       </div>
-      <label for="eth-address">Recipient address</label>
-      <div class="donate-address">
-        <textarea id="eth-address" rows="2" readonly spellcheck="false" aria-describedby="eth-network">0xFac745f39D832BC6A7B6D7F306928aBDC2C6a8ED</textarea>
-        <button type="button" class="button" id="copy-address" hidden>Copy address</button>
+      <div class="impact-grid">
+        <article class="impact-card">
+          <div class="impact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+          </div>
+          <h3>Servers &amp; Edge Relays</h3>
+          <p>Keeps our 24/7 ThreatBridge Observatory, Blackbox &amp; DKG edge relays, and daily 266k+ threat feed pipelines online worldwide.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>Domains &amp; Releases</h3>
+          <p>Pays for domains, hosting, code signing certificates, and automated cross-platform builds for Windows, macOS, and Linux.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Active Protection</h3>
+          <p>Funds continuous engineering on Axiom Firewall, Anti-Ransomware, Privacy Shield DoH, and AI/MCP Agent Guard.</p>
+        </article>
+        <article class="impact-card">
+          <div class="impact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Zero Ads &amp; Independence</h3>
+          <p>Ensures OpenDKG stays 100% independent — no telemetry, no corporate ad trackers, and no locking security behind paywalls.</p>
+        </article>
       </div>
-      <p class="donate-note" id="eth-network">Send only ETH on Ethereum mainnet to this address.</p>
-      <p class="donate-status" id="copy-status" role="status"></p>
     </section>
 
-    <section class="donate-card" aria-labelledby="community-title">
-      <div class="donate-method">
-        <div>
-          <h2 id="community-title">Need Help or Want to Contribute?</h2>
-          <p>Report bugs, request features, or star Axiom on GitHub.</p>
+    <!-- Secondary Support Channels: Crypto + GitHub -->
+    <div class="secondary-grid">
+      <section class="donate-card secondary-card" aria-labelledby="eth-title">
+        <div class="donate-method">
+          <img class="donate-mark" src="/assets/ethereum.png" alt="" width="44" height="44">
+          <div>
+            <h2 id="eth-title">Ethereum <span>ETH</span></h2>
+            <p>Direct on-chain support on Ethereum mainnet</p>
+          </div>
         </div>
-      </div>
-      <p class="donate-note">
-        <a href="https://github.com/OpenDKG/Axiom/issues" rel="noopener">Open an Axiom issue on GitHub ↗</a> ·
-        <a href="https://github.com/OpenDKG/Axiom" rel="noopener">Star OpenDKG/Axiom ↗</a>
-      </p>
-    </section>
+        <label for="eth-address">Recipient address</label>
+        <div class="donate-address">
+          <textarea id="eth-address" rows="2" readonly spellcheck="false" aria-describedby="eth-network">0xFac745f39D832BC6A7B6D7F306928aBDC2C6a8ED</textarea>
+          <button type="button" class="stripe-pill copy-btn" id="copy-address" hidden>Copy</button>
+        </div>
+        <p class="donate-note" id="eth-network">Send only ETH on Ethereum mainnet to this address.</p>
+        <p class="donate-status" id="copy-status" role="status"></p>
+      </section>
+
+      <section class="donate-card secondary-card" aria-labelledby="community-title">
+        <div class="donate-method">
+          <div class="stripe-shield-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="community-title">Contribute on GitHub</h2>
+            <p>Every star, bug report, and PR helps grow the community</p>
+          </div>
+        </div>
+        <p class="donate-note">Can't contribute financially right now? Starring our repositories, testing releases, or sharing Axiom with others helps just as much.</p>
+        <div class="community-links">
+          <a class="stripe-pill community-link" href="https://github.com/OpenDKG/Axiom" rel="noopener">Star OpenDKG/Axiom ↗</a>
+          <a class="stripe-pill community-link" href="https://github.com/OpenDKG/Axiom/issues" rel="noopener">Report an Issue ↗</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
