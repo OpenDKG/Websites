@@ -53,27 +53,44 @@ if (oneTimeToggle && oneTimePanel) {
 }
 
 if (stripeConsent && stripeButtons.length > 0) {
-  const syncStripe = () => {
-    const ok = stripeConsent.checked;
-    stripeButtons.forEach((btn) => {
-      btn.disabled = !ok;
-    });
+  const consentBox = stripeConsent.closest(".donate-consent");
+
+  const clearConsentError = () => {
+    if (consentBox) {
+      consentBox.classList.remove("is-error");
+    }
     if (stripeStatus) {
-      stripeStatus.textContent = ok
-        ? "Ready — click the button above to open secure Stripe Checkout in a new tab (USD)."
-        : "Check the consent box above to unlock Stripe Checkout.";
+      stripeStatus.classList.remove("is-error");
+      stripeStatus.textContent = stripeConsent.checked
+        ? "Ready — select any amount to open secure Stripe Checkout in a new tab (USD)."
+        : "Select an amount and confirm the Privacy Policy consent above to continue.";
     }
   };
 
-  stripeConsent.addEventListener("change", syncStripe);
+  stripeConsent.addEventListener("change", clearConsentError);
+
   stripeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!stripeConsent.checked) return;
+      if (!stripeConsent.checked) {
+        if (consentBox) {
+          consentBox.classList.remove("is-error");
+          void consentBox.offsetWidth;
+          consentBox.classList.add("is-error");
+          consentBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        stripeConsent.focus({ preventScroll: true });
+        if (stripeStatus) {
+          stripeStatus.classList.add("is-error");
+          stripeStatus.textContent = "Please check the consent box above before proceeding to Stripe Checkout.";
+        }
+        return;
+      }
       const url = (btn.getAttribute("data-stripe-url") || "").trim();
       if (url) {
         window.open(url, "_blank", "noopener,noreferrer");
       }
     });
   });
-  syncStripe();
+
+  clearConsentError();
 }
