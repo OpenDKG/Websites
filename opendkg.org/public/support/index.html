@@ -69,38 +69,37 @@
         <input type="checkbox" id="stripe-consent" style="margin-top:3px;flex-shrink:0;">
         <span>I understand this is a voluntary open-source support contribution and I agree to the <a href="/privacy/#payments">Privacy Policy</a>, including the international transfer and processing of payment data by <a href="https://stripe.com/privacy" rel="noopener">Stripe</a> (including to the United States and, where required, card networks, banks, and applicable regulators).</span>
       </label>
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <button type="button" class="button" id="stripe-checkout-btn" data-stripe-url="" disabled style="opacity:0.55;cursor:not-allowed;">Support with Card via Stripe ↗</button>
-        <span class="donate-note" id="stripe-status" style="margin:0;">Check the consent box above to continue.</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;" id="stripe-buttons">
+        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/eVq4gB4MH2HnbHa13AcfK00" disabled style="opacity:0.5;cursor:not-allowed;">$3 ↗</button>
+        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm00ldjd0zf26A6nUcfK01" disabled style="opacity:0.5;cursor:not-allowed;">$5 ↗</button>
+        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIcN7a71bdTh1u4fMcfK02" disabled style="opacity:0.5;cursor:not-allowed;">$10 ↗</button>
+        <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled style="opacity:0.5;cursor:not-allowed;">Custom ($3+) ↗</button>
       </div>
+      <p class="donate-note" id="stripe-status" style="margin-top:10px;">Check the consent box above to unlock Stripe Checkout.</p>
       <script>
         (function () {
           var cb = document.getElementById('stripe-consent');
-          var btn = document.getElementById('stripe-checkout-btn');
+          var btns = document.querySelectorAll('.stripe-pay-btn');
           var st = document.getElementById('stripe-status');
-          if (!cb || !btn) return;
-          var url = (btn.getAttribute('data-stripe-url') || '').trim();
+          if (!cb || !btns.length) return;
           function sync() {
-            var ready = cb.checked && url.length > 0;
-            btn.disabled = !cb.checked;
-            btn.style.opacity = cb.checked ? '1' : '0.55';
-            btn.style.cursor = cb.checked ? 'pointer' : 'not-allowed';
-            if (!cb.checked) {
-              st.textContent = 'Check the consent box above to continue.';
-            } else if (!url) {
-              st.textContent = 'Stripe checkout link is being finalized — Ethereum (ETH) above is live now.';
-            } else {
-              st.textContent = 'Opens secure Stripe Checkout in a new tab.';
-            }
+            var ok = cb.checked;
+            btns.forEach(function (b) {
+              b.disabled = !ok;
+              b.style.opacity = ok ? '1' : '0.5';
+              b.style.cursor = ok ? 'pointer' : 'not-allowed';
+            });
+            st.textContent = ok
+              ? 'Select an amount above to open secure Stripe Checkout in a new tab (USD).'
+              : 'Check the consent box above to unlock Stripe Checkout.';
           }
           cb.addEventListener('change', sync);
-          btn.addEventListener('click', function () {
-            if (!cb.checked) return;
-            if (!url) {
-              st.textContent = 'Stripe checkout link is being finalized — Ethereum (ETH) above is live now.';
-              return;
-            }
-            window.open(url, '_blank', 'noopener,noreferrer');
+          btns.forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!cb.checked) return;
+              var url = (b.getAttribute('data-stripe-url') || '').trim();
+              if (url) window.open(url, '_blank', 'noopener,noreferrer');
+            });
           });
           sync();
         })();
