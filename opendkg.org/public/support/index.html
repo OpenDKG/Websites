@@ -55,28 +55,31 @@
 
       <div class="stripe-columns">
         <div class="stripe-col">
-          <p class="stripe-section-label">Monthly recurring <span>cancel anytime</span></p>
-          <div class="stripe-buttons" id="stripe-recurring-tiers" role="radiogroup" aria-label="Monthly recurring amount">
-            <button type="button" class="button stripe-tier-choice is-selected" data-label="$10/mo" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" aria-pressed="true">$10 / mo</button>
-            <button type="button" class="button stripe-tier-choice" data-label="$25/mo" data-stripe-url="https://buy.stripe.com/fZu7sN92XbdT26AeUqcfK07" aria-pressed="false">$25 / mo</button>
-            <button type="button" class="button stripe-tier-choice" data-label="$50/mo" data-stripe-url="https://buy.stripe.com/5kQcN7djd81H12w27EcfK08" aria-pressed="false">$50 / mo</button>
+          <div>
+            <p class="stripe-section-label">Monthly recurring <span>cancel anytime</span></p>
+            <div class="stripe-grid stripe-grid-2" id="stripe-recurring-tiers" role="radiogroup" aria-label="Monthly recurring amount">
+              <button type="button" class="stripe-pill stripe-tier-choice" data-label="$5/mo" data-stripe-url="https://buy.stripe.com/dRm00l7YTgyd5iMfYucfK0b" aria-pressed="false">$5<span>/mo</span></button>
+              <button type="button" class="stripe-pill stripe-tier-choice is-selected" data-label="$10/mo" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" aria-pressed="true">$10<span>/mo</span></button>
+              <button type="button" class="stripe-pill stripe-tier-choice" data-label="$25/mo" data-stripe-url="https://buy.stripe.com/fZu7sN92XbdT26AeUqcfK07" aria-pressed="false">$25<span>/mo</span></button>
+              <button type="button" class="stripe-pill stripe-tier-choice" data-label="$50/mo" data-stripe-url="https://buy.stripe.com/5kQcN7djd81H12w27EcfK08" aria-pressed="false">$50<span>/mo</span></button>
+            </div>
           </div>
-          <div class="stripe-primary-row">
-            <button type="button" class="button stripe-primary-cta stripe-pay-btn" id="stripe-recurring-cta" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" disabled>Support $10/mo via Stripe ↗</button>
-          </div>
+          <button type="button" class="stripe-cta stripe-pay-btn" id="stripe-recurring-cta" data-stripe-url="https://buy.stripe.com/cNi3cx4MHdm1dPi8w2cfK06" disabled>Support $10/mo via Stripe ↗</button>
         </div>
 
         <div class="stripe-col">
-          <p class="stripe-section-label">One-time payment <span>USD</span></p>
-          <div class="stripe-buttons">
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/eVq4gB4MH2HnbHa13AcfK00" disabled>$3 ↗</button>
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm00ldjd0zf26A6nUcfK01" disabled>$5 ↗</button>
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIcN7a71bdTh1u4fMcfK02" disabled>$10 ↗</button>
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm4gBfrl5Tz4eI4fMcfK09" disabled>$25 ↗</button>
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/aFabJ34MH6XDh1u9A6cfK05" disabled>$50 ↗</button>
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIdRbbb5eq55iMdQmcfK0a" disabled>$100 ↗</button>
-            <button type="button" class="button stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled>Custom ($3+) ↗</button>
+          <div>
+            <p class="stripe-section-label">One-time payment <span>USD</span></p>
+            <div class="stripe-grid stripe-grid-3">
+              <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/eVq4gB4MH2HnbHa13AcfK00" disabled>$3</button>
+              <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm00ldjd0zf26A6nUcfK01" disabled>$5</button>
+              <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIcN7a71bdTh1u4fMcfK02" disabled>$10</button>
+              <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/dRm4gBfrl5Tz4eI4fMcfK09" disabled>$25</button>
+              <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/aFabJ34MH6XDh1u9A6cfK05" disabled>$50</button>
+              <button type="button" class="stripe-pill stripe-pay-btn" data-stripe-url="https://donate.stripe.com/3cIdRbbb5eq55iMdQmcfK0a" disabled>$100</button>
+            </div>
           </div>
+          <button type="button" class="stripe-pill stripe-custom-btn stripe-pay-btn" data-stripe-url="https://donate.stripe.com/28E7sN92X6XD7qU3bIcfK03" disabled>Custom amount ($3+) ↗</button>
         </div>
       </div>
 
