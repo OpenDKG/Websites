@@ -27,3 +27,56 @@ body{background:var(--bg)}
 @media(max-width:860px){.section-head{column-gap:24px}.logo-link img{width:176px}}
 @media(max-width:640px){.logo-link img{width:143px}.nav-bar{gap:12px}.footer-brand img{width:166px}.nav-cta{padding-inline:11px}.hero h1{font-size:clamp(34px,8.5vw,49px)}}
 @media(max-width:360px){.logo-link img{width:120px}.nav-cta{font-size:10px;gap:5px;padding-inline:8px}.menu-toggle{width:38px}}
+
+/* Mobile responsive guardrails (hero stacking, platform cards, figcaption wrapping, code overflow) */
+.intelligence-map > figcaption {
+  display: block !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.intelligence-map > figcaption .map-foot-dot {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  margin-top: 0;
+}
+.intelligence-map > figcaption code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .home-page .hero,
+  .hero {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    gap: 2rem !important;
+  }
+  .home-page .hero > *,
+  .hero > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-visual {
+    transform: none !important;
+  }
+}
+@media (max-width: 680px) {
+  .platform-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .platform-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+  pre, .code-block, .cli-snippet, .install-cmd, .terminal {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .theme-switcher {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    height: auto;
+  }
+}

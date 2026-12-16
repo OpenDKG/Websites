@@ -549,31 +549,48 @@ img, svg { max-width: 100%; }
 }
 
 @media (max-width: 620px) {
-  .shell { padding-inline: 20px; }
+  .shell { padding-inline: 16px; }
+  .nav-bar {
+    padding-block: 8px 6px;
+    gap: 6px 12px;
+  }
   .nav {
     width: 100%;
-    gap: 4px 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    padding-bottom: 2px;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
   }
   .nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 34px;
+    font-size: 13px;
   }
   .nav-github {
     gap: 4px;
+    padding: 5px 10px;
+    font-size: 12px;
   }
-  .hero { padding-block: 58px 60px; }
-  .hero h1 { font-size: clamp(34px, 9.6vw, 46px); }
+  .hero { padding-block: 38px 46px; }
+  .hero h1 { font-size: clamp(30px, 8.8vw, 42px); }
   .lede { font-size: 14.5px; }
-  .actions { gap: 18px; margin-top: 28px; }
+  .actions { gap: 14px; margin-top: 24px; }
   .index-row { padding: 13px 16px; }
   .index-foot { padding-inline: 16px; }
   .strip-copy { font-size: 13.5px; }
-  .section { padding-block: 68px; }
-  .card { padding: 22px; }
-  .band { padding: 28px 22px; }
+  .section { padding-block: 56px; }
+  .card { padding: 20px; }
+  .band { padding: 24px 18px; }
   .band-actions { align-items: flex-start; }
-  .footer-grid { padding-block: 34px 28px; }
+  .footer-grid { padding-block: 30px 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
