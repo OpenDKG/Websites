@@ -50,12 +50,12 @@ test("homepage has a roadmap preview section that uses external CSS only", () =>
   assert.ok(!/\sstyle="/i.test(html), "index.html contains an inline style attribute");
 });
 
-test("roadmap lists Axiom and Windows-ready tools in Now and cross-platform packaging in Next", () => {
+test("roadmap lists IronShroud and Windows-ready tools in Now and cross-platform packaging in Next", () => {
   const html = read("index.html");
   const now = html.match(/<article class="phase phase-now"[\s\S]*?<\/article>/);
   assert.ok(now, "missing Now phase card");
-  assert.ok(now[0].includes('href="/axiom/"'), "Now phase missing Axiom");
-  assert.ok(now[0].includes('href="/mcp-guard/"'), "Now phase missing Axiom MCP Guard");
+  assert.ok(now[0].includes('href="/ironshroud/"'), "Now phase missing IronShroud");
+  assert.ok(now[0].includes('href="/mcp-guard/"'), "Now phase missing IronShroud MCP Guard");
   assert.ok(now[0].includes('href="/graph/"'), "Now phase missing DKG Graph Local");
   const next = html.match(/<article class="phase phase-next"[\s\S]*?<\/article>/);
   assert.ok(next, "missing Next phase card");

@@ -189,7 +189,7 @@
   opacity: .95;
 }
 
-.app-card[data-accent="axiom"] {
+.app-card[data-accent="ironshroud"] {
   --card-accent: #cbd5e1;
   --card-accent-bg: rgba(203, 213, 225, 0.1);
   --card-accent-border: rgba(203, 213, 225, 0.28);

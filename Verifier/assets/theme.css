@@ -603,20 +603,20 @@ html, body {
   color: #989083;
 }
 
-.map-axiom {
+.map-ironshroud {
   border-color: #E5A93B;
   background: linear-gradient(145deg, #262119 0%, #171410 85%);
   box-shadow: 0 0 36px rgba(184, 125, 30, 0.18);
 }
 
-.map-axiom > img {
+.map-ironshroud > img {
   width: 96px;
   height: 96px;
   object-fit: contain;
   margin-block: 12px 14px;
 }
 
-.map-axiom > strong {
+.map-ironshroud > strong {
   font-size: 20px;
   letter-spacing: 0.12em;
   color: #F5F3EE;
@@ -627,7 +627,7 @@ html, body {
   color: #F3C969;
 }
 
-.map-axiom > p {
+.map-ironshroud > p {
   color: #CFC9BE;
 }
 
@@ -753,7 +753,7 @@ html, body {
   .pipeline-summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .map-axiom > img {
+  .map-ironshroud > img {
     width: 84px;
     height: 84px;
   }
@@ -769,11 +769,11 @@ html, body {
   .install-grid {
     grid-template-columns: 1fr;
   }
-  .map-axiom::before,
-  .map-axiom::after {
+  .map-ironshroud::before,
+  .map-ironshroud::after {
     background: linear-gradient(#B87D1E, #F3C969);
   }
-  .map-axiom > img {
+  .map-ironshroud > img {
     width: 92px;
     height: 92px;
   }

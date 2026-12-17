@@ -11,6 +11,6 @@ test("CSP on /* permits self-hosted fonts referenced in public/styles.css", () =
   const headers = fs.readFileSync(path.join(rootDir, "public", "_headers"), "utf8");
 
   assert.match(styles, /@font-face[\s\S]*\/assets\/fonts\//);
-  const globalBlock = headers.split("\n# The Axiom site")[0];
+  const globalBlock = headers.split("\n# The IronShroud site")[0];
   assert.match(globalBlock, /font-src\s+'self'/);
 });

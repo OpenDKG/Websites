@@ -4,7 +4,7 @@ Static marketing and documentation landing page for **DKG Graph Local**, served 
 
 ## Structure
 
-- `index.html` — Single-page site adapted from the OpenDKG/Axiom layout and styled for DKG Graph Local.
+- `index.html` — Single-page site adapted from the OpenDKG/IronShroud layout and styled for DKG Graph Local.
 - `assets/theme.css` — Dark Glass Sapphire-Ice & Mint stylesheet loaded after the shared base layers (`site.css`, `titanium.css`, `refinements.css`, `silver-home.css`, `silver-effects.css`, `nav-donate.css`, `privacy-notice.css`).
 - `assets/site.js` & `assets/privacy-notice.js` — Deferred client scripts for mobile navigation toggle, footer year, and localStorage dismissal of the zero-cookie privacy notice.
 - `assets/app-screenshot.png`, `assets/hero-banner.png`, `assets/app-icon.png`, `assets/icon-32.png`, `assets/icon-128.png` — Product visuals and icons.

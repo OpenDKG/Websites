@@ -501,7 +501,7 @@ h1, h2, h3, h4 {
 .arch-stats span { display: block; font-size: 9.5px; color: var(--muted); font-weight: 800; letter-spacing: .08em; }
 .arch-stats strong { display: block; color: var(--white); font-size: 12.5px; margin-top: 4px; }
 
-/* Ecosystem (OriginTrail DKG + Umanitek Agent Blackbox — Axiom style) */
+/* Ecosystem (OriginTrail DKG + Umanitek Agent Blackbox — IronShroud style) */
 .ecosystem-map {
   background: var(--titanium-panel);
   border: 1px solid var(--border-strong);

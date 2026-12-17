@@ -42,7 +42,7 @@
   <!-- Left column: Clients -->
   <rect x="40" y="92" width="330" height="72" rx="10" fill="url(#card)" stroke="#24344A" stroke-width="1.5"/>
   <text x="60" y="122" fill="#F1F5F9" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">Desktop Applications</text>
-  <text x="60" y="145" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="12">Axiom · Electron · .NET · Tauri</text>
+  <text x="60" y="145" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="12">IronShroud · Electron · .NET · Tauri</text>
 
   <rect x="40" y="182" width="330" height="72" rx="10" fill="url(#card)" stroke="#24344A" stroke-width="1.5"/>
   <text x="60" y="212" fill="#F1F5F9" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">AI Agents via MCP stdio</text>

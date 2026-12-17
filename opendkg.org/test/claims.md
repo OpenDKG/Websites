@@ -12,35 +12,35 @@ Every product statement on the site should appear here with a basis. “Owner di
 | Home | OpenDKG is an umbrella for several independent projects; not all are security tools. | https://wiki.dkgswarm.com/working/projects/portfolio and public project status | Public fact |
 | Home, transparency | No partnership or endorsement is implied by third-party integration. | https://github.com/OpenDKG/.github and https://github.com/OpenDKG/.github/blob/main/GOVERNANCE.md | Public governance |
 | Home | The site uses no cookies, analytics, or third-party requests. | Implementation: no scripts, no external fonts, no images or calls | Local verification |
-| Home, 2026-11-16 (corrected) | OpenDKG is a small collaborative initiative; its work includes open-source applications, connectors and tools, from everyday utilities to privacy, security and community tools. The three featured projects are current examples, not the whole scope. Their starting problems are agent file, command and network access; repeated assistant work; and scam reports trapped in one Telegram group. | https://github.com/OpenDKG profile README ("applications, connectors and tools"; "everyday utilities, integrations, automation, community tools, developer tools and privacy or security features"; "No particular technology or product defines the entire initiative"); https://opendkg.org/axiom/, https://dkgswarm.com/, https://tracabot.com/ | Public org profile + public project descriptions; owner-approved positioning |
+| Home, 2026-11-16 (corrected) | OpenDKG is a small collaborative initiative; its work includes open-source applications, connectors and tools, from everyday utilities to privacy, security and community tools. The three featured projects are current examples, not the whole scope. Their starting problems are agent file, command and network access; repeated assistant work; and scam reports trapped in one Telegram group. | https://github.com/OpenDKG profile README ("applications, connectors and tools"; "everyday utilities, integrations, automation, community tools, developer tools and privacy or security features"; "No particular technology or product defines the entire initiative"); https://opendkg.org/ironshroud/, https://dkgswarm.com/, https://tracabot.com/ | Public org profile + public project descriptions; owner-approved positioning |
 | Home metadata, 2026-11-16 (corrected) | Title and descriptions describe broad scope (privacy, security, everyday use; open-source applications, connectors and tools) and do not define the initiative by the three examples. | Same org profile; project pages | Public org profile; owner-approved positioning |
-| Home, 2026-11-16 | Axiom, DKG Swarm and TRACaBot are the featured projects; links point to their public sites. | The three public sites above; https://github.com/OpenDKG/dkgswarm | Public fact |
+| Home, 2026-11-16 | IronShroud, DKG Swarm and TRACaBot are the featured projects; links point to their public sites. | The three public sites above; https://github.com/OpenDKG/dkgswarm | Public fact |
 | Home, 2026-11-16 | The projects are separate, not one product; source is public where available; this page only links to them, sets no cookies and loads nothing from third parties. | Org profile https://github.com/OpenDKG; public repositories; implementation: no scripts, forms, cookies or external requests | Public fact + local verification |
 | Home, 2026-11-16 | DKG Swarm's source and the organization's contribution and governance rules are public on GitHub. | https://github.com/OpenDKG/dkgswarm; https://github.com/OpenDKG/.github (CONTRIBUTING.md, GOVERNANCE.md) | Public fact |
 | Home, 2026-11-16 | No cookies, analytics or third-party requests. | Live audit 2026-11-16: four same-origin requests (`/`, `/home.css`, `/assets/opendkg-logo.png`, `/favicon-opendkg.png`), no scripts | Local verification |
 
-## Axiom
+## IronShroud
 
 | Page | Claim | Basis | Status |
 | --- | --- | --- | --- |
-| Axiom, home | Axiom is a Windows network monitor and firewall manager. | https://wiki.dkgswarm.com/projects/axiom/overview | Public fact |
-| Axiom, home | Axiom manages only its own Windows Firewall rules; Windows remains the enforcement authority. | https://wiki.dkgswarm.com/projects/axiom/overview | Public fact |
-| Axiom, home | Core monitoring and firewall management are local; optional integrations are separate. | https://wiki.dkgswarm.com/projects/axiom/overview | Public fact |
-| Axiom, home | Axiom is an independent project documented in the OpenDKG portfolio. | https://wiki.dkgswarm.com/projects/axiom/overview and https://wiki.dkgswarm.com/working/projects/portfolio | Public fact |
-| Axiom | GPL-3.0-or-later. | https://wiki.dkgswarm.com/projects/axiom/overview | Public fact |
-| Axiom | Windows is the current platform. | https://wiki.dkgswarm.com/projects/axiom/overview | Public fact |
-| Axiom, home, transparency | Axiom is in active development with public builds and source; releases may be previews, and the project is not audited or production-ready. | https://github.com/OpenDKG/Axiom and https://github.com/OpenDKG/Axiom/releases/latest (checked 2026-11-21: `v1.4.8`, non-draft, non-prerelease) | Public repository + release metadata; owner direction 2026-11-21 supersedes the 2026-11-14 launch placeholder |
-| Axiom, home, Blackbox, transparency | The Axiom package includes Guardian Agent Blackbox as an optional agent guardrail. | Owner direction, 2026-11-14 | Owner-approved package direction; not an independent runtime test |
-| `/axiom/`, home, `/apps/` (2026-11-25) | Windows x64 is a development build pending clean-machine QA; macOS and Linux builds are previews; no build is audited. Wording such as "current release" or "current installer" is not used. | Project status: active development, clean-machine QA not completed; enforced by `axiom-release.test.mjs` | Public status, test-enforced |
-| Axiom | Axiom does not replace Windows security or guarantee protection. | Public project limits and vendor/owner boundary; no absolute claims permitted | Editorial boundary |
-| Axiom | Agent blocking is a separate layer and depends on Blackbox and the agent host. | https://wiki.dkgswarm.com/projects/axiom/overview and Blackbox vendor docs | Public fact + vendor description |
-| Home, Axiom, 2026-11-21 (supersedes 2026-11-16) | AI agent security; public builds in active development. Windows x64 installer and portable ZIP; Ubuntu 24.04 amd64 and Intel macOS previews (the macOS build is ad-hoc signed and its network extension needs separate activation); checksums in `SHA256SUMS.txt`; not audited or production-ready; firewall, DNS or agent-hook changes can interrupt connectivity or block tools. Source at https://github.com/OpenDKG/Axiom (`GPL-3.0-or-later`); downloads at https://github.com/OpenDKG/Axiom/releases/latest. | Release metadata and asset names checked 2026-11-21 via the public GitHub API; risk caveat quoted from the public repository README | Public repository + release fact; owner-approved 2026-11-21 |
+| IronShroud, home | IronShroud is a Windows network monitor and firewall manager. | https://wiki.dkgswarm.com/projects/ironshroud/overview | Public fact |
+| IronShroud, home | IronShroud manages only its own Windows Firewall rules; Windows remains the enforcement authority. | https://wiki.dkgswarm.com/projects/ironshroud/overview | Public fact |
+| IronShroud, home | Core monitoring and firewall management are local; optional integrations are separate. | https://wiki.dkgswarm.com/projects/ironshroud/overview | Public fact |
+| IronShroud, home | IronShroud is an independent project documented in the OpenDKG portfolio. | https://wiki.dkgswarm.com/projects/ironshroud/overview and https://wiki.dkgswarm.com/working/projects/portfolio | Public fact |
+| IronShroud | GPL-3.0-or-later. | https://wiki.dkgswarm.com/projects/ironshroud/overview | Public fact |
+| IronShroud | Windows is the current platform. | https://wiki.dkgswarm.com/projects/ironshroud/overview | Public fact |
+| IronShroud, home, transparency | IronShroud is in active development with public builds and source; releases may be previews, and the project is not audited or production-ready. | https://github.com/OpenDKG/IronShroud and https://github.com/OpenDKG/IronShroud/releases/latest (checked 2026-11-21: `v1.4.8`, non-draft, non-prerelease) | Public repository + release metadata; owner direction 2026-11-21 supersedes the 2026-11-14 launch placeholder |
+| IronShroud, home, Blackbox, transparency | The IronShroud package includes Guardian Agent Blackbox as an optional agent guardrail. | Owner direction, 2026-11-14 | Owner-approved package direction; not an independent runtime test |
+| `/ironshroud/`, home, `/apps/` (2026-11-25) | Windows x64 is a development build pending clean-machine QA; macOS and Linux builds are previews; no build is audited. Wording such as "current release" or "current installer" is not used. | Project status: active development, clean-machine QA not completed; enforced by `ironshroud-release.test.mjs` | Public status, test-enforced |
+| IronShroud | IronShroud does not replace Windows security or guarantee protection. | Public project limits and vendor/owner boundary; no absolute claims permitted | Editorial boundary |
+| IronShroud | Agent blocking is a separate layer and depends on Blackbox and the agent host. | https://wiki.dkgswarm.com/projects/ironshroud/overview and Blackbox vendor docs | Public fact + vendor description |
+| Home, IronShroud, 2026-11-21 (supersedes 2026-11-16) | AI agent security; public builds in active development. Windows x64 installer and portable ZIP; Ubuntu 24.04 amd64 and Intel macOS previews (the macOS build is ad-hoc signed and its network extension needs separate activation); checksums in `SHA256SUMS.txt`; not audited or production-ready; firewall, DNS or agent-hook changes can interrupt connectivity or block tools. Source at https://github.com/OpenDKG/IronShroud (`GPL-3.0-or-later`); downloads at https://github.com/OpenDKG/IronShroud/releases/latest. | Release metadata and asset names checked 2026-11-21 via the public GitHub API; risk caveat quoted from the public repository README | Public repository + release fact; owner-approved 2026-11-21 |
 
-Note, 2026-11-16: the public Axiom site now states Windows, macOS and Linux. Homepage copy follows that public source. The Windows-only rows above describe the 2026-11-14 draft and are not used on the homepage.
+Note, 2026-11-16: the public IronShroud site now states Windows, macOS and Linux. Homepage copy follows that public source. The Windows-only rows above describe the 2026-11-14 draft and are not used on the homepage.
 
-Note, 2026-11-21: the 2026-11-16 "unreleased / no public download or application repository yet" row is superseded by the dated release row above. Public source and the `releases/latest` link are approved for the homepage, `/axiom/#download` and transparency pages.
+Note, 2026-11-21: the 2026-11-16 "unreleased / no public download or application repository yet" row is superseded by the dated release row above. Public source and the `releases/latest` link are approved for the homepage, `/ironshroud/#download` and transparency pages.
 
-**Do not publish without a new approval:** “flagship,” “protects you from AI,” “blocks every agent,” an unqualified “works on macOS/Linux” (those are previews), a pinned Axiom version or pinned asset URL, the private canonical upstream repository, private screenshots, or any claim that a planned deeper integration is implemented. Public source (`https://github.com/OpenDKG/Axiom`) and the `releases/latest` link are approved; the 2026-11-16 prohibition on a public source/download link is lifted.
+**Do not publish without a new approval:** “flagship,” “protects you from AI,” “blocks every agent,” an unqualified “works on macOS/Linux” (those are previews), a pinned IronShroud version or pinned asset URL, the private canonical upstream repository, private screenshots, or any claim that a planned deeper integration is implemented. Public source (`https://github.com/OpenDKG/IronShroud`) and the `releases/latest` link are approved; the 2026-11-16 prohibition on a public source/download link is lifted.
 
 ## Guardian Agent Blackbox
 
@@ -54,7 +54,7 @@ Note, 2026-11-21: the 2026-11-16 "unreleased / no public download or application
 | Blackbox | Fails open; a guard fault does not stop the agent. | README | Vendor docs |
 | Blackbox | Community and heuristic findings are flag-only; a block needs block mode, severity, and a trusted source. | README | Vendor docs |
 | Blackbox | Hermes works out of the box; OpenClaw uses a bundled bridge; a local DKG node is used for threat graphs. | README | Vendor docs |
-| Blackbox | OpenDKG is not Umanitek; no partnership or endorsement is claimed. | No partnership evidence found; Axiom documentation disclaims an official partnership | Editorial boundary |
+| Blackbox | OpenDKG is not Umanitek; no partnership or endorsement is claimed. | No partnership evidence found; IronShroud documentation disclaims an official partnership | Editorial boundary |
 
 **Do not publish:** “stops all prompt injection,” “immune,” “OpenDKG partner,” “official OpenDKG guard,” Umanitek logos or dashboard art, or a claim that Umanitek endorses OpenDKG.
 
@@ -87,15 +87,15 @@ Note, 2026-11-21: the 2026-11-16 "unreleased / no public download or application
 
 | Page | Claim | Basis | Status |
 | --- | --- | --- | --- |
-| Home `#roadmap` | Three milestone phases (Now / Next / Later) summarise public project status only; no release dates are promised. | Public status labels on `/`, `/apps/`, `/axiom/`, `/desktop/`, `/graph/`, `/veritytrail/`, `dkgswarm.com`, `tracabot.com` | Public fact + editorial boundary |
-| Home `#roadmap` | Axiom is in active development. Windows x64 is a development build pending clean-machine QA; Ubuntu 24.04 amd64 and Intel macOS are previews; nothing is labelled stable or QA-cleared. | Project status: active development, clean-machine QA not completed | Public status |
+| Home `#roadmap` | Three milestone phases (Now / Next / Later) summarise public project status only; no release dates are promised. | Public status labels on `/`, `/apps/`, `/ironshroud/`, `/desktop/`, `/graph/`, `/veritytrail/`, `dkgswarm.com`, `tracabot.com` | Public fact + editorial boundary |
+| Home `#roadmap` | IronShroud is in active development. Windows x64 is a development build pending clean-machine QA; Ubuntu 24.04 amd64 and Intel macOS are previews; nothing is labelled stable or QA-cleared. | Project status: active development, clean-machine QA not completed | Public status |
 | Home `#roadmap` | DKG Swarm and TRACaBot are listed with a link and a short description, without a running-status label. | Their rows in the DKGSwarm and TRACaBot sections of this file cover the descriptions | Running status pending founder confirmation |
 | Home `#roadmap` | OpenDKG Desktop, DKG Graph Local and VerityTrail are in active development; their source and builds are not public yet. | Project status; no public source or downloadable build | Public status, test-enforced |
 | Home `#roadmap` | DKG Graph Local is Windows x64 first (build not public yet); macOS and Linux desktop packages are planned for `v1.0.0`. | Project documentation; source not public yet | Source pending — not independently verifiable |
 | Home `#roadmap` | VerityTrail release-candidate hardening is in progress. | Project documentation; source not public yet | Source pending — not independently verifiable |
 | Home `#roadmap` | Later items are direction only, not a promise or schedule. | Editorial boundary | Editorial boundary |
 
-**Do not publish without a new approval:** a dated roadmap, a roadmap item described as shipped, any claim that Axiom has passed QA, or any private, unannounced product name in a milestone.
+**Do not publish without a new approval:** a dated roadmap, a roadmap item described as shipped, any claim that IronShroud has passed QA, or any private, unannounced product name in a milestone.
 
 ## DKG Graph Local
 
@@ -136,6 +136,6 @@ grep -RInE "guarantee|immune|unhackable|certified|trusted by|blocks all|prevents
 
 Each hit needs a documented reason or removal. “No partnership” and “not official” are allowed negative statements; review them in context.
 
-## Axiom site (vendored)
+## IronShroud site (vendored)
 
-`axiom/` is vendored from the Axiom site's upstream source. Axiom product, platform, evidence and download claims are maintained and reviewed upstream. The 2026-11-25 release-status wording below is applied here and must be mirrored upstream before the next sync, or the sync will revert it. The only other downstream-local changes are `canonical`, `og:url` and an absolute `og:image` for the `/axiom/` path.
+`ironshroud/` is vendored from the IronShroud site's upstream source. IronShroud product, platform, evidence and download claims are maintained and reviewed upstream. The 2026-11-25 release-status wording below is applied here and must be mirrored upstream before the next sync, or the sync will revert it. The only other downstream-local changes are `canonical`, `og:url` and an absolute `og:image` for the `/ironshroud/` path.

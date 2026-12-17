@@ -130,7 +130,7 @@
         <div class="section-label">MINIMAL SURFACE CONTRACT</div>
         <div class="section-head">
           <h2 id="contract-title">Five deterministic calls.<br><span>Zero 33-tool cognitive load.</span></h2>
-          <p>Both the HTTP-only SDKs and the <code>membridge-mcp</code> stdio adapter expose the exact same five-operation contract. Multiple apps — such as Axiom, Claude Code, and Cursor — share one encrypted daemon concurrently without SQLite lock conflicts.</p>
+          <p>Both the HTTP-only SDKs and the <code>membridge-mcp</code> stdio adapter expose the exact same five-operation contract. Multiple apps — such as IronShroud, Claude Code, and Cursor — share one encrypted daemon concurrently without SQLite lock conflicts.</p>
         </div>
         <div class="spec-table-wrap">
           <table class="spec-table">
@@ -209,7 +209,7 @@ const token = readFileSync("D:\\AppData\\membridge\\session.token", "utf8").trim
 const mem = createMembridgeClient({ baseUrl: "http://127.0.0.1:47192", token });
 
 const item = await mem.remember({
-  namespace: "axiom-workspace",
+  namespace: "ironshroud-workspace",
   type: "finding",
   title: "Policy violation blocked",
   tags: ["security", "high"],

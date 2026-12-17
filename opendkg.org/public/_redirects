@@ -2,3 +2,6 @@
 /donate/ /support/ 301
 /legal/privacy /privacy/ 301
 /legal/privacy/ /privacy/ 301
+/axiom /ironshroud/ 301
+/axiom/ /ironshroud/ 301
+/axiom/* /ironshroud/:splat 301

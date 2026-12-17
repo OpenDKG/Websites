@@ -21,11 +21,11 @@
 | Source folder | Live route | Theme & focus |
 | --- | --- | --- |
 | [`opendkg.org/`](opendkg.org/) | [`https://opendkg.org/`](https://opendkg.org/) | OpenDKG umbrella homepage, [`/apps/`](https://opendkg.org/apps/) free software directory, [`/transparency/`](https://opendkg.org/transparency/), [`/donate/`](https://opendkg.org/donate/), [`/privacy/`](https://opendkg.org/privacy/), and project summaries |
-| [`axiom/`](axiom/) | [`https://opendkg.org/axiom/`](https://opendkg.org/axiom/) | **Axiom** — Titanium/graphite security site covering agent-first protection, local firewall/DNS controls, and `/axiom/pentesting` evidence |
+| [`ironshroud/`](ironshroud/) | [`https://opendkg.org/ironshroud/`](https://opendkg.org/ironshroud/) | **IronShroud** — Titanium/graphite security site covering agent-first protection, local firewall/DNS controls, and `/ironshroud/pentesting` evidence |
 | [`Desktop/`](Desktop/) | [`https://opendkg.org/desktop/`](https://opendkg.org/desktop/) | **OpenDKG Desktop** — Obsidian Dark Teal site for the `127.0.0.1:4820` AI gateway, 3-layer agent memory, Spend Guard, and OT-RFC-27 hub |
 | [`Graph/`](Graph/) | [`https://opendkg.org/graph/`](https://opendkg.org/graph/) | **DKG Graph Local** — Dark Glass Sapphire & Mint site for the zero-gas DKG `v10.1.2` Working Memory vault, WASM Graph Computer, and MCP `:3847` |
 | [`VerityTrail/`](VerityTrail/) | [`https://opendkg.org/veritytrail/`](https://opendkg.org/veritytrail/) | **VerityTrail** — Graphite Dark & Steel Blue site for the local security assurance lab, SAST/SBOM, isolated VM/WSL2 runs, and read-only AI audits |
-| [`Sidekick/`](Sidekick/) | [`https://opendkg.org/sidekick/`](https://opendkg.org/sidekick/) | **DKG Sidekick** — Axiom-style titanium/graphite site for the floating desktop Pocket Bot, OriginTrail DKG V10 working memory, encrypted groups, and Umanitek Agent Blackbox guardrails |
+| [`Sidekick/`](Sidekick/) | [`https://opendkg.org/sidekick/`](https://opendkg.org/sidekick/) | **DKG Sidekick** — IronShroud-style titanium/graphite site for the floating desktop Pocket Bot, OriginTrail DKG V10 working memory, encrypted groups, and Umanitek Agent Blackbox guardrails |
 | [`Wiki/`](Wiki/) | [`https://opendkg.org/wiki/`](https://opendkg.org/wiki/) | **OpenDKG Workspace (DKG-Wiki)** — Obsidian/Cobalt/Teal site for the local-first TipTap wiki, AI Notebook, 11-tool MCP Agent Hub, Yjs whiteboards, and OriginTrail DKG V10 knowledge graph |
 | [`Recant/`](Recant/) | [`https://opendkg.org/recant/`](https://opendkg.org/recant/) | **Recant** — Obsidian Titanium & Verification Teal/Amber site for the local-first scholarly retraction & correction register, 5 importers, SQLite WAL, and read-only MCP server |
 
@@ -35,7 +35,7 @@
 - **Self-hosted assets only:** Fonts (`Archivo`, `Manrope`, `Space Grotesk`), icons, screenshots, and brand marks are served from the same origin.
 - **Strict CSP (`opendkg.org/public/_headers`):**
   - `/*` and `/donate/*` block inline styles and external frames (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'`).
-  - `/axiom/*`, `/desktop/*`, `/graph/*`, and `/veritytrail/*` carry tailored policies allowing their self-hosted scripts and fonts (and `youtube-nocookie.com` video embeds on `/axiom/*` only when clicked).
+  - `/ironshroud/*`, `/desktop/*`, `/graph/*`, and `/veritytrail/*` carry tailored policies allowing their self-hosted scripts and fonts (and `youtube-nocookie.com` video embeds on `/ironshroud/*` only when clicked).
 - **Zero tracking:** No cookies, no analytics beacons, and a dismissible local-storage privacy notice across all routes.
 
 ## Repository Layout
@@ -44,8 +44,8 @@
 opendkg.org/            Umbrella site, /apps/ directory, CSP _headers, link checker & tests
   public/               Static root files served at / (including apps/, transparency/, donate/, privacy/)
   scripts/              Exact-case route, anchor, metadata, and sitemap checker
-  test/                 Automated Node test suite (links, CSP headers, Axiom & project-site checks)
-axiom/                  Axiom project site -> dist/axiom/
+  test/                 Automated Node test suite (links, CSP headers, IronShroud & project-site checks)
+ironshroud/                  IronShroud project site -> dist/ironshroud/
 Desktop/                OpenDKG Desktop site -> dist/desktop/
 Graph/                  DKG Graph Local site -> dist/graph/
 VerityTrail/            VerityTrail site -> dist/veritytrail/
@@ -74,7 +74,7 @@ node --test opendkg.org/test/*.test.mjs
 python3 -m http.server 8080 -d dist
 ```
 
-Then open `http://127.0.0.1:8080/` (or `/apps/`, `/axiom/`, `/desktop/`, `/graph/`, `/veritytrail/`).
+Then open `http://127.0.0.1:8080/` (or `/apps/`, `/ironshroud/`, `/desktop/`, `/graph/`, `/veritytrail/`).
 
 ## Deployment (Cloudflare Pages)
 

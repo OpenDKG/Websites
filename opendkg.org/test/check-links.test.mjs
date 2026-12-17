@@ -22,7 +22,7 @@ const page = ({ title, description, canonical, body, head = "" }) => `<!doctype 
 
 async function fixture() {
   const root = await mkdtemp(path.join(os.tmpdir(), "opendkg-links-"));
-  await mkdir(path.join(root, "axiom"), { recursive: true });
+  await mkdir(path.join(root, "ironshroud"), { recursive: true });
   await writeFile(path.join(root, "icon.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>");
   await writeFile(
     path.join(root, "index.html"),
@@ -31,21 +31,21 @@ async function fixture() {
       description: "Home description",
       canonical: "https://opendkg.org/",
       head: '<link rel="icon" href="/icon.svg">',
-      body: '<h1>Home</h1><a href="/axiom/#what">Axiom</a><a href="#main">Main</a>',
+      body: '<h1>Home</h1><a href="/ironshroud/#what">IronShroud</a><a href="#main">Main</a>',
     }),
   );
   await writeFile(
-    path.join(root, "axiom", "index.html"),
+    path.join(root, "ironshroud", "index.html"),
     page({
-      title: "Axiom",
-      description: "Axiom description",
-      canonical: "https://opendkg.org/axiom/",
-      body: '<h1>Axiom</h1><h2 id="what">What</h2>',
+      title: "IronShroud",
+      description: "IronShroud description",
+      canonical: "https://opendkg.org/ironshroud/",
+      body: '<h1>IronShroud</h1><h2 id="what">What</h2>',
     }),
   );
   await writeFile(
     path.join(root, "sitemap.xml"),
-    `<?xml version="1.0"?><urlset><url><loc>https://opendkg.org/</loc></url><url><loc>https://opendkg.org/axiom/</loc></url></urlset>`,
+    `<?xml version="1.0"?><urlset><url><loc>https://opendkg.org/</loc></url><url><loc>https://opendkg.org/ironshroud/</loc></url></urlset>`,
   );
   return root;
 }
@@ -65,9 +65,9 @@ test("rejects an exact-case route mismatch", async () => {
   try {
     const home = path.join(root, "index.html");
     const html = await readFile(home, "utf8");
-    await writeFile(home, html.replace('href="/axiom/#what"', 'href="/Axiom/#what"'));
+    await writeFile(home, html.replace('href="/ironshroud/#what"', 'href="/IronShroud/#what"'));
     const result = await checkSite(root);
-    assert.match(result.errors.join("\n"), /missing target \/Axiom\/#what/);
+    assert.match(result.errors.join("\n"), /missing target \/IronShroud\/#what/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -78,7 +78,7 @@ test("rejects a missing anchor", async () => {
   try {
     const home = path.join(root, "index.html");
     const html = await readFile(home, "utf8");
-    await writeFile(home, html.replace('href="/axiom/#what"', 'href="/axiom/#missing"'));
+    await writeFile(home, html.replace('href="/ironshroud/#what"', 'href="/ironshroud/#missing"'));
     const result = await checkSite(root);
     assert.match(result.errors.join("\n"), /missing anchor #missing/);
   } finally {

@@ -2,7 +2,7 @@
 
 Source for the public OpenDKG website, hosted in the `OpenDKG/Websites` monorepo under `opendkg.org/`. This is a static HTML/CSS site with no runtime dependencies and no JavaScript.
 
-**Deployment:** Cloudflare Pages builds `OpenDKG/Websites` from `main` by running `node scripts/build.mjs` from the repository root and serving `dist/`. The build script copies `opendkg.org/public/` into `dist/` and copies `../axiom/`, `../Desktop/`, `../Graph/`, and `../VerityTrail/` into `dist/axiom/`, `dist/desktop/`, `dist/graph/`, and `dist/veritytrail/` (excluding repository housekeeping files). A push to `main` is a production change. Do not create manual `public/axiom/`, `public/desktop/`, `public/graph/`, or `public/veritytrail/` directories — edit the top-level project folders directly.
+**Deployment:** Cloudflare Pages builds `OpenDKG/Websites` from `main` by running `node scripts/build.mjs` from the repository root and serving `dist/`. The build script copies `opendkg.org/public/` into `dist/` and copies `../ironshroud/`, `../Desktop/`, `../Graph/`, and `../VerityTrail/` into `dist/ironshroud/`, `dist/desktop/`, `dist/graph/`, and `dist/veritytrail/` (excluding repository housekeeping files). A push to `main` is a production change. Do not create manual `public/ironshroud/`, `public/desktop/`, `public/graph/`, or `public/veritytrail/` directories — edit the top-level project folders directly.
 
 ## What is here
 
@@ -29,7 +29,7 @@ scripts/
 test/
   check-links.test.mjs  Fixture tests for the checker
   csp-headers.test.mjs  CSP and self-hosted font regression tests
-  axiom-release.test.mjs Axiom availability & claim boundary tests
+  ironshroud-release.test.mjs IronShroud availability & claim boundary tests
   project-sites.test.mjs Build, link, CSP & asset checks for /apps/, /desktop/, /graph/, /veritytrail/
   claims.md             Claim-to-source review checklist
   audit.md              Review results and limitations
@@ -41,7 +41,7 @@ test/
 | --- | --- |
 | `/` | `opendkg.org/public/index.html` |
 | `/apps/` | `opendkg.org/public/apps/index.html` |
-| `/axiom/` | `axiom/index.html` (via `scripts/build.mjs`) |
+| `/ironshroud/` | `ironshroud/index.html` (via `scripts/build.mjs`) |
 | `/desktop/` | `Desktop/index.html` (via `scripts/build.mjs`) |
 | `/graph/` | `Graph/index.html` (via `scripts/build.mjs`) |
 | `/veritytrail/` | `VerityTrail/index.html` (via `scripts/build.mjs`) |
@@ -53,7 +53,7 @@ test/
 | `/privacy/` | `opendkg.org/public/privacy/index.html` |
 | `/404.html` | `opendkg.org/public/404.html` |
 
-`DKGSwarm` is intentionally capitalized. Directory routes use a trailing slash in links and canonicals so the canonical URL matches the file served by a static server. The production server may redirect `/axiom` to `/axiom/`; verify that behavior when deploying.
+`DKGSwarm` is intentionally capitalized. Directory routes use a trailing slash in links and canonicals so the canonical URL matches the file served by a static server. The production server may redirect `/ironshroud` to `/ironshroud/`; verify that behavior when deploying.
 
 `RepNet` and `TracaPlot` are deliberately excluded. They do not have verified public product pages to link.
 
@@ -88,7 +88,7 @@ The checker validates:
 - titles, descriptions, and canonicals are unique;
 - every non-404 page appears in `sitemap.xml`.
 
-`dist/axiom/`, `dist/desktop/`, `dist/graph/`, and `dist/veritytrail/` are skipped: they are standalone project sites with their own scripts, theme CSS, and fonts, and are validated by `opendkg.org/test/project-sites.test.mjs`.
+`dist/ironshroud/`, `dist/desktop/`, `dist/graph/`, and `dist/veritytrail/` are skipped: they are standalone project sites with their own scripts, theme CSS, and fonts, and are validated by `opendkg.org/test/project-sites.test.mjs`.
 
 External links are listed but not fetched by default. To spot-check them:
 
@@ -114,21 +114,21 @@ Cloudflare Pages builds `main` of `OpenDKG/Websites` with `node scripts/build.mj
 `public/_headers` holds the response headers:
 
 - `/*` and `/donate/*` send `nosniff`, `DENY`, `strict-origin-when-cross-origin`, and the site CSP: no scripts, and styles, fonts, and images from this origin only.
-- `/axiom/*`, `/desktop/*`, `/graph/*`, and `/veritytrail/*` apply the project-site CSP, which allows their self-hosted scripts, inline styles, and self-hosted fonts (plus `youtube-nocookie.com` embeds on `/axiom/*`).
+- `/ironshroud/*`, `/desktop/*`, `/graph/*`, and `/veritytrail/*` apply the project-site CSP, which allows their self-hosted scripts, inline styles, and self-hosted fonts (plus `youtube-nocookie.com` embeds on `/ironshroud/*`).
 
 A missing path serves `public/404.html` with HTTP 404. The `www` to apex redirect lives in Cloudflare, not in this repository.
 
 ## Project site integration
 
-The standalone project sites live in `../axiom/`, `../Desktop/`, `../Graph/`, and `../VerityTrail/` in this monorepo and are assembled into `dist/` at build time by `scripts/build.mjs`. Keep each site's canonical, `og:url`, and absolute `og:image` paths pointing to `https://opendkg.org/<slug>/`. Each project site keeps its own `README.md` and theme CSS; `opendkg.org/scripts/check-links.mjs` skips those four directories while `opendkg.org/test/project-sites.test.mjs` verifies their assets and CSP rules.
+The standalone project sites live in `../ironshroud/`, `../Desktop/`, `../Graph/`, and `../VerityTrail/` in this monorepo and are assembled into `dist/` at build time by `scripts/build.mjs`. Keep each site's canonical, `og:url`, and absolute `og:image` paths pointing to `https://opendkg.org/<slug>/`. Each project site keeps its own `README.md` and theme CSS; `opendkg.org/scripts/check-links.mjs` skips those four directories while `opendkg.org/test/project-sites.test.mjs` verifies their assets and CSP rules.
 
 ## Content rules
 
 - Public claims must be traceable in `test/claims.md`.
-- Do not add private Axiom source, private screenshots, private repository links, customer data, or unverified metrics.
+- Do not add private IronShroud source, private screenshots, private repository links, customer data, or unverified metrics.
 - Do not claim certifications, partnerships, endorsements, or absolute protection.
 - Attribute vendor-described capabilities to the vendor.
-- Axiom’s package direction and Blackbox’s independently documented behavior are different kinds of evidence. Keep that distinction.
+- IronShroud’s package direction and Blackbox’s independently documented behavior are different kinds of evidence. Keep that distinction.
 - No cookies, analytics, third-party scripts, external fonts, or tracking pixels.
 - No Umanitek logos or dashboard art without written permission.
 
@@ -138,8 +138,8 @@ These are coordination suggestions, not access control:
 
 | Area | Suggested owner |
 | --- | --- |
-| `public/axiom/` | Axiom maintainer or project liaison |
-| `public/blackbox/` | Axiom/Blackbox liaison |
+| `public/ironshroud/` | IronShroud maintainer or project liaison |
+| `public/blackbox/` | IronShroud/Blackbox liaison |
 | `public/DKGSwarm/` | DKGSwarm maintainer |
 | `public/tracabot/` | TRACaBot maintainer |
 | `public/transparency/`, `test/claims.md` | Claims/documentation reviewer |
@@ -151,8 +151,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the small PR workflow.
 
 Original website code in this repository is licensed under Apache-2.0. Original site copy is © OpenDKG. Third-party marks, product names, product prose, and assets are excluded; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-This repository does not license Axiom, Guardian Agent Blackbox, DKGSwarm, TRACaBot, or any third-party product code.
+This repository does not license IronShroud, Guardian Agent Blackbox, DKGSwarm, TRACaBot, or any third-party product code.
 
 ## Ownership
 
-OpenDKG is an independent open-source initiative. Axiom is an independent project documented in the OpenDKG portfolio. Guardian Agent Blackbox is a Umanitek product. No partnership or endorsement is implied by this repository or the site.
+OpenDKG is an independent open-source initiative. IronShroud is an independent project documented in the OpenDKG portfolio. Guardian Agent Blackbox is a Umanitek product. No partnership or endorsement is implied by this repository or the site.

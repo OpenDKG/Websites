@@ -122,7 +122,7 @@ test("homepage and /apps/ directory list all project sites", () => {
     }
   }
 
-  for (const route of ["/axiom/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/", "/wiki/", "/verifier/", "/n8n/", "/mcp-guard/", "/recant/"]) {
+  for (const route of ["/ironshroud/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/", "/wiki/", "/verifier/", "/n8n/", "/mcp-guard/", "/recant/"]) {
     assert.ok(homeHtml.includes(`href="${route}"`), `homepage missing ${route}`);
     assert.ok(appsHtml.includes(`href="${route}"`), `/apps/ missing ${route}`);
   }
@@ -176,7 +176,7 @@ test("every page that links the privacy policy is inside the policy's stated sco
         const html = readFileSync(full, "utf8");
         if (!/href="(?:https:\/\/opendkg\.org)?\/privacy\/"/.test(html)) continue;
         const top = rel.includes("/") ? rel.split("/")[0].toLowerCase() : "";
-        const projectTree = ["axiom", "desktop", "graph", "veritytrail"].includes(top);
+        const projectTree = ["ironshroud", "desktop", "graph", "veritytrail"].includes(top);
         if (projectTree && !scopedTrees.has(top)) outside.push(rel);
       }
     }

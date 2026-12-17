@@ -28,7 +28,7 @@ This repository contains original website code and copy plus limited third-party
 
 ## Product names and marks
 
-- **Axiom** is an independent project. Its canonical repository and project marks remain with its maintainers.
+- **IronShroud** is an independent project. Its canonical repository and project marks remain with its maintainers.
 - **Guardian Agent Blackbox** and **Umanitek** are names and marks of Umanitek. This site links to Umanitek’s official documentation and does not include Umanitek logos, dashboard art, or copied marketing assets.
 - **OriginTrail**, **DKG**, **TRAC**, and **Hermes** are third-party names and marks. They are used to identify the relevant technology or integration.
 - **DKGSwarm** is an OpenDKG project; its repository and license govern its code.
@@ -36,9 +36,9 @@ This repository contains original website code and copy plus limited third-party
 
 No partnership, endorsement, sponsorship, or joint ownership is implied by the use of these names.
 
-## Axiom package statement
+## IronShroud package statement
 
-The Axiom page states that the Axiom package includes Guardian Agent Blackbox as an optional agent guardrail. That statement reflects the project’s launch direction supplied by the owner on 2026-11-14. It is not an independent runtime test of Blackbox, and it does not transfer ownership of Blackbox to OpenDKG or Axiom.
+The IronShroud page states that the IronShroud package includes Guardian Agent Blackbox as an optional agent guardrail. That statement reflects the project’s launch direction supplied by the owner on 2026-11-14. It is not an independent runtime test of Blackbox, and it does not transfer ownership of Blackbox to OpenDKG or IronShroud.
 
 ## Links
 
