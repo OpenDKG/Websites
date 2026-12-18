@@ -649,3 +649,300 @@ html[data-theme="light"] .lab-page {
   color: var(--white);
 }
 
+/* ==========================================================================
+   Compact Sovereign Intelligence Loop & Observatory Styling
+   ========================================================================== */
+
+.intelligence-map,
+.observatory-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: clamp(18px, 2vw, 26px);
+  box-shadow: none;
+}
+
+.intelligence-map-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.intelligence-map-heading h3,
+.observatory-card-head h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 600;
+  color: var(--white);
+  margin: 4px 0 0;
+}
+
+.map-eyebrow,
+.map-node-label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sovereign-accent);
+}
+
+.map-optional {
+  font-size: 11.5px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 2px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.intelligence-map-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 1.05fr) 74px minmax(220px, 0.85fr) 74px minmax(240px, 0.95fr);
+  align-items: center;
+  gap: 0;
+}
+
+.map-partners,
+.map-outcomes {
+  display: grid;
+  gap: 10px;
+}
+
+.map-partner,
+.map-partner.map-partner-tb,
+.map-outcome {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 12px 14px;
+  box-shadow: none;
+}
+
+.map-partner.map-partner-tb {
+  border-left: 2px solid var(--sovereign-accent);
+}
+
+.map-partner h4,
+.map-outcome h4 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  margin: 5px 0 3px;
+}
+
+.map-partner p,
+.map-outcome p {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--soft);
+  margin: 0;
+}
+
+.tb-partner-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.tb-brand-orb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sovereign-accent);
+  box-shadow: none;
+}
+
+.tb-brand-wordmark {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.map-origintrail {
+  height: 20px;
+  width: auto;
+  margin-top: 5px;
+  opacity: 0.88;
+}
+
+.map-blackbox-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.map-umanitek,
+.map-blackbox {
+  height: 14px;
+  width: auto;
+  opacity: 0.88;
+}
+
+html[data-theme="light"] .map-origintrail,
+html[data-theme="light"] .map-umanitek,
+html[data-theme="light"] .map-blackbox {
+  filter: invert(0.88) contrast(1.1);
+}
+
+.map-ironshroud {
+  background: var(--bg);
+  border: 1px solid var(--sovereign-accent);
+  border-radius: 3px;
+  padding: 18px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: none;
+}
+
+.map-ironshroud img {
+  width: 56px;
+  height: auto;
+  margin: 4px 0;
+}
+
+.map-ironshroud strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.map-core-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--sovereign-accent);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.map-ironshroud p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--soft);
+  margin: 2px 0 0;
+}
+
+.map-return-label {
+  margin-top: 6px;
+  padding-top: 8px;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.map-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.map-connector svg {
+  width: 100%;
+  height: 190px;
+}
+
+.map-connector span {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.map-outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.map-outcome-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 2px;
+}
+
+.map-outcome-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+#intelligence-map-note {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-foot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sovereign-accent);
+  flex: none;
+}
+
+.observatory-card {
+  margin-top: 18px;
+}
+
+.observatory-card-head {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.observatory-card-head p,
+.observatory-legend {
+  color: var(--soft);
+}
+
+.observatory-img-link {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  display: block;
+}
+
+@media (max-width: 1080px) {
+  .intelligence-map-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .map-connector {
+    display: none;
+  }
+}
+
+
