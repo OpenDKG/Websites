@@ -19,26 +19,44 @@ if (toggle && menu) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-const shotImg = document.querySelector('#hero-shot-img');
-const shotLink = document.querySelector('#hero-shot-link');
-const shotLabel = document.querySelector('#hero-shot-label');
-const themePills = document.querySelectorAll('.theme-pill[data-shot]');
-if (shotImg && shotLink && themePills.length) {
-  themePills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      const shot = pill.getAttribute('data-shot');
-      const label = pill.getAttribute('data-label');
-      const alt = pill.getAttribute('data-alt');
-      if (!shot) return;
-      shotImg.src = shot;
-      if (alt) shotImg.alt = alt;
-      shotLink.href = shot;
-      if (shotLabel && label) shotLabel.textContent = label;
-      themePills.forEach(other => {
-        const active = other === pill;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
+/* Sovereign Platinum (Dark) / Sovereign Light theme switcher (local browser storage only, zero cookies) */
+(function initSovereignTheme() {
+  const KEY = 'ironshroud-site-theme';
+  const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const btn = document.querySelector('#theme-toggle-btn');
+  const label = document.querySelector('#theme-toggle-label');
+  const lockups = document.querySelectorAll('.logo-link img, .footer-brand img');
+
+  const applyTheme = (mode) => {
+    const next = mode === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#f3efe7' : '#0a0b0e');
+    if (btn) btn.setAttribute('aria-pressed', String(next === 'light'));
+    if (label) label.textContent = next === 'light' ? 'Dark' : 'Light';
+    lockups.forEach(img => {
+      const src = img.getAttribute('src') || '';
+      if (next === 'light') {
+        img.setAttribute('src', src.replace('ironshroud-silver-lockup.webp', 'ironshroud-light-lockup.webp'));
+      } else {
+        img.setAttribute('src', src.replace('ironshroud-light-lockup.webp', 'ironshroud-silver-lockup.webp'));
+      }
     });
-  });
-}
+  };
+
+  let saved = 'dark';
+  try {
+    const stored = window.localStorage.getItem(KEY);
+    if (stored === 'light' || stored === 'dark') saved = stored;
+  } catch { /* ignore storage errors */ }
+
+  applyTheme(saved);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { window.localStorage.setItem(KEY, next); } catch { /* ignore */ }
+    });
+  }
+})();

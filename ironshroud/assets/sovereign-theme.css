@@ -1,0 +1,363 @@
+/* IronShroud Sovereign Platinum (Dark) & Sovereign Light (Warm Travertine) Web Theme */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/CormorantGaramond-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/CormorantGaramond-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-400.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-500.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-600.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Default: Sovereign Platinum (Obsidian Luxury) */
+:root,
+html[data-theme="dark"] {
+  --bg: #0a0b0e;
+  --paper: #111216;
+  --surface: #16181e;
+  --border: rgba(236, 234, 228, 0.13);
+  --white: #eceae4;
+  --soft: #b8b4aa;
+  --muted: #868279;
+  --blue: #d6d2c8;
+  --indigo: #bfa582;
+  --cyan: #eceae4;
+  --sovereign-accent: #bfa582;
+  --sovereign-emerald: #1f7a56;
+  --titanium-panel: linear-gradient(160deg, #171920, #0f1014 78%);
+  --titanium-button: linear-gradient(170deg, #f1efe9, #dcd8ce 100%);
+  --window-shadow: 0 28px 64px rgb(0 0 0 / 58%);
+  --cut: 4px;
+}
+
+/* Sovereign Light (Warm Travertine & Cashmere Ivory) */
+html[data-theme="light"] {
+  --bg: #f3efe7;
+  --paper: #faf7f1;
+  --surface: #ede7dc;
+  --border: rgba(28, 26, 23, 0.14);
+  --white: #1c1a17;
+  --soft: #4a463f;
+  --muted: #757067;
+  --blue: #2d2924;
+  --indigo: #8c6e4b;
+  --cyan: #1c1a17;
+  --sovereign-accent: #8c6e4b;
+  --sovereign-emerald: #1f7a56;
+  --titanium-panel: linear-gradient(160deg, #fcfaf5, #efe9de 80%);
+  --titanium-button: linear-gradient(170deg, #24211d, #161411 100%);
+  --window-shadow: 0 22px 48px rgb(28 26 23 / 12%);
+  --cut: 4px;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Editorial Milanese Serif Headings */
+h1, h2, h3, .hero h1, .section-head h2, .download-box h2, .lab-summary-number, .plan-price {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 4.2vw, 62px);
+  line-height: 1.04;
+}
+
+.hero h1 em,
+.section-head h2 span,
+.download-box h2 span,
+.lab-hero h1 span {
+  color: var(--sovereign-accent);
+  font-style: italic;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Header & Navigation */
+.site-header {
+  background: rgba(10, 11, 14, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .site-header {
+  background: rgba(243, 239, 231, 0.94);
+}
+
+.logo-link img,
+.footer-brand img {
+  filter: none;
+}
+
+.desktop-nav a,
+.mobile-nav a {
+  color: var(--soft);
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="page"],
+.mobile-nav a:hover {
+  color: var(--white);
+}
+
+/* Header Right Controls & Theme Switcher */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--white);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface);
+  border-color: var(--sovereign-accent);
+}
+
+.theme-toggle-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.theme-toggle-btn .icon-sun { display: inline-block; }
+.theme-toggle-btn .icon-moon { display: none; }
+html[data-theme="light"] .theme-toggle-btn .icon-sun { display: none; }
+html[data-theme="light"] .theme-toggle-btn .icon-moon { display: inline-block; }
+
+/* Architectural Hairline Cards & Surfaces */
+.layer-card,
+.plan-card,
+.download-box,
+.lab-chart-card,
+.lab-summary,
+.lab-stat,
+.lab-method-card,
+.license-note,
+.video-card,
+.platform-card,
+.gateway-visual-frame,
+.dashboard-frame {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.dashboard-frame {
+  box-shadow: var(--window-shadow);
+  border-color: rgba(236, 234, 228, 0.22);
+}
+
+html[data-theme="light"] .dashboard-frame {
+  border-color: rgba(28, 26, 23, 0.2);
+}
+
+.plan-card.is-featured {
+  border-color: var(--sovereign-accent);
+}
+
+/* Primary & Secondary Buttons */
+.nav-cta,
+.button {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--white);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.nav-cta:hover,
+.button:hover {
+  background: var(--surface);
+  border-color: var(--sovereign-accent);
+  color: var(--white);
+}
+
+.button-primary {
+  background: #eceae4;
+  color: #0a0b0e;
+  border: 1px solid #eceae4;
+  clip-path: none;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.button-primary:hover {
+  background: #ffffff;
+  color: #0a0b0e;
+  border-color: #ffffff;
+}
+
+html[data-theme="light"] .button-primary {
+  background: #1c1a17;
+  color: #faf7f1;
+  border-color: #1c1a17;
+}
+
+html[data-theme="light"] .button-primary:hover {
+  background: #312d27;
+  color: #faf7f1;
+  border-color: #312d27;
+}
+
+/* Trust Strip, Tables, Code, Footer, Privacy Notice */
+.trust-strip {
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.lab-nav {
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-nav a { color: var(--soft); }
+.lab-nav a:hover { color: var(--white); }
+
+.lab-table th,
+.lab-table td {
+  border-bottom: 1px solid var(--border);
+  color: var(--soft);
+}
+
+.lab-table thead th,
+.lab-table tbody th,
+.lab-table strong {
+  color: var(--white);
+}
+
+code {
+  background: var(--surface);
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+.site-footer {
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+}
+
+.footer-links a,
+.footer-bottom,
+.footer-brand p {
+  color: var(--muted);
+}
+
+.footer-links a:hover { color: var(--white); }
+
+.privacy-notice {
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+  color: var(--soft);
+}
+
+.privacy-notice strong { color: var(--white); }
+
+.privacy-notice-btn {
+  background: var(--surface);
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .section-label,
+html[data-theme="light"] .lab-summary-label {
+  color: var(--sovereign-accent);
+}
+
+html[data-theme="light"] .hero-shield {
+  opacity: 0.11;
+}
+
+html[data-theme="light"] .mobile-nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .menu-toggle span {
+  background: var(--white);
+}
+
+html[data-theme="light"] .layer-badge,
+html[data-theme="light"] .ent-badge-pill {
+  background: var(--surface);
+  color: var(--white);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] .gateway-visual-caption {
+  background: var(--surface);
+  color: var(--soft);
+  border-top: 1px solid var(--border);
+}
+
+html[data-theme="light"] .lab-canary,
+html[data-theme="light"] .lab-disclosure {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--soft);
+}
+
+html[data-theme="light"] .lab-canary strong,
+html[data-theme="light"] .lab-disclosure summary {
+  color: var(--white);
+}
