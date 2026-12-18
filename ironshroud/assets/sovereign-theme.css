@@ -83,6 +83,17 @@ html, body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Unified full-width container across Main, Enterprise, and Pentesting */
+.shell,
+.home-page .shell,
+.lab-page .shell {
+  width: 100%;
+  max-width: min(1560px, 95vw);
+  margin-inline: auto;
+  padding-left: clamp(18px, 2.5vw, 36px);
+  padding-right: clamp(18px, 2.5vw, 36px);
+}
+
 /* Editorial Milanese Serif Headings */
 h1, h2, h3, .hero h1, .section-head h2, .download-box h2, .lab-summary-number, .plan-price {
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -361,3 +372,280 @@ html[data-theme="light"] .lab-canary strong,
 html[data-theme="light"] .lab-disclosure summary {
   color: var(--white);
 }
+
+/* ==========================================================================
+   Strict Sovereign Monochrome Discipline — Strip All Rainbow / Neon Accents
+   (Home 9-Layer Cards, Gateway, Enterprise Plans, and Pentesting Lab)
+   ========================================================================== */
+
+/* Neutralize all colorful layer card tones & glows */
+.layer-card,
+.layer-card.tone-cyan,
+.layer-card.tone-emerald,
+.layer-card.tone-violet,
+.layer-card.tone-amber,
+.layer-card.is-new {
+  --card-glow: transparent;
+  --card-accent: rgba(191, 165, 130, 0.28);
+  --card-border-hover: var(--sovereign-accent);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.layer-card::before {
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sovereign-accent), transparent);
+  opacity: 0.35;
+}
+
+.layer-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--sovereign-accent);
+  box-shadow: none;
+}
+
+.layer-card .layer-icon,
+.layer-card.tone-cyan .layer-icon,
+.layer-card.tone-emerald .layer-icon,
+.layer-card.tone-violet .layer-icon,
+.layer-card.tone-amber .layer-icon {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--white);
+}
+
+.layer-badge,
+.layer-badge.badge-new,
+.ent-badge-pill {
+  border-radius: 2px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.layer-card h3,
+.plan-tier h3 {
+  color: var(--white);
+}
+
+.layer-card p,
+.plan-desc,
+.plan-list li,
+.home-page .hero-intro,
+.home-page .section-head > p {
+  color: var(--soft);
+}
+
+.layer-meta,
+.plan-price span {
+  color: var(--muted);
+  border-top-color: var(--border);
+}
+
+.layers-strip-note,
+.section-gateway,
+.license-note {
+  background: var(--paper);
+  border-color: var(--border);
+  border-radius: 3px;
+  color: var(--soft);
+}
+
+.layers-strip-note strong,
+.license-note strong {
+  color: var(--white);
+}
+
+/* Enterprise cards: monochrome architectural surfaces + subtle bronze hairline for featured */
+.plan-card,
+.plan-card.is-featured {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.plan-card.is-featured {
+  border-color: var(--sovereign-accent);
+  border-top-width: 2px;
+}
+
+.plan-check {
+  color: var(--sovereign-accent);
+}
+
+.plan-cta-wrap {
+  border-top-color: var(--border);
+}
+
+/* Subdued nav links (remove loud colored pills) */
+.desktop-nav a.nav-donate,
+.desktop-nav a.nav-pentesting,
+.mobile-nav a.nav-donate,
+.mobile-nav a.nav-pentesting {
+  color: var(--soft);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.nav-heart,
+.privacy-notice-dot {
+  color: var(--sovereign-accent);
+  background: var(--sovereign-accent);
+  box-shadow: none;
+}
+
+.nav-heart {
+  background: transparent;
+}
+
+/* Pentesting page: replace blue-framed lab theme with pure Sovereign Platinum / Light */
+.lab-page {
+  --lab-green: #8fa99b;
+  --lab-warm: #bfa582;
+}
+
+html[data-theme="light"] .lab-page {
+  --lab-green: #2c664e;
+  --lab-warm: #8c6e4b;
+}
+
+.lab-page .site-frame {
+  box-shadow: none;
+}
+
+.lab-page .lab-hero h1 {
+  color: var(--white);
+}
+
+.lab-page .lab-hero h1 span {
+  color: var(--sovereign-accent);
+}
+
+.lab-page .lab-lead,
+.lab-page .lab-breadcrumb {
+  color: var(--soft);
+}
+
+.lab-page .lab-breadcrumb:hover {
+  color: var(--white);
+}
+
+.lab-page .lab-context::before {
+  background: var(--sovereign-accent);
+}
+
+.lab-page .lab-summary,
+.lab-page .lab-chart-card,
+.lab-page .lab-disclosure,
+.lab-page .lab-table-wrap,
+.lab-page .lab-shot,
+.lab-page .lab-doc,
+.lab-page .lab-canary,
+.lab-page .lab-lightbox {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.lab-page .lab-summary::before {
+  background: none;
+}
+
+.lab-page .lab-summary-number,
+.lab-page .lab-stat strong,
+.lab-page .lab-chart-aside dd,
+.lab-page .lab-bar-value,
+.lab-page .lab-doc h3,
+.lab-page .lab-shot h3 {
+  color: var(--white);
+}
+
+.lab-page .lab-nav,
+.lab-page .lab-docs {
+  background: var(--paper);
+  border-color: var(--border);
+}
+
+.lab-page .lab-table th {
+  background: var(--surface);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.lab-page .lab-table td {
+  color: var(--soft);
+  border-color: var(--border);
+}
+
+.lab-page .lab-table td:last-child {
+  color: var(--white);
+}
+
+.lab-page .lab-meter,
+.lab-page .lab-bar-track {
+  background: var(--surface);
+}
+
+.lab-page .lab-meter span,
+.lab-page .lab-bar-fill {
+  background: linear-gradient(90deg, var(--muted), var(--sovereign-accent));
+  border-right-color: var(--white);
+}
+
+.lab-page .lab-tabs button,
+.lab-page .lab-filters button {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--soft);
+  border-radius: 2px;
+}
+
+.lab-page .lab-tabs button:hover,
+.lab-page .lab-filters button:hover {
+  border-color: var(--sovereign-accent);
+  color: var(--white);
+}
+
+.lab-page .lab-tabs button[aria-pressed="true"],
+.lab-page .lab-filters button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--bg);
+  border-color: var(--white);
+}
+
+.lab-page .lab-note {
+  border-left-color: var(--sovereign-accent);
+}
+
+.lab-page .lab-doc:hover {
+  background: var(--surface);
+  border-color: var(--sovereign-accent);
+}
+
+.lab-page .lab-doc-icon {
+  border-color: var(--border);
+  color: var(--white);
+}
+
+.lab-page .lab-method-card {
+  border-top-color: var(--sovereign-accent);
+}
+
+.lab-page .lab-canary {
+  border-left: 2px solid var(--sovereign-accent);
+  color: var(--soft);
+}
+
+.lab-page .lab-canary strong {
+  color: var(--white);
+}
+
