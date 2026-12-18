@@ -44,12 +44,11 @@
           <a class="nav-pentesting" href="/ironshroud/pentesting.html">Pentesting</a>
         </nav>
         <div class="nav-actions">
-          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch between Sovereign Dark and Sovereign Light theme" aria-pressed="false">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <span id="theme-toggle-label">Light</span>
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch to Sovereign Light" aria-label="Switch between Sovereign Dark and Sovereign Light theme" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-          <a class="nav-cta" href="/ironshroud/#download">Get IronShroud <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+          <a class="nav-cta" href="/ironshroud/#download"><svg class="nav-dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Get IronShroud</a>
         </div>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
@@ -213,15 +212,24 @@
                   <span>IronShroud CLI · One-Shot Install &amp; Reverse Proxy</span>
                 </div>
                 <div class="cli-snippet">
-                  <span class="cli-snippet-label">Linux &amp; macOS</span>
+                  <div class="cli-snippet-head">
+                    <span class="cli-snippet-label">Linux &amp; macOS</span>
+                    <button type="button" class="cli-copy-btn" aria-label="Copy Linux and macOS install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                  </div>
                   <code>curl -fsSL https://raw.githubusercontent.com/OpenDKG/IronShroud/main/scripts/install-cli.sh | bash</code>
                 </div>
                 <div class="cli-snippet">
-                  <span class="cli-snippet-label">Windows PowerShell</span>
+                  <div class="cli-snippet-head">
+                    <span class="cli-snippet-label">Windows PowerShell</span>
+                    <button type="button" class="cli-copy-btn" aria-label="Copy Windows PowerShell install command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                  </div>
                   <code>&amp; ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/OpenDKG/IronShroud/main/scripts/install-cli.ps1')))</code>
                 </div>
                 <div class="cli-snippet">
-                  <span class="cli-snippet-label">Run AI Security Gateway (Azure OpenAI / Foundry / OpenAI / Anthropic)</span>
+                  <div class="cli-snippet-head">
+                    <span class="cli-snippet-label">Run AI Security Gateway (Azure OpenAI / Foundry / OpenAI / Anthropic)</span>
+                    <button type="button" class="cli-copy-btn" aria-label="Copy AI Security Gateway command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+                  </div>
                   <code>ironshroud gateway --upstream https://&lt;your-resource&gt;.openai.azure.com --mode block --redact</code>
                 </div>
               </div>

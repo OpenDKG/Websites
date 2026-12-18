@@ -146,7 +146,7 @@ html[data-theme="light"] .site-header {
   color: var(--white);
 }
 
-/* Header Right Controls & Theme Switcher */
+/* Header Right Controls & Sleek Minimal Theme Switcher */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -156,31 +156,92 @@ html[data-theme="light"] .site-header {
 .theme-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 3px;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--paper);
-  color: var(--white);
-  font-family: "Inter", system-ui, sans-serif;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
+  background: transparent;
+  color: var(--soft);
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-  white-space: nowrap;
+  flex: none;
 }
 
 .theme-toggle-btn:hover {
   background: var(--surface);
   border-color: var(--sovereign-accent);
+  color: var(--white);
 }
 
 .theme-toggle-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-dl-icon {
   width: 14px;
   height: 14px;
   flex: none;
+  opacity: 0.9;
+}
+
+/* CLI Snippet Header & One-Click Copy Button */
+.cli-snippet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 0.35rem;
+}
+
+.cli-snippet-head .cli-snippet-label {
+  margin-bottom: 0;
+}
+
+.cli-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--soft);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  flex: none;
+}
+
+.cli-copy-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.cli-copy-btn:hover {
+  border-color: var(--sovereign-accent);
+  color: var(--white);
+}
+
+.cli-copy-btn.is-copied {
+  border-color: var(--sovereign-accent);
+  color: var(--sovereign-accent);
 }
 
 .theme-toggle-btn .icon-sun { display: inline-block; }
@@ -616,14 +677,29 @@ html[data-theme="light"] .lab-disclosure summary {
   border-top-color: var(--border);
 }
 
-/* Subdued nav links (remove loud colored pills) */
+/* Clean borderless navbar links (only Get IronShroud stays boxed; Pentesting gets refined Sovereign accent) */
 .desktop-nav a.nav-donate,
 .desktop-nav a.nav-pentesting,
 .mobile-nav a.nav-donate,
 .mobile-nav a.nav-pentesting {
   color: var(--soft);
   background: transparent;
-  border-color: var(--border);
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.desktop-nav a.nav-pentesting,
+.mobile-nav a.nav-pentesting {
+  color: var(--sovereign-accent);
+  font-weight: 500;
+}
+
+.desktop-nav a.nav-pentesting:hover,
+.desktop-nav a.nav-donate:hover {
+  color: var(--white);
+  background: transparent;
+  border: 0;
 }
 
 .nav-heart,

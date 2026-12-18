@@ -35,7 +35,10 @@ if (year) year.textContent = new Date().getFullYear();
     const next = mode === 'light' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#f3efe7' : '#0a0b0e');
-    if (btn) btn.setAttribute('aria-pressed', String(next === 'light'));
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(next === 'light'));
+      btn.setAttribute('title', next === 'light' ? 'Switch to Sovereign Dark' : 'Switch to Sovereign Light');
+    }
     if (label) label.textContent = next === 'light' ? 'Dark' : 'Light';
     lockups.forEach(img => {
       const src = img.getAttribute('src') || '';
@@ -73,4 +76,37 @@ if (year) year.textContent = new Date().getFullYear();
       try { window.localStorage.setItem(KEY, next); } catch { /* ignore */ }
     });
   }
+})();
+
+/* One-click Copy buttons for CLI & AI Gateway install commands */
+(function initCliCopyButtons() {
+  document.querySelectorAll('.cli-copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const snippet = btn.closest('.cli-snippet');
+      const code = snippet ? snippet.querySelector('code') : null;
+      const text = code ? code.textContent.trim() : '';
+      if (!text) return;
+      const span = btn.querySelector('span');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        btn.classList.add('is-copied');
+        if (span) span.textContent = 'Copied';
+        window.setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (span) span.textContent = 'Copy';
+        }, 1800);
+      } catch { /* ignore clipboard errors */ }
+    });
+  });
 })();
