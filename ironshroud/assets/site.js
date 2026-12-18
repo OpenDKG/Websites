@@ -27,6 +27,9 @@ if (year) year.textContent = new Date().getFullYear();
   const btn = document.querySelector('#theme-toggle-btn');
   const label = document.querySelector('#theme-toggle-label');
   const lockups = document.querySelectorAll('.logo-link img, .footer-brand img');
+  const heroImg = document.querySelector('#hero-shot-img');
+  const heroLink = document.querySelector('#hero-shot-link');
+  const heroCaption = document.querySelector('.visual-caption strong');
 
   const applyTheme = (mode) => {
     const next = mode === 'light' ? 'light' : 'dark';
@@ -42,6 +45,17 @@ if (year) year.textContent = new Date().getFullYear();
         img.setAttribute('src', src.replace('ironshroud-light-lockup.webp', 'ironshroud-silver-lockup.webp'));
       }
     });
+    if (heroImg && heroLink) {
+      const targetShot = next === 'light'
+        ? 'assets/ironshroud-sovereign-light-dashboard.png'
+        : 'assets/ironshroud-sovereign-platinum-dashboard.png';
+      heroImg.setAttribute('src', targetShot);
+      heroLink.setAttribute('href', targetShot);
+      heroImg.setAttribute('alt', next === 'light'
+        ? 'IronShroud Desktop Dashboard in the Sovereign Light warm travertine theme, featuring Cormorant Garamond editorial typography, collapsible sidebar groups, and live theme, font, and scale selectors'
+        : 'IronShroud Desktop Dashboard in the Sovereign Platinum premium dark theme, featuring Cormorant Garamond editorial typography, collapsible sidebar groups, and live theme, font, and scale selectors');
+      if (heroCaption) heroCaption.textContent = next === 'light' ? 'Sovereign Light' : 'Sovereign Platinum';
+    }
   };
 
   let saved = 'dark';
