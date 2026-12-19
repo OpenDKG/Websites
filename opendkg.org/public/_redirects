@@ -5,3 +5,9 @@
 /axiom /ironshroud/ 301
 /axiom/ /ironshroud/ 301
 /axiom/* /ironshroud/:splat 301
+/wiki /dkgswarm/ 301
+/wiki/ /dkgswarm/ 301
+/wiki/* /dkgswarm/ 301
+/DKGSwarm /dkgswarm/ 301
+/DKGSwarm/ /dkgswarm/ 301
+/DKGSwarm/* /dkgswarm/ 301

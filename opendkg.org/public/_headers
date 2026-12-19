@@ -42,11 +42,11 @@
 /sidekick/assets/fonts/*
   Content-Type: font/ttf
 
-/wiki/*
+/dkgswarm/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://dkg-swarm-workspace.dkgswarm.workers.dev; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
-/wiki/assets/fonts/*
+/dkgswarm/assets/fonts/*
   Content-Type: font/ttf
 
 /verifier/*

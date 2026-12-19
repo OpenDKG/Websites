@@ -10,7 +10,7 @@
       desc: "Switch effortlessly between Warm Paper, Mineral Marble, Brushed Platinum, Frosted Fluid Glass, Quiet Obsidian, Smoked Titanium, and Warm Espresso. Expand to a full-height top-to-taskbar sidebar with zero visual glare.",
       points: [
         ["7 Tactile Light & Calm Dark Themes:", " Zero loud neon borders, frosted glass diffusion, and crisp emerald unread badges."],
-        ["12 Color-Coded Left-Rail Tools:", " Screenshots, screen video, Pomodoro timer, calculator, world clock, key generator, and 1-click DKG-Wiki auto-launch."],
+        ["12 Color-Coded Left-Rail Tools:", " Screenshots, screen video, Pomodoro timer, calculator, world clock, key generator, and 1-click DKG Swarm auto-launch."],
         ["Collaborative Plans & Auto-Expanding Inputs:", " Invite teammates or agents to Plans with collapsed per-step Work Logs and smooth auto-growing composers."],
       ],
     },

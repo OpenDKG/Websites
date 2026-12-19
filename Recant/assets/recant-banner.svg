@@ -89,5 +89,5 @@
 
   <rect x="1010" y="276" width="322" height="66" rx="8" fill="#0B131E" stroke="#22354B"/>
   <text x="1026" y="300" fill="#2DD4BF" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">MCP: check_sources · CLI: check / explain</text>
-  <text x="1026" y="322" fill="#94A3B8" font-family="Manrope,system-ui,sans-serif" font-size="12">In-process DKG-Wiki adapter · recant doctor</text>
+  <text x="1026" y="322" fill="#94A3B8" font-family="Manrope,system-ui,sans-serif" font-size="12">In-process DKG Swarm adapter · recant doctor</text>
 </svg>

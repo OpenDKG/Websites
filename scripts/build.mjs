@@ -13,7 +13,7 @@ const PROJECT_SITES = [
   { src: "Graph", out: "graph" },
   { src: "VerityTrail", out: "veritytrail" },
   { src: "Sidekick", out: "sidekick" },
-  { src: "Wiki", out: "wiki" },
+  { src: "DKGSwarm", out: "dkgswarm" },
   { src: "Verifier", out: "verifier" },
   { src: "Membridge", out: "membridge" },
   { src: "n8n", out: "n8n" },

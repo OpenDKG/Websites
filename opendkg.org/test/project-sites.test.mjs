@@ -9,7 +9,7 @@ const distDir = process.env.OPENDKG_SITE_DIR
   ? path.resolve(process.env.OPENDKG_SITE_DIR)
   : path.resolve(opendkgDir, "..", "dist");
 
-const SITES = ["desktop", "graph", "veritytrail", "sidekick", "wiki", "verifier", "membridge", "n8n", "mcp-guard", "recant"];
+const SITES = ["desktop", "graph", "veritytrail", "sidekick", "dkgswarm", "verifier", "membridge", "n8n", "mcp-guard", "recant"];
 const UNPUBLISHED_SITES = ["desktop", "graph", "veritytrail"];
 
 function existsExactCase(baseDir, relPath) {
@@ -122,7 +122,7 @@ test("homepage and /apps/ directory list all project sites", () => {
     }
   }
 
-  for (const route of ["/ironshroud/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/", "/wiki/", "/verifier/", "/n8n/", "/mcp-guard/", "/recant/"]) {
+  for (const route of ["/ironshroud/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/", "/dkgswarm/", "/verifier/", "/n8n/", "/mcp-guard/", "/recant/"]) {
     assert.ok(homeHtml.includes(`href="${route}"`), `homepage missing ${route}`);
     assert.ok(appsHtml.includes(`href="${route}"`), `/apps/ missing ${route}`);
   }
