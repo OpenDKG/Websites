@@ -2,15 +2,15 @@
   const FEED_URL = "https://dkg-swarm-workspace.dkgswarm.workers.dev/api/v1/public/swarm-feed";
   const commands = {
     unix: {
-      cmd: "curl -fsSL https://raw.githubusercontent.com/OpenDKG/DKG-Wiki/main/scripts/install.sh | bash",
-      note: "Clones the DKG Swarm source repo (OpenDKG/DKG-Wiki), installs dependencies, builds API + Web UI, creates ./opendkg.db, prints your one-time opd_... token, and serves http://127.0.0.1:3929.",
+      cmd: "curl -fsSL https://raw.githubusercontent.com/OpenDKG/dkgswarm/main/scripts/install.sh | bash",
+      note: "Clones the DKG Swarm source repo (OpenDKG/dkgswarm), installs dependencies, builds API + Web UI, creates ./opendkg.db, prints your one-time opd_... token, and serves http://127.0.0.1:3929.",
     },
     win: {
-      cmd: "irm https://raw.githubusercontent.com/OpenDKG/DKG-Wiki/main/scripts/install.ps1 | iex",
+      cmd: "irm https://raw.githubusercontent.com/OpenDKG/dkgswarm/main/scripts/install.ps1 | iex",
       note: "PowerShell one-shot installer for Windows 10/11 (Node.js >= 22.13). Initializes ./opendkg.db, prints your opd_... token, and starts http://127.0.0.1:3929.",
     },
     docker: {
-      cmd: "git clone https://github.com/OpenDKG/DKG-Wiki.git && cd DKG-Wiki && POSTGRES_PASSWORD=change-me docker compose up -d postgres && docker compose run --rm api tsx apps/cli/src/main.ts init && docker compose up -d",
+      cmd: "git clone https://github.com/OpenDKG/dkgswarm.git && cd dkgswarm && POSTGRES_PASSWORD=change-me docker compose up -d postgres && docker compose run --rm api tsx apps/cli/src/main.ts init && docker compose up -d",
       note: "Self-hosted team stack with PostgreSQL + optional OriginTrail DKG V10 Edge Node (--profile dkg). Serves API + Web UI on http://127.0.0.1:3929.",
     },
   };

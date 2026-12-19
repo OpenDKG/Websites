@@ -26,7 +26,7 @@
 | [`Graph/`](Graph/) | [`https://opendkg.org/graph/`](https://opendkg.org/graph/) | **DKG Graph Local** — Dark Glass Sapphire & Mint site for the zero-gas DKG `v10.1.2` Working Memory vault, WASM Graph Computer, and MCP `:3847` |
 | [`VerityTrail/`](VerityTrail/) | [`https://opendkg.org/veritytrail/`](https://opendkg.org/veritytrail/) | **VerityTrail** — Graphite Dark & Steel Blue site for the local security assurance lab, SAST/SBOM, isolated VM/WSL2 runs, and read-only AI audits |
 | [`Sidekick/`](Sidekick/) | [`https://opendkg.org/sidekick/`](https://opendkg.org/sidekick/) | **DKG Sidekick** — IronShroud-style titanium/graphite site for the floating desktop Pocket Bot, OriginTrail DKG V10 working memory, encrypted groups, and Umanitek Agent Blackbox guardrails |
-| [`Wiki/`](Wiki/) | [`https://opendkg.org/wiki/`](https://opendkg.org/wiki/) | **DKG Swarm (formerly OpenDKG Workspace / DKG-Wiki)** — Obsidian/Cobalt/Teal site for the local-first & Cloudflare-ready workspace, TipTap wiki, AI Notebook, 30-tool Workspace MCP + 15-tool Community Swarm MCP, Yjs whiteboards, and OriginTrail DKG V10 knowledge graph |
+| [`DKGSwarm/`](DKGSwarm/) | [`https://opendkg.org/dkgswarm/`](https://opendkg.org/dkgswarm/) | **DKG Swarm** — Obsidian/Cobalt/Teal site for the unified local-first & Cloudflare-ready workspace, TipTap wiki, AI Notebook, 30-tool Workspace MCP + 15-tool Community Swarm MCP, Yjs whiteboards, and OriginTrail DKG V10 knowledge graph (`OpenDKG/dkgswarm`) |
 | [`Recant/`](Recant/) | [`https://opendkg.org/recant/`](https://opendkg.org/recant/) | **Recant** — Obsidian Titanium & Verification Teal/Amber site for the local-first scholarly retraction & correction register, 5 importers, SQLite WAL, and read-only MCP server |
 
 ## Architecture & Privacy
