@@ -100,6 +100,7 @@
 }
 
 #filter-all:checked ~ .filter-bar label[for="filter-all"],
+#filter-ready:checked ~ .filter-bar label[for="filter-ready"],
 #filter-security:checked ~ .filter-bar label[for="filter-security"],
 #filter-tools:checked ~ .filter-bar label[for="filter-tools"],
 #filter-ai:checked ~ .filter-bar label[for="filter-ai"],
@@ -110,6 +111,7 @@
 }
 
 #filter-all:checked ~ .filter-bar label[for="filter-all"] .filter-count,
+#filter-ready:checked ~ .filter-bar label[for="filter-ready"] .filter-count,
 #filter-security:checked ~ .filter-bar label[for="filter-security"] .filter-count,
 #filter-tools:checked ~ .filter-bar label[for="filter-tools"] .filter-count,
 #filter-ai:checked ~ .filter-bar label[for="filter-ai"] .filter-count,
@@ -118,6 +120,7 @@
 }
 
 #filter-all:focus-visible ~ .filter-bar label[for="filter-all"],
+#filter-ready:focus-visible ~ .filter-bar label[for="filter-ready"],
 #filter-security:focus-visible ~ .filter-bar label[for="filter-security"],
 #filter-tools:focus-visible ~ .filter-bar label[for="filter-tools"],
 #filter-ai:focus-visible ~ .filter-bar label[for="filter-ai"],
@@ -126,6 +129,7 @@
   outline-offset: 3px;
 }
 
+#filter-ready:checked ~ .app-grid .app-card:not([data-maturity="ready"]),
 #filter-security:checked ~ .app-grid .app-card:not([data-category="security"]),
 #filter-tools:checked ~ .app-grid .app-card:not([data-category="tools"]),
 #filter-ai:checked ~ .app-grid .app-card:not([data-category="ai"]),
@@ -316,9 +320,27 @@
 }
 
 .badge--live {
-  border-color: rgba(52, 211, 153, 0.34);
-  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+}
+
+.badge--tested {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: rgba(52, 211, 153, 0.16);
   color: #a7f3d0;
+}
+
+.badge--preview {
+  border-color: rgba(147, 197, 253, 0.34);
+  background: rgba(147, 197, 253, 0.11);
+  color: #bfdbfe;
+}
+
+.badge--dev {
+  border-color: rgba(251, 191, 36, 0.36);
+  background: rgba(251, 191, 36, 0.11);
+  color: #fde68a;
 }
 
 .app-desc {

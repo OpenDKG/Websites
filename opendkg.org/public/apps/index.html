@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenDKG Apps — Free Open-Source Software Directory</title>
-  <meta name="description" content="Browse free, local-first, open-source applications and tools across the OpenDKG ecosystem — security, AI gateways, neuro-symbolic knowledge graphs, and community moderation.">
+  <meta name="description" content="Browse all 12 free OpenDKG tools — clearly labeled by status: Live & Tested, Live, Preview, or In Development.">
   <link rel="canonical" href="https://opendkg.org/apps/">
   <meta name="theme-color" content="#111317">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenDKG">
   <meta property="og:title" content="OpenDKG Apps — Free Open-Source Software Directory">
-  <meta property="og:description" content="Browse free, local-first, open-source applications and tools across the OpenDKG ecosystem — security, AI gateways, neuro-symbolic knowledge graphs, and community moderation.">
+  <meta property="og:description" content="Browse all 12 free OpenDKG tools — clearly labeled as Live & Tested, Live, Preview, or In Development.">
   <meta property="og:url" content="https://opendkg.org/apps/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
@@ -44,33 +44,35 @@
 
   <main id="main">
     <section class="apps-hero shell" aria-labelledby="hero-title">
-      <p class="eyebrow"><span class="eyebrow-marker"></span>Free software directory</p>
-      <h1 id="hero-title">OpenDKG Apps.<br> <em>Free software you run yourself.</em></h1>
-      <p class="lede">Every tool listed here is free, local-first, and built without subscriptions, mandatory accounts, or app-store lock-in. Inspect the release status, supported platforms, and, where published, source links for each project.</p>
+      <p class="eyebrow"><span class="eyebrow-marker"></span>Full directory</p>
+      <h1 id="hero-title">OpenDKG Apps.<br> <em>Clear status on every tool.</em></h1>
+      <p class="lede">Every app here is free and runs without subscriptions or tracking. Use the filter pills to jump straight to what is ready now versus previews and tools still being built.</p>
       <div class="apps-meta">
-        <span>Zero subscriptions</span>
-        <span>No required accounts</span>
-        <span>Local-first by default</span>
+        <span>4 Ready Now</span>
+        <span>5 Early Previews</span>
+        <span>3 In Development</span>
       </div>
     </section>
 
     <section class="apps-catalog shell" aria-label="Applications catalog">
       <input class="filter-input" type="radio" name="app-filter" id="filter-all" checked>
+      <input class="filter-input" type="radio" name="app-filter" id="filter-ready">
       <input class="filter-input" type="radio" name="app-filter" id="filter-security">
       <input class="filter-input" type="radio" name="app-filter" id="filter-tools">
       <input class="filter-input" type="radio" name="app-filter" id="filter-ai">
       <input class="filter-input" type="radio" name="app-filter" id="filter-community">
 
-      <div class="filter-bar" role="group" aria-label="Filter applications by category">
-        <label class="filter-pill" for="filter-all">All <span class="filter-count">(13)</span></label>
+      <div class="filter-bar" role="group" aria-label="Filter applications by status or category">
+        <label class="filter-pill" for="filter-all">All <span class="filter-count">(12)</span></label>
+        <label class="filter-pill" for="filter-ready">Ready Now <span class="filter-count">(4)</span></label>
         <label class="filter-pill" for="filter-security">Security <span class="filter-count">(4)</span></label>
         <label class="filter-pill" for="filter-tools">Tools &amp; SDKs <span class="filter-count">(3)</span></label>
-        <label class="filter-pill" for="filter-ai">AI &amp; Knowledge <span class="filter-count">(4)</span></label>
+        <label class="filter-pill" for="filter-ai">AI &amp; Knowledge <span class="filter-count">(3)</span></label>
         <label class="filter-pill" for="filter-community">Community <span class="filter-count">(2)</span></label>
       </div>
 
       <div class="app-grid">
-        <article class="app-card" data-accent="ironshroud" data-category="security">
+        <article class="app-card" data-accent="ironshroud" data-category="security" data-maturity="ready">
           <div class="app-head">
             <div class="app-logo">
               <img src="/ironshroud/assets/ironshroud-silver-shield.webp" alt="" width="48" height="48">
@@ -78,16 +80,16 @@
             <div class="app-title-wrap">
               <h2><a href="/ironshroud/">IronShroud</a></h2>
               <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">v1.0 · GPL-3.0</span>
+                <span class="badge badge--tested">Live &amp; Tested</span>
+                <span class="badge">v1.0 · GPL-3.0</span>
               </div>
             </div>
           </div>
-          <p class="app-desc">Agent-first endpoint security, local firewall rules, Privacy Shield DNS, 11 AI agent hooks, native IronShroud MCP Guard, DKG Edge Lite, and optional OpenDKG Relay intelligence for Windows, macOS, and Linux.</p>
+          <p class="app-desc">Protects your computer and AI coding tools with a local firewall, private DNS, and built-in MCP safety checks.</p>
           <ul class="app-chips" aria-label="Key capabilities">
             <li>Firewall &amp; DNS</li>
             <li>MCP Guard</li>
-            <li>Local-first</li>
+            <li>Win · Mac · Linux</li>
           </ul>
           <div class="app-foot">
             <div class="app-links">
@@ -109,7 +111,154 @@
           </div>
         </article>
 
-        <article class="app-card" data-accent="sidekick" data-category="community">
+        <article class="app-card" data-accent="wiki" data-category="ai" data-maturity="ready">
+          <div class="app-head">
+            <div class="app-logo">
+              <img src="/dkgswarm/assets/icon.svg" alt="" width="48" height="48">
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="/dkgswarm/">DKG Swarm</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--live">Live</span>
+                <span class="badge">Workspace + MCP</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Shared workspace and remote MCP hub where people and AI agents pick up tasks, share notes, and collaborate.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>Open Workspace</li>
+            <li>Remote MCP</li>
+            <li>Self-Hostable</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="/dkgswarm/">Open site <span aria-hidden="true">↗</span></a>
+              <a href="/dkgswarm/#join-swarm">Join Swarm <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/OpenDKG/DKG-Wiki" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Web &amp; MCP" title="Web &amp; MCP">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.36 12.76c-.03-2.55 2.08-3.78 2.18-3.84-1.19-1.74-3.04-1.98-3.7-2.01-1.56-.16-3.07.93-3.87.93-.8 0-2.02-.91-3.33-.88-1.7.03-3.27.99-4.15 2.52-1.78 3.09-.45 7.66 1.27 10.16.84 1.22 1.84 2.59 3.16 2.54 1.27-.05 1.75-.82 3.29-.82 1.54 0 1.97.82 3.31.79 1.37-.02 2.23-1.24 3.07-2.46.97-1.42 1.37-2.79 1.39-2.86-.03-.01-2.6-1-2.62-4.07zM13.83 5.29c.7-.85 1.17-2.03 1.04-3.21-1.01.04-2.24.67-2.96 1.52-.65.75-1.22 1.96-1.07 3.11 1.13.09 2.29-.57 2.99-1.42z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="Linux &amp; Docker" title="Linux &amp; Docker">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="tracabot" data-category="community" data-maturity="ready">
+          <div class="app-head">
+            <div class="app-logo app-logo--svg">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M24 7L10 13v10c0 9.4 6 16.5 14 19 8-2.5 14-9.6 14-19V13L24 7z"/>
+                <path d="M18 24.5l4.2 4.2L30.5 20"/>
+              </svg>
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="https://tracabot.com/" rel="noopener">TRACaBot</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--live">Live</span>
+                <span class="badge">Telegram</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Free anti-scam and impersonation guard for Telegram groups, with clear review queues for admins.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>Telegram Bot</li>
+            <li>Evidence Queue</li>
+            <li>Group Guard</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="https://tracabot.com/" rel="noopener">Open site <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Telegram" title="Telegram">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 4.5L2.8 11.7l6.4 2.3 2.4 6.2 3.4-4.1 4.8 3.6 1.7-15.2z"/><path d="M9.2 14l8.8-6.8"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="wiki" data-category="ai" data-maturity="ready">
+          <div class="app-head">
+            <div class="app-logo">
+              <img src="/recant/assets/recant-mark.svg" alt="" width="48" height="48">
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="/recant/">Recant</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--live">Live</span>
+                <span class="badge">v0.4.2 · npm</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Helps AI assistants check whether cited research papers have been retracted or corrected.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>MCP Server</li>
+            <li>Scholarly Checks</li>
+            <li>Apache-2.0</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="/recant/">Open site <span aria-hidden="true">↗</span></a>
+              <a href="https://www.npmjs.com/package/@opendkg/recant" rel="noopener">npm <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/OpenDKG/recant" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.4-1.3 0-1.7-.8-3.2-.8-1.5 0-2 .8-3.2.8-1.3 0-2.2-1.3-3-2.5-1.6-2.4-2.9-6.8-1.2-9.8.8-1.5 2.3-2.4 3.9-2.4 1.2 0 2.4.8 3.2.8.8 0 2.2-1 3.7-.9.6 0 2.4.3 3.5 1.9-.1.1-2.1 1.2-2.1 3.7 0 2.9 2.5 3.9 2.6 3.9-.1.1-.4 1.4-1.2 2.9zM15.9 5.3c.7-.8 1.1-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="ironshroud" data-category="security" data-maturity="dev">
+          <div class="app-head">
+            <div class="app-logo">
+              <img src="/mcp-guard/assets/mcpguard-mark.svg" alt="" width="48" height="48">
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="/mcp-guard/">IronShroud MCP Guard</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--preview">Preview</span>
+                <span class="badge">GPL-3.0 · Win x64</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Standalone local safety proxy for AI tool servers — blocks risky calls and protects secrets. Also bundled inside IronShroud.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>Schema Pinning</li>
+            <li>Secret Blocking</li>
+            <li>Audit Chain</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="/mcp-guard/">Open site <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/a-51-50/ironshroud-mcp-guard" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="sidekick" data-category="community" data-maturity="dev">
           <div class="app-head">
             <div class="app-logo">
               <img src="/sidekick/assets/icon.svg" alt="" width="48" height="48">
@@ -117,15 +266,14 @@
             <div class="app-title-wrap">
               <h2><a href="/sidekick/">DKG Sidekick</a></h2>
               <div class="app-badges">
-                <span class="badge badge--free">Free</span>
+                <span class="badge badge--preview">Preview</span>
                 <span class="badge">v1.2.0 · GPL-3.0</span>
               </div>
             </div>
           </div>
-          <p class="app-desc">Floating desktop Pocket Bot for working memory, encrypted human + AI team groups, screen capture, and ToS-safe MCP agent handoffs — built with OriginTrail DKG V10 and Umanitek Agent Blackbox guardrails, plus LAN Phone PWA pairing.</p>
+          <p class="app-desc">Floating desktop assistant for quick notes, encrypted team chat, and safe AI handoffs, with phone pairing.</p>
           <ul class="app-chips" aria-label="Key capabilities">
-            <li>DKG V10 WM / SWM</li>
-            <li>Blackbox Guard</li>
+            <li>Desktop Helper</li>
             <li>Encrypted Groups</li>
             <li>Phone PWA</li>
           </ul>
@@ -149,68 +297,30 @@
           </div>
         </article>
 
-        <article class="app-card" data-accent="wiki" data-category="ai">
+        <article class="app-card" data-accent="verifier" data-category="security" data-maturity="dev">
           <div class="app-head">
             <div class="app-logo">
-              <img src="/dkgswarm/assets/icon.svg" alt="" width="48" height="48">
+              <img src="/verifier/assets/verifier-mark.jpg" alt="" width="48" height="48">
             </div>
             <div class="app-title-wrap">
-              <h2><a href="/dkgswarm/">DKG Swarm</a></h2>
+              <h2><a href="/verifier/">Evidence Verifier</a></h2>
               <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge">DKG Swarm · GPL-3.0</span>
+                <span class="badge badge--preview">Preview</span>
+                <span class="badge">v0.1.0 · Web &amp; CLI</span>
               </div>
             </div>
           </div>
-          <p class="app-desc">Local-first collaborative AI wiki, TipTap editor, Yjs whiteboards, 11-tool MCP Agent Hub, and visual OriginTrail DKG V10 knowledge graph — running locally on SQLite or self-hosted on PostgreSQL + pgvector.</p>
+          <p class="app-desc">Verify OriginTrail DKG V10 proofs right in your browser or terminal — zero uploads and no node required.</p>
           <ul class="app-chips" aria-label="Key capabilities">
-            <li>TipTap Wiki</li>
-            <li>11 MCP Tools</li>
-            <li>DKG V10 Graph</li>
-            <li>Yjs Whiteboard</li>
+            <li>Zero Uploads</li>
+            <li>Browser App</li>
+            <li>CLI Tool</li>
           </ul>
           <div class="app-foot">
             <div class="app-links">
-              <a href="/dkgswarm/">Open site <span aria-hidden="true">↗</span></a>
-              <a href="/dkgswarm/#install">One-Shot Install <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/OpenDKG/DKG Swarm" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.36 12.76c-.03-2.55 2.08-3.78 2.18-3.84-1.19-1.74-3.04-1.98-3.7-2.01-1.56-.16-3.07.93-3.87.93-.8 0-2.02-.91-3.33-.88-1.7.03-3.27.99-4.15 2.52-1.78 3.09-.45 7.66 1.27 10.16.84 1.22 1.84 2.59 3.16 2.54 1.27-.05 1.75-.82 3.29-.82 1.54 0 1.97.82 3.31.79 1.37-.02 2.23-1.24 3.07-2.46.97-1.42 1.37-2.79 1.39-2.86-.03-.01-2.6-1-2.62-4.07zM13.83 5.29c.7-.85 1.17-2.03 1.04-3.21-1.01.04-2.24.67-2.96 1.52-.65.75-1.22 1.96-1.07 3.11 1.13.09 2.29-.57 2.99-1.42z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="Linux & Docker" title="Linux & Docker">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="desktop" data-category="tools">
-          <div class="app-head">
-            <div class="app-logo">
-              <img src="/desktop/assets/logo.png?v=4" alt="" width="48" height="48">
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="/desktop/">OpenDKG Desktop</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">v0.5.0 · Win · Mac · Linux</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Native Tauri v2 + Rust AI gateway (<code>127.0.0.1:4820</code>) with guided 4-step UX, Cloudflare Lite Sidekick Relay (24/7 $TRAC Knowledge-as-a-Service without heavy nodes), self-custody OT-RFC-27 Base wallet, and DKG + Blackbox awareness.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>Cloudflare Lite Relay</li>
-            <li>4-Step UX &amp; Memory</li>
-            <li>OT-RFC-27 &amp; $TRAC</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="/desktop/">Open site <span aria-hidden="true">↗</span></a>
+              <a href="/verifier/app/">Open Verifier <span aria-hidden="true">↗</span></a>
+              <a href="/verifier/">Overview <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/a-51-50/evidence-kit-and-universal-verifier" rel="noopener">Source <span aria-hidden="true">↗</span></a>
             </div>
             <div class="app-platforms" aria-label="Supported platforms">
               <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
@@ -226,7 +336,118 @@
           </div>
         </article>
 
-        <article class="app-card" data-accent="graph" data-category="ai">
+        <article class="app-card" data-accent="membridge" data-category="tools" data-maturity="dev">
+          <div class="app-head">
+            <div class="app-logo">
+              <img src="/membridge/assets/membridge-mark.svg" alt="" width="48" height="48">
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="/membridge/">membridge</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--preview">Preview</span>
+                <span class="badge">v0.1.0 · MIT</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Lightweight encrypted local memory daemon and 5-tool MCP bridge for AI apps without heavy database bloat.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>Encrypted SQLite</li>
+            <li>5-Tool MCP</li>
+            <li>Rust Daemon</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="/membridge/">Open site <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/a-51-50/membridge" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="n8n" data-category="tools" data-maturity="dev">
+          <div class="app-head">
+            <div class="app-logo">
+              <img src="/n8n/assets/n8n-dkg-mark.svg" alt="" width="48" height="48">
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="/n8n/">OriginTrail DKG for n8n</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--preview">Preview</span>
+                <span class="badge">v0.1.2 · npm</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Community node that connects n8n workflows and AI agents to OriginTrail DKG memory with human approval gates.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>n8n Node</li>
+            <li>Approval Gate</li>
+            <li>MIT</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="/n8n/">Open site <span aria-hidden="true">↗</span></a>
+              <a href="https://www.npmjs.com/package/n8n-nodes-origintrail-dkg" rel="noopener">npm <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/a-51-50/n8n-nodes-origintrail-dkg" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.4-1.3 0-1.7-.8-3.2-.8-1.5 0-2 .8-3.2.8-1.3 0-2.2-1.3-3-2.5-1.6-2.4-2.9-6.8-1.2-9.8.8-1.5 2.3-2.4 3.9-2.4 1.2 0 2.4.8 3.2.8.8 0 2.2-1 3.7-.9.6 0 2.4.3 3.5 1.9-.1.1-2.1 1.2-2.1 3.7 0 2.9 2.5 3.9 2.6 3.9-.1.1-.4 1.4-1.2 2.9zM15.9 5.3c.7-.8 1.1-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg>
+              </span>
+              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="desktop" data-category="tools" data-maturity="dev">
+          <div class="app-head">
+            <div class="app-logo">
+              <img src="/desktop/assets/logo.png?v=4" alt="" width="48" height="48">
+            </div>
+            <div class="app-title-wrap">
+              <h2><a href="/desktop/">OpenDKG Desktop</a></h2>
+              <div class="app-badges">
+                <span class="badge badge--dev">In Development</span>
+                <span class="badge">v0.5.0 · Windows Ready</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">Local desktop AI gateway with guided setup, memory sync, and a self-custody wallet. Mac and Linux packaging next.</p>
+          <ul class="app-chips" aria-label="Key capabilities">
+            <li>AI Gateway</li>
+            <li>Local Memory</li>
+            <li>Wallet</li>
+          </ul>
+          <div class="app-foot">
+            <div class="app-links">
+              <a href="/desktop/">Open site <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="app-platforms" aria-label="Supported platforms">
+              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
+              </span>
+              <span class="platform-icon os-planned" role="img" aria-label="macOS (planned)" title="macOS (planned)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.36 12.76c-.03-2.55 2.08-3.78 2.18-3.84-1.19-1.74-3.04-1.98-3.7-2.01-1.56-.16-3.07.93-3.87.93-.8 0-2.02-.91-3.33-.88-1.7.03-3.27.99-4.15 2.52-1.78 3.09-.45 7.66 1.27 10.16.84 1.22 1.84 2.59 3.16 2.54 1.27-.05 1.75-.82 3.29-.82 1.54 0 1.97.82 3.31.79 1.37-.02 2.23-1.24 3.07-2.46.97-1.42 1.37-2.79 1.39-2.86-.03-.01-2.6-1-2.62-4.07zM13.83 5.29c.7-.85 1.17-2.03 1.04-3.21-1.01.04-2.24.67-2.96 1.52-.65.75-1.22 1.96-1.07 3.11 1.13.09 2.29-.57 2.99-1.42z"/></svg>
+              </span>
+              <span class="platform-icon os-planned" role="img" aria-label="Linux (planned)" title="Linux (planned)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="app-card" data-accent="graph" data-category="ai" data-maturity="dev">
           <div class="app-head">
             <div class="app-logo">
               <img src="/graph/assets/app-icon.png" alt="" width="48" height="48">
@@ -234,16 +455,15 @@
             <div class="app-title-wrap">
               <h2><a href="/graph/">DKG Graph Local</a></h2>
               <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">Windows x64 Ready</span>
+                <span class="badge badge--dev">In Development</span>
+                <span class="badge">Windows x64 Ready</span>
               </div>
             </div>
           </div>
-          <p class="app-desc">Zero-gas neuro-symbolic knowledge vault powered by OriginTrail DKG <code>v10.1.2</code> Working Memory, WASM Graph Computer, auto-sync watched folders, OS Keychain wallet protection, Privacy Split proofs, and loopback MCP <code>:3847</code> for 12 AI clients.</p>
+          <p class="app-desc">Private local knowledge vault that watches your folders and connects your notes directly to AI clients.</p>
           <ul class="app-chips" aria-label="Key capabilities">
-            <li>DKG v10.1.2 WM</li>
-            <li>Auto-Sync Folders</li>
-            <li>OS Keychain</li>
+            <li>Folder Sync</li>
+            <li>Local Vault</li>
             <li>MCP :3847</li>
           </ul>
           <div class="app-foot">
@@ -264,7 +484,7 @@
           </div>
         </article>
 
-        <article class="app-card" data-accent="veritytrail" data-category="security">
+        <article class="app-card" data-accent="veritytrail" data-category="security" data-maturity="dev">
           <div class="app-head">
             <div class="app-logo">
               <img src="/veritytrail/assets/veritytrail-mark.svg" alt="" width="48" height="48">
@@ -272,16 +492,16 @@
             <div class="app-title-wrap">
               <h2><a href="/veritytrail/">VerityTrail</a></h2>
               <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">v0.1.0 · Windows x64</span>
+                <span class="badge badge--dev">In Development</span>
+                <span class="badge">v0.1.0 · Windows x64</span>
               </div>
             </div>
           </div>
-          <p class="app-desc">Local-first security assurance lab with immutable SHA-256 snapshots, CWE SAST &amp; CycloneDX 1.5 SBOMs, isolated WSL2 / Hyper-V / VirtualBox runtime checks, and read-only Blackbox-guarded AI code audits.</p>
+          <p class="app-desc">Offline code scanner and security audit lab with isolated local VMs and clear fix verification.</p>
           <ul class="app-chips" aria-label="Key capabilities">
-            <li>SAST &amp; SBOM</li>
-            <li>VM / WSL2 Lab</li>
-            <li>Verified Fixed</li>
+            <li>Code Scanner</li>
+            <li>Local VM Lab</li>
+            <li>SBOMs</li>
           </ul>
           <div class="app-foot">
             <div class="app-links">
@@ -290,269 +510,6 @@
             <div class="app-platforms" aria-label="Supported platforms">
               <span class="platform-icon" role="img" aria-label="Windows x64" title="Windows x64">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="verifier" data-category="security">
-          <div class="app-head">
-            <div class="app-logo">
-              <img src="/verifier/assets/verifier-mark.jpg" alt="" width="48" height="48">
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="/verifier/">Evidence Verifier</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">Live Web App · Preview 0.1.0</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Independent, zero-node, zero-upload verifier for OriginTrail DKG V10 Knowledge Assets. Live zero-install Web Verifier, cross-platform CLI (Windows/macOS/Linux), and 35.5 KB <code>&lt;verify-proof&gt;</code> Web Component.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>DKG V10 Merkle</li>
-            <li>Zero Uploads</li>
-            <li>Web App + CLI</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="/verifier/app/">Open Web Verifier <span aria-hidden="true">↗</span></a>
-              <a href="/verifier/">Overview <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/a-51-50/evidence-kit-and-universal-verifier" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.36 12.76c-.03-2.55 2.08-3.78 2.18-3.84-1.19-1.74-3.04-1.98-3.7-2.01-1.56-.16-3.07.93-3.87.93-.8 0-2.02-.91-3.33-.88-1.7.03-3.27.99-4.15 2.52-1.78 3.09-.45 7.66 1.27 10.16.84 1.22 1.84 2.59 3.16 2.54 1.27-.05 1.75-.82 3.29-.82 1.54 0 1.97.82 3.31.79 1.37-.02 2.23-1.24 3.07-2.46.97-1.42 1.37-2.79 1.39-2.86-.03-.01-2.6-1-2.62-4.07zM13.83 5.29c.7-.85 1.17-2.03 1.04-3.21-1.01.04-2.24.67-2.96 1.52-.65.75-1.22 1.96-1.07 3.11 1.13.09 2.29-.57 2.99-1.42z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="ironshroud" data-category="security">
-          <div class="app-head">
-            <div class="app-logo">
-              <img src="/mcp-guard/assets/mcpguard-mark.svg" alt="" width="48" height="48">
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="/mcp-guard/">IronShroud MCP Guard</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">GPL-3.0 Open Source</span>
-                <span class="badge badge--live">NativeAOT · Win x64</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Offline-first NativeAOT stdio security proxy for local Model Context Protocol (MCP) servers. Pins tool schemas and server binaries, blocks protected paths, secrets, MRTR phishing and risky shell calls, and writes DPAPI1 HMAC audit chains.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>Schema &amp; Binary Pinning</li>
-            <li>Dual-Era MCP (2025 &amp; 2026)</li>
-            <li>DPAPI1 HMAC Audit</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="/mcp-guard/">Overview &amp; Setup <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/a-51-50/ironshroud-mcp-guard" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="membridge" data-category="tools">
-          <div class="app-head">
-            <div class="app-logo">
-              <img src="/membridge/assets/membridge-mark.svg" alt="" width="48" height="48">
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="/membridge/">membridge</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">MIT Open Source</span>
-                <span class="badge badge--live">v0.1.0 · Ready</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Local-first encrypted SQLite + FTS5 memory daemon, Ed25519 signed baseline/delta rule snapshots, and 5-call OriginTrail DKG V10 bridge for desktop apps and AI agents.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>Encrypted SQLite3MC</li>
-            <li>5-Tool MCP + SDKs</li>
-            <li>Zero Local Oxigraph</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="/membridge/">Overview &amp; Integration <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/a-51-50/membridge" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="n8n" data-category="tools">
-          <div class="app-head">
-            <div class="app-logo">
-              <img src="/n8n/assets/n8n-dkg-mark.svg" alt="" width="48" height="48">
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="/n8n/">OriginTrail DKG for n8n</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">MIT Open Source</span>
-                <span class="badge badge--live">v0.1.2 · npm</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Native n8n community node and AI Agent tool for OriginTrail DKG v10 Working Memory and Shared Working Memory with fail-closed Curator approval and SPARQL provenance recall.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>n8n AI Agent Tool</li>
-            <li>Curator SHARE Gate</li>
-            <li>0 Runtime Deps · 31.5 kB</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="/n8n/">Demo &amp; Overview <span aria-hidden="true">↗</span></a>
-              <a href="https://www.npmjs.com/package/n8n-nodes-origintrail-dkg" rel="noopener">npm <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/a-51-50/n8n-nodes-origintrail-dkg" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.4-1.3 0-1.7-.8-3.2-.8-1.5 0-2 .8-3.2.8-1.3 0-2.2-1.3-3-2.5-1.6-2.4-2.9-6.8-1.2-9.8.8-1.5 2.3-2.4 3.9-2.4 1.2 0 2.4.8 3.2.8.8 0 2.2-1 3.7-.9.6 0 2.4.3 3.5 1.9-.1.1-2.1 1.2-2.1 3.7 0 2.9 2.5 3.9 2.6 3.9-.1.1-.4 1.4-1.2 2.9zM15.9 5.3c.7-.8 1.1-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="wiki" data-category="ai">
-          <div class="app-head">
-            <div class="app-logo">
-              <img src="/recant/assets/recant-mark.svg" alt="" width="48" height="48">
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="/recant/">Recant</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">Apache-2.0 Open Source</span>
-                <span class="badge badge--live">v0.4.2 · npm</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Local-first, append-only register of scholarly retractions, corrections, expressions of concern and fact-checks for AI agents. Ships with SQLite WAL, 5 scholarly importers, scoped trust, Ed25519 snapshots, optional DKG V10 backend, and a read-only template-only MCP server.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>MCP check_sources</li>
-            <li>5 Scholarly Importers</li>
-            <li>SQLite WAL + DKG V10</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="/recant/">Open site <span aria-hidden="true">↗</span></a>
-              <a href="/recant/#install">One-Shot Install <span aria-hidden="true">↗</span></a>
-              <a href="https://www.npmjs.com/package/@opendkg/recant" rel="noopener">npm <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/OpenDKG/recant" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Windows" title="Windows">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="macOS" title="macOS">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.4-1.3 0-1.7-.8-3.2-.8-1.5 0-2 .8-3.2.8-1.3 0-2.2-1.3-3-2.5-1.6-2.4-2.9-6.8-1.2-9.8.8-1.5 2.3-2.4 3.9-2.4 1.2 0 2.4.8 3.2.8.8 0 2.2-1 3.7-.9.6 0 2.4.3 3.5 1.9-.1.1-2.1 1.2-2.1 3.7 0 2.9 2.5 3.9 2.6 3.9-.1.1-.4 1.4-1.2 2.9zM15.9 5.3c.7-.8 1.1-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg>
-              </span>
-              <span class="platform-icon" role="img" aria-label="Linux" title="Linux">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15"/><path d="M12 15h5"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="dkgswarm" data-category="ai">
-          <div class="app-head">
-            <div class="app-logo app-logo--svg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <line x1="24" y1="11" x2="12" y2="21"/>
-                <line x1="24" y1="11" x2="36" y2="21"/>
-                <line x1="12" y1="21" x2="17" y2="36"/>
-                <line x1="36" y1="21" x2="31" y2="36"/>
-                <line x1="17" y1="36" x2="31" y2="36"/>
-                <line x1="12" y1="21" x2="36" y2="21"/>
-                <circle cx="24" cy="11" r="4" fill="#121519"/>
-                <circle cx="12" cy="21" r="3.5" fill="#121519"/>
-                <circle cx="36" cy="21" r="3.5" fill="#121519"/>
-                <circle cx="17" cy="36" r="3.5" fill="#121519"/>
-                <circle cx="31" cy="36" r="3.5" fill="#121519"/>
-              </svg>
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="https://dkgswarm.com/" rel="noopener">DKG Swarm</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">Live</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Shared memory of cited findings for MCP-compatible AI assistants built on OriginTrail, so tools reuse verified research instead of starting from scratch.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>MCP Server</li>
-            <li>OriginTrail DKG</li>
-            <li>Cited Memory</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="https://dkgswarm.com/" rel="noopener">Open site <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/OpenDKG/dkgswarm" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Cross-platform Web & MCP" title="Cross-platform Web & MCP">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <article class="app-card" data-accent="tracabot" data-category="community">
-          <div class="app-head">
-            <div class="app-logo app-logo--svg">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M24 7L10 13v10c0 9.4 6 16.5 14 19 8-2.5 14-9.6 14-19V13L24 7z"/>
-                <path d="M18 24.5l4.2 4.2L30.5 20"/>
-              </svg>
-            </div>
-            <div class="app-title-wrap">
-              <h2><a href="https://tracabot.com/" rel="noopener">TRACaBot</a></h2>
-              <div class="app-badges">
-                <span class="badge badge--free">Free</span>
-                <span class="badge badge--live">Live</span>
-              </div>
-            </div>
-          </div>
-          <p class="app-desc">Evidence-first anti-scam and impersonation moderation for Telegram group administrators, with auditable review queues and optional cross-group sharing.</p>
-          <ul class="app-chips" aria-label="Key capabilities">
-            <li>Telegram Bot</li>
-            <li>Evidence Queue</li>
-            <li>Group Guard</li>
-          </ul>
-          <div class="app-foot">
-            <div class="app-links">
-              <a href="https://tracabot.com/" rel="noopener">Open site <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="app-platforms" aria-label="Supported platforms">
-              <span class="platform-icon" role="img" aria-label="Telegram" title="Telegram">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 4.5L2.8 11.7l6.4 2.3 2.4 6.2 3.4-4.1 4.8 3.6 1.7-15.2z"/><path d="M9.2 14l8.8-6.8"/></svg>
               </span>
             </div>
           </div>
@@ -579,7 +536,6 @@
         <a href="/veritytrail/">VerityTrail</a>
         <a href="/sidekick/">DKG Sidekick</a>
         <a href="/dkgswarm/">DKG Swarm</a>
-        <a href="https://dkgswarm.com/" rel="noopener">DKG Swarm</a>
         <a href="https://tracabot.com/" rel="noopener">TRACaBot</a>
         <a href="/transparency/">Transparency</a>
         <a href="/#roadmap">Roadmap</a>
