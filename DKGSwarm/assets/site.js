@@ -43,6 +43,18 @@
   tabs.forEach((t) => t.addEventListener("click", () => selectTab(t.dataset.install)));
   bindCopy(copyBtn, () => (codeEl ? codeEl.textContent || "" : ""), "Copy");
 
+  const clientTabs = document.querySelectorAll(".client-tab");
+  const clientPanels = document.querySelectorAll("[data-client-panel]");
+  clientTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-client");
+      clientTabs.forEach((t) => t.setAttribute("aria-selected", String(t === btn)));
+      clientPanels.forEach((panel) => {
+        panel.hidden = panel.getAttribute("data-client-panel") !== key;
+      });
+    });
+  });
+
   document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     const targetId = btn.getAttribute("data-copy-target");
     const label = btn.textContent || "Copy";

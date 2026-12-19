@@ -11,3 +11,5 @@
 /DKGSwarm /dkgswarm/ 301
 /DKGSwarm/ /dkgswarm/ 301
 /DKGSwarm/* /dkgswarm/ 301
+/dkgswarm/join https://dkg-swarm-workspace.dkgswarm.workers.dev/join 302
+/dkgswarm/join/ https://dkg-swarm-workspace.dkgswarm.workers.dev/join 302

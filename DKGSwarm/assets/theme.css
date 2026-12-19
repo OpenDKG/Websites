@@ -925,3 +925,65 @@ h1, h2, h3, h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Inline AI client setup tabs & invite-code row */
+.invite-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0.85rem;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+.invite-code-row code {
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(11, 12, 14, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  word-break: break-all;
+}
+.copy-btn-sm {
+  padding: 0.22rem 0.55rem;
+  font-size: 0.72rem;
+}
+.client-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  padding-bottom: 0.75rem;
+}
+.client-tab {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(11, 16, 26, 0.7);
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 0.42rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.client-tab:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #f8fafc;
+}
+.client-tab[aria-selected="true"] {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.65);
+  color: #f8fafc;
+}
+.swarm-code-block {
+  margin: 0 0 0.75rem;
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(11, 12, 14, 0.9);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
