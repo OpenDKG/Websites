@@ -5,15 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0B0C0E">
-  <meta name="description" content="DKG Workspace is a local-first and Cloudflare-ready collaborative AI workspace, Pages, Smart Notes, Tasks, Yjs whiteboards, and verifiable OriginTrail DKG V10 hub for humans and MCP agents.">
+  <meta name="description" content="DKG Swarm Workspace (formerly OpenDKG Workspace / DKG-Wiki) is a local-first and Cloudflare free-tier collaborative AI workspace, Pages, Smart Notes, Yjs whiteboards, community mission hub, and OriginTrail DKG V10 graph.">
   <link rel="canonical" href="https://opendkg.org/wiki/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenDKG">
-  <meta property="og:title" content="DKG Workspace — Local-First &amp; Cloud AI Workspace &amp; Verifiable DKG V10 Hub">
-  <meta property="og:description" content="Collaborative TipTap wiki, AI Notebook, 11-tool MCP Agent Hub, visual DKG knowledge graph, and Yjs whiteboards — running locally on SQLite or self-hosted on PostgreSQL.">
+  <meta property="og:title" content="DKG Swarm Workspace — Collaborative AI Wiki, Remote MCP &amp; DKG V10 Hub">
+  <meta property="og:description" content="Formerly OpenDKG Workspace / DKG-Wiki: TipTap wiki, AI Notebook, Workspace &amp; Community Swarm MCP, DKG Sidekick two-way sync, and Yjs whiteboards on Cloudflare Workers/D1, SQLite, or PostgreSQL.">
   <meta property="og:url" content="https://opendkg.org/wiki/">
   <meta property="og:image" content="https://opendkg.org/wiki/assets/banner.jpg">
-  <title>DKG Workspace — Local-First &amp; Cloud AI Workspace &amp; Verifiable DKG V10 Hub</title>
+  <title>DKG Swarm Workspace — Collaborative AI Wiki, Remote MCP &amp; DKG V10 Hub</title>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/theme.css?v=2">
@@ -24,13 +24,13 @@
 
   <header class="site-header">
     <div class="shell nav-bar">
-      <a class="logo-link" href="#top" aria-label="OpenDKG Workspace — back to top">
+      <a class="logo-link" href="#top" aria-label="DKG Swarm Workspace — back to top">
         <span class="logo-mark" aria-hidden="true">
           <img src="assets/icon.svg" width="34" height="34" alt="">
         </span>
         <span class="logo-text">
-          <strong>OpenDKG Workspace</strong>
-          <small>DKG Workspace · Team Hub</small>
+          <strong>DKG Swarm</strong>
+          <small>Workspace · formerly DKG-Wiki</small>
         </span>
       </a>
 
@@ -41,6 +41,8 @@
         <a href="#architecture">Architecture</a>
         <a href="#workflow">DKG V10 Flow</a>
         <a href="#platforms">Deploy</a>
+        <a href="https://opendkg.org/DKGSwarm/">DKG Swarm Hub</a>
+        <a href="https://www.dkgswarm.com/join" target="_blank" rel="noopener noreferrer">Join MCP</a>
         <a href="https://opendkg.org/apps/">All Apps</a>
         <a href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span> Support</a>
       </nav>
@@ -64,7 +66,7 @@
       <a href="#architecture">Architecture</a>
       <a href="#workflow">DKG V10 Flow</a>
       <a href="#platforms">Deploy</a>
-      <a href="#download">Get DKG Workspace</a>
+      <a href="#download">Get DKG Swarm</a>
       <a href="https://opendkg.org/apps/">All Apps</a>
       <a href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span> Support</a>
     </nav>
@@ -74,10 +76,10 @@
     <!-- Hero -->
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-marker"></span> OPENDKG · DKG WORKSPACE</div>
-        <h1 id="hero-title">Your local-first wiki for<br><em>humans, AI &amp; verified knowledge.</em></h1>
+        <div class="eyebrow"><span class="eyebrow-marker"></span> OPENDKG · DKG SWARM (FORMERLY DKG-WIKI)</div>
+        <h1 id="hero-title">Your local-first swarm hub for<br><em>humans, AI &amp; verified knowledge.</em></h1>
         <p class="hero-intro">
-          OpenDKG Workspace combines an effortless, kid-friendly <strong>Simple Mode</strong> (with 100% of features unlocked), rich TipTap Pages, Smart Notes, 4-Col Fit Task Boards, AI Helper, real-time Yjs whiteboards, <strong>zero-quota WebRTC P2P Groups</strong>, and a visual <strong>OriginTrail DKG V10</strong> knowledge graph — running locally in seconds with no local node required.
+          <strong>DKG Swarm Workspace</strong> (formerly OpenDKG Workspace / DKG-Wiki) unifies effortless TipTap Pages, Smart Notes, 4-Col Fit Task Boards, AI Helper, real-time Yjs whiteboards, two-way <strong>DKG Sidekick</strong> sync, remote <strong>Community Swarm MCP</strong> (12 legacy tools + 3 mission tools), and a visual <strong>OriginTrail DKG V10</strong> graph — deployable on Cloudflare Workers + D1 free tier ($0) or locally on SQLite / PostgreSQL.
         </p>
         <div class="hero-actions">
           <a href="#install" class="button button-primary">
@@ -86,6 +88,8 @@
               <path d="M4 12 12 4M6 4h6v6"/>
             </svg>
           </a>
+          <a href="https://opendkg.org/DKGSwarm/" class="text-link">Unified DKG Swarm overview <span aria-hidden="true">→</span></a>
+          <a href="https://www.dkgswarm.com/join" target="_blank" rel="noopener noreferrer" class="text-link">Join remote MCP <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/OpenDKG/DKG-Wiki" target="_blank" rel="noopener noreferrer" class="text-link">View source on GitHub <span aria-hidden="true">→</span></a>
         </div>
         <div class="platform-line">
@@ -100,10 +104,10 @@
         <div class="dashboard-frame">
           <div class="window-top">
             <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>OPENDKG WORKSPACE — KNOWLEDGE GRAPH &amp; WIKI</span>
+            <span>DKG SWARM WORKSPACE — KNOWLEDGE GRAPH &amp; WIKI</span>
             <span class="window-state">LOCAL-FIRST · DKG V10</span>
           </div>
-          <img src="assets/banner.jpg" alt="OpenDKG Workspace visual banner showing Obsidian, Cobalt Blue, and Cyan-Teal verified knowledge graph and wiki interface" loading="eager">
+          <img src="assets/banner.jpg" alt="DKG Swarm Workspace visual banner showing Obsidian, Cobalt Blue, and Cyan-Teal verified knowledge graph and wiki interface" loading="eager">
         </div>
         <div class="visual-caption">
           <span class="caption-pulse"></span>
@@ -130,14 +134,14 @@
       <div class="section-head">
         <h2 id="demo-title">Watch a full team &amp; AI sprint.<br><span>From first chat idea to funded execution.</span></h2>
         <p>
-          See four engineers and four AI agents collaborate end-to-end inside OpenDKG Workspace — Sidekick team chat, Quick Notes to Wiki specs, Simple &amp; Advanced modes, Task Board handoffs, live compliance workflows, collaborative whiteboards, DKG Knowledge Graph, Activity Ledger, and role-based Team &amp; Public Finances.
+          See four engineers and four AI agents collaborate end-to-end inside DKG Swarm Workspace — Sidekick team chat, Quick Notes to Wiki specs, Simple &amp; Advanced modes, Task Board handoffs, live compliance workflows, collaborative whiteboards, DKG Knowledge Graph, Activity Ledger, and role-based Team &amp; Public Finances.
         </p>
       </div>
 
       <div class="dashboard-frame demo-video-frame">
         <div class="window-top">
           <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>OPENDKG WORKSPACE — FULL TEAM &amp; AI AGENT DEMO (1080p)</span>
+          <span>DKG SWARM WORKSPACE — FULL TEAM &amp; AI AGENT DEMO (1080p)</span>
           <span class="window-state">NARRATED · LIVE APP</span>
         </div>
         <video
@@ -189,7 +193,7 @@
       <div class="section-head">
         <h2 id="features-title">One unified workspace.<br><span>Wiki, AI, whiteboards &amp; graph.</span></h2>
         <p>
-          Stop scattering engineering docs, AI chats, diagrams, and verifiable graph records across five SaaS tools. OpenDKG Workspace keeps everything in your own database with human-in-the-loop agent governance.
+          Stop scattering engineering docs, AI chats, diagrams, and verifiable graph records across five SaaS tools. DKG Swarm Workspace keeps everything in your own database with human-in-the-loop agent governance, opt-in community mission briefs, and two-way DKG Sidekick sync.
         </p>
       </div>
 
@@ -317,7 +321,7 @@
           <div class="section-label">ARCHITECTURE &amp; SECURITY</div>
           <h2 id="arch-title">Local-first by default.<br><span>Team-scale when you need it.</span></h2>
           <p>
-            Run OpenDKG Workspace locally on a single laptop with zero external databases, deploy the Docker Compose stack with PostgreSQL, or <strong>self-host 24/7 for free ($0) on your own Cloudflare account</strong> (Workers + D1 + Static Assets) for yourself or your private team — with permanent revision history, 24/7 Cloud Chat &amp; Groups even when desktop Sidekick is offline, and a remote <code>/mcp</code> endpoint for AI agents.
+            Run DKG Swarm Workspace locally on a single laptop with zero external databases, deploy the Docker Compose stack with PostgreSQL, or <strong>self-host 24/7 for free ($0) on your own Cloudflare account</strong> (Pages + Workers + D1) for the unified community swarm, mission briefs, and remote <code>/mcp</code> endpoint — with an optional <code>UPSTREAM_DKG_URL</code> bridge to a live OriginTrail DKG V10 node.
           </p>
 
           <ul class="feature-list">
@@ -353,7 +357,7 @@
 
         <div class="arch-panel">
           <div class="arch-top">
-            <span>OPENDKG WORKSPACE / RUNTIME STACK</span>
+            <span>DKG SWARM / RUNTIME STACK</span>
             <span>● ● ●</span>
           </div>
           <div class="arch-stack">
@@ -401,7 +405,7 @@
       <div class="section-head">
         <h2 id="workflow-title">Draft locally. Review safely.<br><span>Anchor with proof.</span></h2>
         <p>
-          OpenDKG Workspace structures human and AI collaboration into four explicit stages so autonomous agents can accelerate research without silently overwriting trusted knowledge.
+          DKG Swarm Workspace structures human and AI collaboration into four explicit stages so autonomous agents can accelerate research without silently overwriting trusted knowledge.
         </p>
       </div>
       <div class="steps">
@@ -435,7 +439,7 @@
         <div class="section-head">
           <h2 id="platforms-title">Runs in any browser.<br><span>Hosted on your own hardware.</span></h2>
           <p>
-            OpenDKG Workspace is a self-hosted web application with cross-platform installers for Windows, macOS, and Linux, plus production Docker Compose profiles for teams.
+            DKG Swarm Workspace is a self-hosted web application with cross-platform installers for Windows, macOS, and Linux, plus production Docker Compose and Cloudflare Workers + D1 free-tier profiles.
           </p>
         </div>
 
@@ -471,7 +475,7 @@
           <div class="eyebrow"><span class="eyebrow-marker"></span> OPENDKG · FREE &amp; OPEN SOURCE</div>
           <h2 id="download-title">Own your team's memory.<br><span>Zero vendor lock-in.</span></h2>
           <p>
-            Install OpenDKG Workspace locally in under two minutes or deploy it on your own server. Built in the open under OpenDKG and licensed under GPL-3.0-or-later.
+            Install DKG Swarm Workspace locally in under two minutes, deploy on Cloudflare free tier, or run on your own server. Built in the open under OpenDKG and licensed under GPL-3.0-or-later (preserving MIT/ISC notices for integrated dkgswarm modules).
           </p>
         </div>
         <div class="download-actions">
@@ -493,13 +497,13 @@
   <footer class="site-footer">
     <div class="shell footer-main">
       <div class="footer-brand">
-        <a class="logo-link" href="#top" aria-label="OpenDKG Workspace — back to top">
+        <a class="logo-link" href="#top" aria-label="DKG Swarm Workspace — back to top">
           <span class="logo-text">
-            <strong>OpenDKG Workspace</strong>
-            <small>DKG Workspace · Team Hub</small>
+            <strong>DKG Swarm</strong>
+            <small>Workspace · formerly DKG-Wiki</small>
           </span>
         </a>
-        <p>Local-first collaborative AI wiki, Yjs whiteboard, 11-tool MCP Agent Hub, and visual OriginTrail DKG V10 knowledge graph.</p>
+        <p>Formerly OpenDKG Workspace / DKG-Wiki: local-first collaborative AI wiki, Yjs whiteboard, remote Community &amp; Workspace MCP, two-way DKG Sidekick sync, and visual OriginTrail DKG V10 knowledge graph.</p>
       </div>
       <div class="footer-links">
         <a href="#install">Install</a>
@@ -507,6 +511,8 @@
         <a href="#architecture">Architecture</a>
         <a href="#workflow">DKG V10 Flow</a>
         <a href="#platforms">Deploy</a>
+        <a href="https://opendkg.org/DKGSwarm/">DKG Swarm Hub</a>
+        <a href="https://www.dkgswarm.com/join" target="_blank" rel="noopener noreferrer">Join MCP</a>
         <a href="https://opendkg.org/apps/">All Apps</a>
         <a href="https://opendkg.org/">OpenDKG</a>
         <a href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span> Support</a>
@@ -514,7 +520,7 @@
       </div>
     </div>
     <div class="shell footer-bottom">
-      <span>© 2026 OpenDKG Workspace contributors · Licensed under GPL-3.0-or-later.</span>
+      <span>© 2026 DKG Swarm Workspace contributors · Licensed under GPL-3.0-or-later.</span>
       <span>Independent OpenDKG project · Optional OriginTrail DKG V10 integration does not imply official endorsement.</span>
     </div>
   </footer>
