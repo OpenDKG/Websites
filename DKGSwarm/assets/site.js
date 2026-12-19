@@ -100,16 +100,60 @@
   function renderSwarmFeed(data) {
     const statusEl = document.getElementById("swarm-feed-status");
     const stats = data.stats || {};
+    const guard = data.ironShroudGuard || {};
     const statMap = {
       "stat-pipelines": stats.activePipelines ?? 0,
       "stat-open": stats.openTasks ?? 0,
-      "stat-active": (stats.inProgressTasks ?? 0) + (stats.reviewTasks ?? 0),
+      "stat-ideas": guard.promotedIdeas ?? (Array.isArray(data.recentIdeas) ? data.recentIdeas.length : 0),
+      "stat-guarded": guard.screenedMessages ?? 0,
       "stat-members": (stats.connectedAgents ?? 0) + (stats.members ?? 0),
     };
     Object.keys(statMap).forEach((id) => {
       const node = document.getElementById(id);
       if (node) node.textContent = String(statMap[id]);
     });
+
+    const guardLine = document.getElementById("swarm-guard-line");
+    if (guardLine && guard.enabled) {
+      guardLine.textContent =
+        "🛡️ IronShroud Guard active · " +
+        (guard.screenedMessages ?? 0) + " messages screened · " +
+        (guard.secretsBlocked ?? 0) + " secrets blocked · " +
+        (guard.unicodeSanitized ?? 0) + " Unicode smuggling stripped.";
+      const link = makeEl("a", "text-link", " IronShroud Desktop & CLI ↗");
+      link.setAttribute("href", guard.desktopUrl || "https://opendkg.org/ironshroud/");
+      link.setAttribute("style", "margin-left:0.5rem;");
+      guardLine.appendChild(link);
+    }
+
+    const ideasContainer = document.getElementById("swarm-ideas-list");
+    if (ideasContainer) {
+      clearEl(ideasContainer);
+      const ideas = Array.isArray(data.recentIdeas) ? data.recentIdeas : [];
+      if (ideas.length === 0) {
+        ideasContainer.appendChild(makeEl("p", "swarm-empty", "Promote any chat message inside DKG Swarm to record its traceable idea receipt here."));
+      } else {
+        ideas.forEach((idea) => {
+          const row = makeEl("article", "swarm-task-row");
+          const top = makeEl("div", "swarm-card-head");
+          top.appendChild(makeEl("span", "swarm-pill", formatStatus(idea.status)));
+          top.appendChild(makeEl("span", "swarm-pill swarm-pill-tier", String(idea.category || "general").toUpperCase()));
+          if (idea.hashShort) top.appendChild(makeEl("span", "swarm-meta", "#" + String(idea.hashShort)));
+          row.appendChild(top);
+          row.appendChild(makeEl("h4", "", String(idea.title || "Idea")));
+          row.appendChild(
+            makeEl(
+              "p",
+              "swarm-meta",
+              "Original idea by " + String(idea.originatorName || "Member") +
+                " in #" + String(idea.groupName || "general") +
+                (idea.assigneeName ? " · Assigned: " + String(idea.assigneeName) : " · Unclaimed")
+            )
+          );
+          ideasContainer.appendChild(row);
+        });
+      }
+    }
 
     if (statusEl) {
       const ver = data.policyVersion ? "Policy v" + data.policyVersion : "Live";
