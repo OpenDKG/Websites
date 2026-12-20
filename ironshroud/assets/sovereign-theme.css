@@ -1150,14 +1150,26 @@ html[data-theme="light"] .map-blackbox {
 }
 
 .observatory-card-head {
+  background: transparent;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 14px;
+  padding: 0 0 14px;
   margin-bottom: 16px;
+}
+
+.observatory-card-head h3 {
+  color: var(--white);
 }
 
 .observatory-card-head p,
 .observatory-legend {
+  background: transparent;
   color: var(--soft);
+}
+
+.observatory-legend {
+  padding: 14px 0 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
 }
 
 .observatory-img-link {
@@ -1165,15 +1177,169 @@ html[data-theme="light"] .map-blackbox {
   border-radius: 3px;
   overflow: hidden;
   display: block;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Global Mobile & Grid Overflow Guardrails (Home, ThreatBridge, Enterprise, Audit)
+   ========================================================================== */
+html,
+body,
+.site-frame {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.download-box {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.download-box > *,
+.community-main > *,
+.video-grid > *,
+.ent-pillars-grid > *,
+.ent-plans-grid > *,
+.lab-hero-grid > *,
+.lab-docs-grid > *,
+.lab-method-grid > *,
+.observatory-card-head > *,
+.intelligence-map-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gateway-terminal {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.gateway-terminal-bar {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.cli-snippet {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+
+.cli-snippet-head {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.cli-snippet code {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.license-note,
+.download-box p,
+.layer-card p,
+.plan-list li {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1080px) {
   .intelligence-map-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   .map-connector {
     display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .download-box {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 28px 22px !important;
+    gap: 22px;
+  }
+  .download-actions {
+    align-items: flex-start;
+  }
+  .community-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px;
+  }
+  .video-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell,
+  .home-page .shell,
+  .lab-page .shell {
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .nav-bar {
+    gap: 10px;
+  }
+  .nav-actions {
+    gap: 8px;
+    min-width: 0;
+  }
+  .nav-cta {
+    padding: 0 10px;
+    font-size: 11.5px;
+    height: 34px;
+    white-space: nowrap;
+  }
+  .observatory-card,
+  .intelligence-map {
+    padding: 16px;
+  }
+  .observatory-card-head,
+  .intelligence-map-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .observatory-card-head .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .map-optional {
+    white-space: normal;
+  }
+  .download-box {
+    padding: 22px 16px !important;
+  }
+  .download-box h2 {
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .download-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .gateway-terminal-bar {
+    font-size: 0.65rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .cli-snippet {
+    padding: 0.65rem 0.75rem;
+  }
+  .cli-snippet code {
+    font-size: 0.72rem;
+  }
+  .lab-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
