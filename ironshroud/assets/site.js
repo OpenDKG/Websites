@@ -110,3 +110,28 @@ if (year) year.textContent = new Date().getFullYear();
     });
   });
 })();
+
+/* Sovereign 12-Layer Compact Tab Switcher */
+(function initLayerTabs() {
+  const tabs = document.querySelectorAll('.layers-tab[data-layer-group]');
+  const cards = document.querySelectorAll('#layers-grid .layer-card[data-group]');
+  if (!tabs.length || !cards.length) return;
+
+  const activate = (group) => {
+    tabs.forEach(t => {
+      const active = t.getAttribute('data-layer-group') === group;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+    cards.forEach(card => {
+      const match = group === 'all' || card.getAttribute('data-group') === group;
+      card.hidden = !match;
+    });
+  };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activate(tab.getAttribute('data-layer-group') || 'network');
+    });
+  });
+})();

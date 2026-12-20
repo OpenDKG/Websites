@@ -88,8 +88,15 @@
           <h2 id="layers-title">Twelve protection layers.<br><span>One local-first shield.</span></h2>
           <p>Firewall, encrypted DNS, local DLP, ClickFix protection, Zero-Knowledge AI secret vault, and OS hardening — all running locally with zero telemetry.</p>
         </div>
-        <div class="layers-grid">
-          <article class="layer-card">
+        <div class="layers-tabs" role="tablist" aria-label="IronShroud protection layer categories">
+          <button type="button" class="layers-tab is-active" role="tab" aria-selected="true" data-layer-group="network"><span>01–03</span> Network &amp; Edge</button>
+          <button type="button" class="layers-tab" role="tab" aria-selected="false" data-layer-group="ai"><span>04–05 · 11</span> AI, DLP &amp; Vault</button>
+          <button type="button" class="layers-tab" role="tab" aria-selected="false" data-layer-group="endpoint"><span>06–07 · 10</span> Endpoint &amp; Clipboard</button>
+          <button type="button" class="layers-tab" role="tab" aria-selected="false" data-layer-group="hardening"><span>08–09 · 12</span> Agents &amp; Hardening</button>
+          <button type="button" class="layers-tab layers-tab-all" role="tab" aria-selected="false" data-layer-group="all">View all 12</button>
+        </div>
+        <div class="layers-grid" id="layers-grid">
+          <article class="layer-card" data-group="network">
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <span class="layer-badge">Layer 01</span>
@@ -99,7 +106,7 @@
             <div class="layer-meta">WFP · nftables/eBPF · pf</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="network">
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
               <span class="layer-badge">Layer 02</span>
@@ -109,7 +116,7 @@
             <div class="layer-meta">Local resolver · DoH · VPN-safe</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="network">
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
               <span class="layer-badge">Layer 03</span>
@@ -119,7 +126,7 @@
             <div class="layer-meta">~0.01 ms lookup · TUF verified</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="ai" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></span>
               <span class="layer-badge">Layer 04</span>
@@ -129,7 +136,7 @@
             <div class="layer-meta">Unicode normalized · Custom rules</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="ai" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m7 10 3 2-3 2"/><path d="M13 14h4"/></svg></span>
               <span class="layer-badge">Layer 05</span>
@@ -139,7 +146,7 @@
             <div class="layer-meta">Zero-privilege CLI · CI exit codes</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="endpoint" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>
               <span class="layer-badge">Layer 06</span>
@@ -149,7 +156,7 @@
             <div class="layer-meta">Deobfuscation · Process-tree stop</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="endpoint" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
               <span class="layer-badge">Layer 07</span>
@@ -159,7 +166,7 @@
             <div class="layer-meta">Never auto-deletes · Local allowlist</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="hardening" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
               <span class="layer-badge">Layer 08</span>
@@ -169,7 +176,7 @@
             <div class="layer-meta">Works offline · 11 AI harnesses</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="hardening" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <span class="layer-badge">Layer 09</span>
@@ -179,7 +186,7 @@
             <div class="layer-meta">Tamper Sentinel · Auto-recovery</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="endpoint" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
               <span class="layer-badge">Layer 10</span>
@@ -189,7 +196,7 @@
             <div class="layer-meta">ClickFix · EVM/BTC/SOL · Auto-clear</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="ai" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
               <span class="layer-badge">Layer 11</span>
@@ -199,7 +206,7 @@
             <div class="layer-meta">Host-pinned · Zero-Knowledge Proxy</div>
           </article>
 
-          <article class="layer-card">
+          <article class="layer-card" data-group="hardening" hidden>
             <div class="layer-card-top">
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></span>
               <span class="layer-badge">Layer 12</span>

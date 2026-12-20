@@ -1145,6 +1145,79 @@ html[data-theme="light"] .map-blackbox {
   flex: none;
 }
 
+/* Sovereign Editorial 12-Layer Tab Bar */
+.layers-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.layers-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 10px 2px 11px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.layers-tab span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--sovereign-accent);
+  opacity: 0.78;
+}
+
+.layers-tab:hover {
+  color: var(--white);
+}
+
+.layers-tab.is-active {
+  color: var(--white);
+  border-bottom-color: var(--sovereign-accent);
+}
+
+.layers-tab.is-active span {
+  opacity: 1;
+}
+
+.layers-tab-all {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+#layers-grid .layer-card[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .layers-tabs {
+    gap: 4px 14px;
+  }
+  .layers-tab {
+    font-size: 12px;
+    padding: 8px 0 9px;
+  }
+  .layers-tab-all {
+    margin-left: 0;
+  }
+}
+
 .observatory-card {
   margin-top: 18px;
 }
