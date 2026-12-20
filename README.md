@@ -76,6 +76,20 @@ python3 -m http.server 8080 -d dist
 
 Then open `http://127.0.0.1:8080/` (or `/apps/`, `/ironshroud/`, `/desktop/`, `/graph/`, `/veritytrail/`).
 
+## SEO, Social Cards & Sitemap
+
+- Every indexable page carries a unique title, meta description, robots directive, canonical URL, Open Graph tags, and X/Twitter `summary_large_image` tags.
+- Social cards live in `opendkg.org/public/assets/og/` (1200x630 PNG) and are served from `/assets/og/...`.
+- `/llms.txt` provides AI assistants with a curated, public-safe map of OpenDKG sites and policies.
+- Regenerate `opendkg.org/public/sitemap.xml` after adding or removing routes:
+
+```sh
+node opendkg.org/scripts/gen-sitemap.mjs
+```
+
+  The generator uses each page's canonical URL, excludes `404.html` and `noindex` redirects, deduplicates entries, and reads `<lastmod>` dates from git history.
+- Run `node --test opendkg.org/test/seo.test.mjs` to verify titles, descriptions, Open Graph/Twitter metadata, social card assets, and sitemap coverage.
+
 ## Deployment (Cloudflare Pages)
 
 Cloudflare Pages builds directly from `main` in `OpenDKG/Websites`:

@@ -37,7 +37,19 @@ export function collectIds(html) {
 // Project sites keep their own markup conventions (scripts, inline styles, no
 // skip link), so only those umbrella conventions are skipped for them; links,
 // anchors, metadata and the sitemap are checked everywhere.
-const projectTrees = new Set(["ironshroud", "desktop", "graph", "veritytrail", "sidekick", "wiki", "verifier"]);
+const projectTrees = new Set([
+  "ironshroud",
+  "desktop",
+  "graph",
+  "veritytrail",
+  "sidekick",
+  "dkgswarm",
+  "verifier",
+  "membridge",
+  "n8n",
+  "mcp-guard",
+  "recant",
+]);
 const inProjectTree = (rel = "") => projectTrees.has(rel.split(/[\\/]/)[0]);
 
 async function walkHtml(dir, root = dir) {
@@ -64,6 +76,8 @@ export async function resolveTarget(root, fromFile, rawUrl) {
 
   const hash = getHash(url);
   let target = stripHash(url);
+  if (!target) return { file: fromFile, hash };
+  target = target.split("?")[0];
   if (!target) return { file: fromFile, hash };
 
   target = decodeURIComponent(target);
@@ -112,6 +126,8 @@ async function existsExactCase(root, targetFile) {
 
 function pageBasics(html, rel = "") {
   const errors = [];
+  // Redirect stubs (meta refresh) are noindex bridge pages, not indexable content.
+  if (/<meta[^>]+http-equiv="refresh"/i.test(html)) return errors;
   const is404 = rel === "404.html";
   const title = html.match(/<title>([^<]*)<\/title>/i);
   if (!title) errors.push("missing <title>");
@@ -215,13 +231,20 @@ export async function checkSite(root = "public", { external = false } = {}) {
   try {
     const sitemap = await readFile(sitemapPath, "utf8");
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    const expected = pages
-      .filter((file) => path.basename(file) !== "404.html")
-      .map((file) => {
-        const rel = path.relative(root, file).replace(/\\/g, "/");
-        if (rel === "index.html") return "https://opendkg.org/";
-        return `https://opendkg.org/${rel.replace(/\/index\.html$/, "/").replace(/\.html$/, "")}`;
-      });
+    if (new Set(locs).size !== locs.length) {
+      errors.push("sitemap.xml: contains duplicate <loc> entries");
+    }
+    const expected = [];
+    for (const file of pages) {
+      if (path.basename(file) === "404.html") continue;
+      // Noindex pages (redirects, error pages) must stay out of the sitemap.
+      const pageHtml = await readFile(file, "utf8");
+      if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(pageHtml)) continue;
+      const rel = path.relative(root, file).replace(/\\/g, "/");
+      expected.push(rel === "index.html"
+        ? "https://opendkg.org/"
+        : `https://opendkg.org/${rel.replace(/\/index\.html$/, "/").replace(/\.html$/, "")}`);
+    }
     for (const loc of expected) {
       if (!locs.includes(loc)) errors.push(`sitemap.xml: missing ${loc}`);
     }
