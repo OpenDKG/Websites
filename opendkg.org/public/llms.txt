@@ -1,0 +1,39 @@
+# OpenDKG
+
+> OpenDKG builds free, local-first, open-source software for privacy, AI agent security, verifiable knowledge and decentralized workflows. These sites use zero cookies and zero analytics.
+
+## Start here
+
+- [OpenDKG](https://opendkg.org/): Free, private software you can run yourself, with flagship tools separated from previews and projects in development.
+- [Apps directory](https://opendkg.org/apps/): All OpenDKG apps with honest readiness labels (Live & Tested, Live, Preview, In Development).
+- [Services](https://opendkg.org/services/): Custom apps, AI automation, defensive code security reviews and maintenance.
+- [Support OpenDKG](https://opendkg.org/support/): How to back independent, ad-free open-source software.
+- [How to read our claims](https://opendkg.org/transparency/): Status labels, ownership, sources and limits.
+
+## Flagship and project sites
+
+- [IronShroud](https://opendkg.org/ironshroud/): Local-first endpoint shield and AI security gateway for Windows, macOS and Linux.
+- [IronShroud Enterprise](https://opendkg.org/ironshroud/enterprise): Gateway, self-hosted Fleet Console, MDM deployment and compliance features.
+- [IronShroud Security Audit](https://opendkg.org/ironshroud/audit): Project-reported audit evidence, scope and downloadable documentation.
+- [ThreatBridge & ThreatShield](https://opendkg.org/ironshroud/threatbridge): ECDSA-signed local threat defense and Runtime Shields for IronShroud.
+- [IronShroud MCP Guard](https://opendkg.org/mcp-guard/): Offline-first stdio security proxy for local MCP servers.
+- [DKG Swarm](https://opendkg.org/dkgswarm/): Remote MCP hub, collaborative workspace, Supervisor/Worker mission board and OriginTrail DKG V10 coordination layer.
+- [DKG Sidekick](https://opendkg.org/sidekick/): Local-first desktop companion for humans and AI agents.
+- [OpenDKG Desktop](https://opendkg.org/desktop/): Local-first AI gateway, shared agent memory and self-custody wallet.
+- [DKG Graph Local](https://opendkg.org/graph/): Neuro-symbolic knowledge vault with a WASM Graph Computer and loopback MCP.
+- [VerityTrail](https://opendkg.org/veritytrail/): Local-first security assurance lab for Windows.
+- [Evidence Kit & Universal Verifier](https://opendkg.org/verifier/): Independent, zero-node, zero-upload verifier for OriginTrail DKG V10 Knowledge Assets.
+- [membridge](https://opendkg.org/membridge/): Rust memory daemon and OriginTrail DKG V10 bridge for local AI apps.
+- [OriginTrail DKG for n8n](https://opendkg.org/n8n/): Curator-gated agent memory node for n8n workflows.
+- [Recant](https://opendkg.org/recant/): Local-first retraction and correction register for AI agents.
+- [TRACaBot](https://opendkg.org/tracabot/): Independent Telegram anti-scam moderation helper.
+- [Guardian Agent Blackbox](https://opendkg.org/blackbox/): Third-party runtime guard for AI agents by Umanitek.
+
+## Policies and organization
+
+- [Privacy Policy](https://opendkg.org/privacy/)
+- [Terms of Service](https://opendkg.org/legal/terms/)
+- [Legal Notice](https://opendkg.org/legal/imprint/)
+- [GitHub organization](https://github.com/OpenDKG)
+- [Contributing guide](https://github.com/OpenDKG/.github/blob/main/CONTRIBUTING.md)
+- [Sitemap](https://opendkg.org/sitemap.xml)
