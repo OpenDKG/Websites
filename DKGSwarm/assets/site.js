@@ -15,15 +15,45 @@
     },
   };
 
+  function copyFallback(text) {
+    return new Promise((resolve, reject) => {
+      try {
+        const buffer = document.createElement("textarea");
+        buffer.className = "sr-copy-buffer";
+        buffer.setAttribute("readonly", "");
+        buffer.value = text;
+        document.body.appendChild(buffer);
+        buffer.select();
+        buffer.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(buffer);
+        if (ok) resolve();
+        else reject(new Error("Copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function copyText(text) {
+    if (!text) return Promise.reject(new Error("Empty text"));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => copyFallback(text));
+    }
+    return copyFallback(text);
+  }
+
+  function flashButton(btn, label, defaultLabel) {
+    btn.textContent = label;
+    setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+  }
+
   function bindCopy(btn, getText, defaultLabel) {
     if (!btn) return;
     btn.addEventListener("click", () => {
       const text = getText();
-      if (!text || !navigator.clipboard || !navigator.clipboard.writeText) return;
-      navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = "Copied";
-        setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
-      }).catch(() => {});
+      if (!text) return;
+      copyText(text).then(() => flashButton(btn, "Copied", defaultLabel)).catch(() => {});
     });
   }
 
@@ -52,6 +82,32 @@
       if (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement) return el.value;
       return el.textContent || "";
     }, label);
+  });
+
+  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    const value = btn.getAttribute("data-copy-text") || "";
+    const label = btn.textContent || "Copy";
+    bindCopy(btn, () => value, label);
+  });
+
+  document.querySelectorAll("[data-share-url]").forEach((btn) => {
+    const url = btn.getAttribute("data-share-url") || "";
+    const label = btn.textContent || "Share";
+    if (!url) return;
+    btn.addEventListener("click", () => {
+      if (navigator.share) {
+        navigator.share({
+          title: btn.getAttribute("data-share-title") || document.title,
+          text: btn.getAttribute("data-share-text") || "",
+          url,
+        }).catch((err) => {
+          if (err && err.name === "AbortError") return;
+          copyText(url).then(() => flashButton(btn, "Link copied", label)).catch(() => {});
+        });
+        return;
+      }
+      copyText(url).then(() => flashButton(btn, "Link copied", label)).catch(() => {});
+    });
   });
 
   const toggle = document.querySelector(".menu-toggle");
@@ -120,9 +176,8 @@
         (guard.screenedMessages ?? 0) + " messages screened · " +
         (guard.secretsBlocked ?? 0) + " secrets blocked · " +
         (guard.unicodeSanitized ?? 0) + " Unicode smuggling stripped.";
-      const link = makeEl("a", "text-link", " IronShroud Desktop & CLI ↗");
+      const link = makeEl("a", "text-link swarm-guard-link", " IronShroud Desktop & CLI ↗");
       link.setAttribute("href", guard.desktopUrl || "https://opendkg.org/ironshroud/");
-      link.setAttribute("style", "margin-left:0.5rem;");
       guardLine.appendChild(link);
     }
 

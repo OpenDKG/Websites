@@ -986,4 +986,70 @@ h1, h2, h3, h4 {
   font-size: 0.82rem;
   overflow-x: auto;
 }
+.swarm-guard-line {
+  margin-bottom: 1.25rem;
+}
+.swarm-guard-link {
+  margin-left: 0.5rem;
+}
+.sr-copy-buffer {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+.swarm-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.copy-btn-secondary {
+  background: rgba(148, 163, 184, 0.12);
+  color: #e2e8f0;
+}
+.copy-btn-secondary:hover {
+  background: rgba(148, 163, 184, 0.24);
+}
+.prompt-hero {
+  padding-top: 3.5rem;
+  padding-bottom: 1.5rem;
+}
+.prompt-hero h1 {
+  max-width: 18ch;
+}
+.prompt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+.prompt-stack {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0;
+}
+.prompt-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+.prompt-step-head h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.prompt-oneline-row code {
+  white-space: normal;
+  word-break: break-word;
+}
+.prompt-text-tall {
+  min-height: 25rem;
+  line-height: 1.55;
+  font-size: 0.88rem;
+}
 
