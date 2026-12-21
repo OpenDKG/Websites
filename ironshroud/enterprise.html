@@ -61,98 +61,29 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="ent-hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-marker"></span> IRONSHROUD ENTERPRISE · ZERO-TELEMETRY AI &amp; FLEET SECURITY</div>
-          <h1 id="ent-hero-title">Same local-first IronShroud core.<br><em>Built for enterprise AI gateways &amp; managed fleets.</em></h1>
-          <p class="hero-intro">Deploy <code>ironshroud gateway</code>, unattended MDM endpoints (<code>--silent /S /qn</code>), and the self-hosted <strong>Fleet Console</strong> strictly inside your own network — with offline ECDSA P-256 licensing (<code>islic1.</code>), 2-way PII DLP, fail-closed <code>NonBacktracking</code> custom rules, local semantic prompt-injection defense, and secret-free SIEM webhooks.</p>
+          <div class="eyebrow"><span class="eyebrow-marker"></span> IRONSHROUD FOR TEAMS &amp; ENTERPRISE</div>
+          <h1 id="ent-hero-title">Protect AI coding, secrets &amp; wallets.<br><em>Zero telemetry. Zero cloud lock-in.</em></h1>
+          <p class="hero-intro">Deploy only the modules your team needs — run <strong>AI DevSecOps</strong> alongside your existing EDR and VPN, or roll out the full 12-layer suite with offline ECDSA licensing and a self-hosted Fleet Console.</p>
           <div class="hero-actions">
-            <a href="mailto:corporate@m3vc.org?subject=IronShroud%20Enterprise%20Inquiry" class="button button-primary">Request Enterprise Pilot <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a href="#plans" class="text-link">Compare editions <span aria-hidden="true">→</span></a>
+            <a href="#plans" class="button button-primary">View Plans &amp; Pricing <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a href="mailto:corporate@m3vc.org?subject=Free%2015-Min%20IronShroud%20AI%20%26%20MCP%20Risk%20Check" class="text-link">Book free 15-min risk check <span aria-hidden="true">→</span></a>
           </div>
-          <div class="platform-line"><span class="platform-dash"></span> Offline <strong>islic1.</strong> ECDSA keys<span class="dot">·</span><strong>Self-Hosted Fleet</strong><span class="dot">·</span><strong>Intune / Jamf / Ansible</strong><span class="dot">·</span><strong>25 Audit Rounds</strong></div>
+          <div class="platform-line"><span class="platform-dash"></span> 100% Local-First<span class="dot">·</span><strong>Offline ECDSA Keys</strong><span class="dot">·</span><strong>Self-Hosted Fleet</strong><span class="dot">·</span><strong>25 Audit Rounds</strong></div>
         </div>
         <figure class="gateway-visual-frame">
           <img src="assets/ironshroud-enterprise-hero.jpg" width="1376" height="768" alt="IronShroud Enterprise Cryptographic Vault, 2-Way AI Security Gateway DLP, and Fleet Governance Architecture" loading="eager">
           <figcaption class="gateway-visual-caption">
-            <span>IRONSHROUD ENTERPRISE · 2-WAY PII DLP · FLEET CONSOLE · SIEM WEBHOOKS</span>
-            <span>100% customer-VPC &amp; air-gap ready</span>
+            <span>IRONSHROUD ENTERPRISE · AI DLP · SECRET VAULT · FLEET CONSOLE</span>
+            <span>Air-gap &amp; VPC ready</span>
           </figcaption>
         </figure>
       </section>
 
-      <section class="section shell" id="capabilities" aria-labelledby="cap-title">
-        <div class="section-label">ENTERPRISE CAPABILITIES · VERIFIED ACROSS 25 AUDIT ROUNDS</div>
-        <div class="section-head">
-          <h2 id="cap-title">Verifiable controls.<br><span>Zero cloud lock-in.</span></h2>
-          <p>Every Enterprise capability is engineered to run completely inside your own infrastructure with zero phone-home licensing, zero prompt uploads, and automated regression coverage across 1,430+ tests.</p>
-        </div>
-        <div class="ent-pillars-grid">
-          <article class="layer-card tone-emerald">
-            <div class="layer-card-top">
-              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></span>
-              <span class="layer-badge badge-new">2-Way DLP</span>
-            </div>
-            <h3>2-Way PII DLP &amp; Unicode Normalization (<code>--pii-dlp</code>)</h3>
-            <p>Inspects both outbound prompts and inbound LLM responses (including compressed streams and 512-char SSE windows) for Luhn-verified payment cards, ISO 7064 mod-97 IBANs, US SSNs, emails, and obfuscated <code>\uXXXX</code> / NFKC / zero-width payloads.</p>
-            <div class="layer-meta">Deterministic checksums · Streaming SSE · Zero cloud calls</div>
-          </article>
-
-          <article class="layer-card tone-emerald">
-            <div class="layer-card-top">
-              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-              <span class="layer-badge badge-new">ReDoS-Proof</span>
-            </div>
-            <h3>Fail-Closed Custom Org DLP Rules (<code>--dlp-rules</code>)</h3>
-            <p>Load local JSON policy packs for internal project codenames, customer IDs, or proprietary keys to block or auto-redact into <code>[IRONSHROUD-REDACTED:RULE]</code>. Compiled strictly with <code>RegexOptions.NonBacktracking</code> — un-convertible patterns fail closed.</p>
-            <div class="layer-meta">Linear-time NonBacktracking engine · Zero external upload</div>
-          </article>
-
-          <article class="layer-card tone-cyan">
-            <div class="layer-card-top">
-              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-              <span class="layer-badge badge-new">Self-Hosted VPC</span>
-            </div>
-            <h3>Self-Hosted Fleet Console &amp; Compliance Export</h3>
-            <p>Lightweight Docker + SQLite (<code>WAL</code>) console (<code>Dockerfile.fleet</code>) hosted inside your own VPC with 3 themes (Dark Sovereign, Light Sovereign Warm, Crisp Light) and 1-click SHA-256 SOC 2 / ISO 27001 / GDPR compliance attestation export.</p>
-            <div class="layer-meta">Opt-in HTTPS heartbeats · /api/v1/compliance-export</div>
-          </article>
-
-          <article class="layer-card tone-cyan">
-            <div class="layer-card-top">
-              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <span class="layer-badge badge-new">MDM Ready</span>
-            </div>
-            <h3>Unattended Silent MDM &amp; Policy Locking</h3>
-            <p>Deploy across Intune, SCCM, Jamf, or Ansible via <code>IronShroud-Setup.exe --silent /S /qn --accept-risk --license-file ... --policy-file ...</code>. Tamper-resistant <code>managed-policy.json</code> locks firewall, DoH DNS, strict offline, and 2-way DLP.</p>
-            <div class="layer-meta">Atomic provisioning · Fail-closed offline verification</div>
-          </article>
-
-          <article class="layer-card tone-violet">
-            <div class="layer-card-top">
-              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-              <span class="layer-badge">SIEM &amp; Audit</span>
-            </div>
-            <h3>Bounded Secret-Free SIEM Webhooks (<code>--siem-webhook</code>)</h3>
-            <p>Streams masked, secret-free JSON events (<code>ironshroud.siem.event.v1</code>) over a bounded 16-slot async queue to Microsoft Sentinel, Splunk HEC, or Datadog — with automatic query-string stripping so webhook tokens never leak to logs.</p>
-            <div class="layer-meta">Bounded 16-slot queue · Never emits raw prompts or secrets</div>
-          </article>
-
-          <article class="layer-card">
-            <div class="layer-card-top">
-              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
-              <span class="layer-badge">Offline AI Defense</span>
-            </div>
-            <h3>Local Semantic Guard &amp; Shadow AI Scanner (<code>scan-org</code>)</h3>
-            <p>Catches paraphrased prompt-injection attacks locally via <code>LocalSemanticPromptGuard</code> (zero cloud API calls) and audits org repositories for shadow MCP servers, unpinned endpoints, and leaked keys via <code>ironshroud scan-org</code>.</p>
-            <div class="layer-meta">CI/CD JSON output · Exit code 2 on findings</div>
-          </article>
-        </div>
-      </section>
-
       <section class="section shell" id="plans" aria-labelledby="plans-title">
-        <div class="section-label">OPEN-CORE &amp; MODULAR COMMERCIAL PACKS</div>
+        <div class="section-label">MODULAR OPEN-CORE PRICING</div>
         <div class="section-head">
-          <h2 id="plans-title">Start free under GPL-3.0.<br><span>Deploy only the modules your team needs.</span></h2>
-          <p>Already running CrowdStrike, Microsoft Defender, or a corporate VPN? Deploy IronShroud's <strong>AI DevSecOps</strong> pack standalone with zero firewall or DNS conflict — or roll out the full 12-layer suite. Commercial licenses are contracted and invoiced via <strong>M3VC FZE</strong>.</p>
+          <h2 id="plans-title">Start free under GPL-3.0.<br><span>Pay only for the modules you need.</span></h2>
+          <p>Already use CrowdStrike, Defender, or a corporate VPN? Start with <strong>AI DevSecOps</strong> with zero network conflict. Commercial invoicing via <strong>M3VC FZE</strong>.</p>
         </div>
 
         <div class="ent-plans-grid ent-plans-grid-4">
@@ -162,13 +93,12 @@
               <span class="layer-badge">GPL-3.0</span>
             </div>
             <div class="plan-price">$0<span>/ forever</span></div>
-            <p class="plan-desc">Full open-source desktop app &amp; CLI for individuals, OSS maintainers, and local evaluation.</p>
+            <p class="plan-desc">For individuals, OSS developers, and local evaluation.</p>
             <ul class="plan-list">
-              <li><span class="plan-check">✓</span><span>Desktop App (Windows, macOS, Linux) &amp; CLI</span></li>
-              <li><span class="plan-check">✓</span><span>All 12 local protection layers &amp; API/PEM DLP</span></li>
-              <li><span class="plan-check">✓</span><span>Local <code>gateway</code>, <code>vault</code> &amp; <code>scan-org</code></span></li>
-              <li><span class="plan-check">✓</span><span>Public ThreatBridge Bloom intelligence</span></li>
-              <li><span class="plan-check">✓</span><span>Community GitHub issue tracker</span></li>
+              <li><span class="plan-check">✓</span><span>Windows, macOS &amp; Linux app + CLI</span></li>
+              <li><span class="plan-check">✓</span><span>All 12 local protection layers</span></li>
+              <li><span class="plan-check">✓</span><span>Local AI Gateway, Vault &amp; repo scan</span></li>
+              <li><span class="plan-check">✓</span><span>Public ThreatBridge intelligence</span></li>
             </ul>
             <div class="plan-cta-wrap">
               <a class="button" href="https://github.com/OpenDKG/IronShroud/releases/latest" target="_blank" rel="noopener noreferrer">Download Free <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
@@ -181,13 +111,13 @@
               <span class="ent-badge-pill">Zero EDR Conflict</span>
             </div>
             <div class="plan-price">$12<span>/ dev / mo</span></div>
-            <p class="plan-desc"><strong>Or $199/mo flat (up to 20 devs).</strong> Pure AI security layer for Cursor, Claude Code &amp; Codex teams — leaves existing Firewall, DNS &amp; VPN untouched.</p>
+            <p class="plan-desc"><strong>Or $199/mo flat (up to 20 devs).</strong> Safe Cursor, Claude Code &amp; Codex usage without touching OS Firewall or VPN.</p>
             <ul class="plan-list">
-              <li><span class="plan-check">✓</span><span><code>--profile ai-only</code> CLI &amp; local AI Gateway</span></li>
-              <li><span class="plan-check">✓</span><span>2-Way PII DLP (<code>--pii-dlp</code>) &amp; <code>NonBacktracking</code> rules</span></li>
-              <li><span class="plan-check">✓</span><span>Agent Secret Vault (<code>is_vault_*</code>, host-pinned)</span></li>
-              <li><span class="plan-check">✓</span><span>OWASP MCP &amp; Shadow MCP CI guard (<code>scan-org</code>)</span></li>
-              <li><span class="plan-check">✓</span><span>Offline ECDSA <code>islic1.</code> commercial license</span></li>
+              <li><span class="plan-check">✓</span><span>AI-only CLI &amp; local Gateway profile</span></li>
+              <li><span class="plan-check">✓</span><span>2-Way PII DLP &amp; custom org rules</span></li>
+              <li><span class="plan-check">✓</span><span>Host-pinned Agent Secret Vault</span></li>
+              <li><span class="plan-check">✓</span><span>Shadow MCP &amp; CI repo scanner</span></li>
+              <li><span class="plan-check">✓</span><span>Offline commercial license key</span></li>
             </ul>
             <div class="plan-cta-wrap">
               <a class="button button-primary" href="mailto:corporate@m3vc.org?subject=IronShroud%20AI%20DevSecOps%20Pilot">Start 30-Day Pilot <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
@@ -196,17 +126,17 @@
 
           <article class="plan-card">
             <div class="plan-tier">
-              <h3>Web3 &amp; Team Shield</h3>
+              <h3>Web3 &amp; Team</h3>
               <span class="layer-badge badge-new">Crypto &amp; Teams</span>
             </div>
             <div class="plan-price">$19<span>/ seat / mo</span></div>
-            <p class="plan-desc"><strong>Or $2,900/yr (up to 15 seats).</strong> Endpoint &amp; treasury defense for Web3 teams, funds, and trading desks.</p>
+            <p class="plan-desc"><strong>Or $2,900/yr (up to 15 seats).</strong> Endpoint &amp; wallet defense for Web3 teams and trading desks.</p>
             <ul class="plan-list">
               <li><span class="plan-check">✓</span><span>Everything in AI DevSecOps</span></li>
-              <li><span class="plan-check">✓</span><span>Clipboard ClickFix &amp; Crypto-Clipper Guard</span></li>
-              <li><span class="plan-check">✓</span><span>12-Browser Wallet &amp; Extension Manifest Guard</span></li>
-              <li><span class="plan-check">✓</span><span>OS Hardening Auditor &amp; Self-Hosted Fleet Console</span></li>
-              <li><span class="plan-check">✓</span><span>Commercial ThreatBridge IOC &amp; scam feed</span></li>
+              <li><span class="plan-check">✓</span><span>ClickFix &amp; crypto-clipper protection</span></li>
+              <li><span class="plan-check">✓</span><span>12-browser wallet extension guard</span></li>
+              <li><span class="plan-check">✓</span><span>Self-hosted Fleet Console</span></li>
+              <li><span class="plan-check">✓</span><span>Commercial ThreatBridge scam feed</span></li>
             </ul>
             <div class="plan-cta-wrap">
               <a class="button" href="mailto:corporate@m3vc.org?subject=IronShroud%20Web3%20%26%20Team%20Shield%20Pilot">Request Team Pilot <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
@@ -219,13 +149,13 @@
               <span class="layer-badge">Full Suite</span>
             </div>
             <div class="plan-price">From $6k<span>/ year</span></div>
-            <p class="plan-desc">For regulated EU fintech, legal, healthcare, and MSPs requiring air-gapped MDM, SIEM &amp; custom policies.</p>
+            <p class="plan-desc">For regulated EU fintech, legal, healthcare &amp; MSPs needing air-gapped MDM and compliance exports.</p>
             <ul class="plan-list">
-              <li><span class="plan-check">✓</span><span>Everything in Web3 &amp; Team Shield (all 12 layers)</span></li>
-              <li><span class="plan-check">✓</span><span>Silent MDM (<code>--silent</code>) &amp; locked <code>managed-policy.json</code></span></li>
-              <li><span class="plan-check">✓</span><span>Bounded SIEM webhooks (Sentinel, Splunk, Datadog)</span></li>
-              <li><span class="plan-check">✓</span><span>SOC 2 / ISO 27001 / GDPR compliance evidence export</span></li>
-              <li><span class="plan-check">✓</span><span>Private VPC ThreatBridge relay, SLA &amp; M3VC invoice</span></li>
+              <li><span class="plan-check">✓</span><span>All 12 layers + silent MDM deploy</span></li>
+              <li><span class="plan-check">✓</span><span>Locked tamper-resistant policies</span></li>
+              <li><span class="plan-check">✓</span><span>SIEM webhooks (Sentinel, Splunk, DD)</span></li>
+              <li><span class="plan-check">✓</span><span>SOC 2 / ISO 27001 / GDPR export</span></li>
+              <li><span class="plan-check">✓</span><span>Private VPC ThreatBridge &amp; SLA</span></li>
             </ul>
             <div class="plan-cta-wrap">
               <a class="button" href="mailto:corporate@m3vc.org?subject=IronShroud%20Enterprise%20EU%20Inquiry">Request Custom Quote <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
@@ -237,7 +167,7 @@
           <div class="pilot-callout-copy">
             <span class="ent-badge-pill">Founding Partner Offer</span>
             <h3>Free 15-Minute AI &amp; MCP Risk Check + 30-Day Guided Pilot</h3>
-            <p>Run <code>ironshroud scan-org</code> and <code>scan-mcp</code> locally with our engineering team to spot exposed keys, shadow MCP servers, and risky AI configs in 15 minutes — zero code leaves your machine. Founding teams (first 5 pilots) receive <strong>50% off year one</strong>.</p>
+            <p>See exposed keys and shadow MCP risks locally in 15 minutes — zero code leaves your machine. First 5 pilot teams get <strong>50% off year one</strong>.</p>
           </div>
           <div class="pilot-callout-actions">
             <a class="button button-primary" href="mailto:corporate@m3vc.org?subject=Free%2015-Min%20IronShroud%20AI%20%26%20MCP%20Risk%20Check">Book Free Risk Check <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
@@ -245,23 +175,70 @@
         </div>
 
         <div class="license-note">
-          <strong>Zero-Phone-Home Licensing, Verification &amp; Commercial Separation:</strong> <code>IRONSHROUD_LICENSE_KEY</code> (<code>islic1.</code>) is verified strictly offline via pinned ECDSA P-256 cryptography with modular tier scoping (<code>ai-devsecops</code>, <code>web3-shield</code>, <code>enterprise</code>) and local CRL checks. All release binaries are <strong>SHA-256 &amp; SLSA Build Provenance verified</strong>; Windows Authenticode &amp; Apple Notarization are included with commercial onboarding. Commercial licenses and custom engineering are contracted and invoiced exclusively by <strong>M3VC FZE</strong> (SPC Free Zone, Sharjah, UAE · License No. <code>4430970</code>).
+          <strong>Offline Licensing &amp; Verification:</strong> <code>islic1.</code> keys verify strictly offline via ECDSA P-256 (zero phone-home). All binaries are <strong>SHA-256 &amp; SLSA Provenance verified</strong>; Windows Authenticode &amp; Apple Notarization are included with commercial onboarding. B2B invoicing by <strong>M3VC FZE</strong> (UAE License <code>4430970</code>) · <a href="mailto:corporate@m3vc.org">corporate@m3vc.org</a>.
         </div>
       </section>
 
-      <section class="section shell download-section" id="contact" aria-labelledby="ent-cta-title">
-        <div class="download-box">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-marker"></span> ENTERPRISE DEPLOYMENT &amp; PILOTS</div>
-            <h2 id="ent-cta-title">Ready to deploy IronShroud across<br><span>your endpoints and cloud AI stack?</span></h2>
-            <p>Share your target environment (Windows/macOS/Linux endpoints, Azure OpenAI, OpenAI, Anthropic, or self-hosted Fleet VPC) and we will scope a clean offline pilot with your security team.</p>
-          </div>
-          <div class="download-actions">
-            <a class="button button-primary" href="mailto:corporate@m3vc.org?subject=IronShroud%20Enterprise%20Pilot">Start an Enterprise Pilot <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a class="text-link" href="/ironshroud/audit.html">Inspect 25-Round Security Audit →</a>
-            <a class="text-link" href="https://opendkg.org/services/">OpenDKG Commercial Engineering Services →</a>
-            <span>corporate@m3vc.org · M3VC FZE (License 4430970)</span>
-          </div>
+      <section class="section shell" id="capabilities" aria-labelledby="cap-title">
+        <div class="section-label">ARCHITECTURE FOR SECURITY &amp; CTOS</div>
+        <div class="section-head">
+          <h2 id="cap-title">Inspectable controls.<br><span>Built for air-gapped &amp; EU teams.</span></h2>
+          <p>Every commercial control runs inside your own network with zero prompt uploads and 1,430+ automated security tests. <a href="/ironshroud/audit.html">Read the 25-round audit report →</a></p>
+        </div>
+        <div class="ent-pillars-grid">
+          <article class="layer-card tone-emerald">
+            <div class="layer-card-top">
+              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg></span>
+              <span class="layer-badge badge-new">2-Way DLP</span>
+            </div>
+            <h3>Outbound &amp; Inbound PII Redaction</h3>
+            <p>Scans prompts and streaming LLM responses locally for payment cards, IBANs, SSNs, emails, and obfuscated Unicode payloads before data leaves your network.</p>
+          </article>
+
+          <article class="layer-card tone-emerald">
+            <div class="layer-card-top">
+              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+              <span class="layer-badge badge-new">ReDoS-Proof</span>
+            </div>
+            <h3>Custom Org Policy Packs</h3>
+            <p>Block or auto-redact internal codenames, customer IDs, and proprietary keys using linear-time <code>NonBacktracking</code> rules that fail closed.</p>
+          </article>
+
+          <article class="layer-card tone-cyan">
+            <div class="layer-card-top">
+              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span class="layer-badge badge-new">Self-Hosted VPC</span>
+            </div>
+            <h3>Fleet Console &amp; Compliance Export</h3>
+            <p>Lightweight Docker + SQLite console inside your own VPC with 1-click SHA-256 SOC 2, ISO 27001, and GDPR evidence exports.</p>
+          </article>
+
+          <article class="layer-card tone-cyan">
+            <div class="layer-card-top">
+              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="layer-badge badge-new">MDM Ready</span>
+            </div>
+            <h3>Silent MDM &amp; Locked Policies</h3>
+            <p>Deploy unattended via Intune, Jamf, or Ansible with tamper-resistant policy files that lock strict offline mode, DLP, and endpoint shields.</p>
+          </article>
+
+          <article class="layer-card tone-violet">
+            <div class="layer-card-top">
+              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span class="layer-badge">SIEM &amp; Audit</span>
+            </div>
+            <h3>Secret-Free SIEM Webhooks</h3>
+            <p>Streams masked JSON security events to Microsoft Sentinel, Splunk HEC, or Datadog — never emitting raw prompts, secrets, or tokens.</p>
+          </article>
+
+          <article class="layer-card">
+            <div class="layer-card-top">
+              <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+              <span class="layer-badge">Offline AI Defense</span>
+            </div>
+            <h3>Semantic Prompt &amp; Shadow MCP Guard</h3>
+            <p>Catches paraphrased prompt-injection attacks locally and audits org repositories in CI/CD for shadow MCP servers and leaked credentials.</p>
+          </article>
         </div>
       </section>
     </main>
