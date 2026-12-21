@@ -1414,6 +1414,13 @@ body,
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
+  .nav-bar:has(.menu-toggle) .nav-cta {
+    display: none !important;
+  }
+  .nav-bar .nav-actions {
+    margin-left: auto;
+    gap: 0.5rem;
+  }
 }
 
 
