@@ -30,6 +30,96 @@
   align-items: stretch;
 }
 
+.ent-plans-grid.ent-plans-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pilot-callout {
+  margin-top: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background:
+    radial-gradient(360px 180px at 0% 50%, rgba(56, 189, 248, 0.12), transparent 70%),
+    linear-gradient(120deg, rgba(16, 22, 34, 0.94), rgba(10, 14, 22, 0.96));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.pilot-callout-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.pilot-callout-copy h3 {
+  margin: 0.55rem 0 0.35rem;
+  font-size: 1.15rem;
+  color: #f8fafc;
+}
+
+.pilot-callout-copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.pilot-callout-actions {
+  flex: 0 0 auto;
+}
+
+[data-theme="light"] .plan-card {
+  background: linear-gradient(168deg, #ffffff 0%, #f5f7fb 100%);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .plan-card.is-featured {
+  border-color: rgba(2, 132, 199, 0.45);
+  background: linear-gradient(168deg, #f0f9ff 0%, #ffffff 100%);
+}
+
+[data-theme="light"] .plan-tier h3,
+[data-theme="light"] .plan-price,
+[data-theme="light"] .pilot-callout-copy h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .plan-desc,
+[data-theme="light"] .plan-list li,
+[data-theme="light"] .pilot-callout-copy p,
+[data-theme="light"] .license-note {
+  color: #334155;
+}
+
+[data-theme="light"] .plan-price span {
+  color: #64748b;
+}
+
+[data-theme="light"] .ent-badge-pill {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+[data-theme="light"] .pilot-callout {
+  background: linear-gradient(120deg, #f0f9ff, #f8fafc);
+  border-color: rgba(2, 132, 199, 0.32);
+}
+
+[data-theme="light"] .license-note {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), rgba(2, 132, 199, 0.06));
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+[data-theme="light"] .license-note strong {
+  color: #047857;
+}
+
 .plan-card {
   position: relative;
   display: flex;
@@ -134,6 +224,12 @@
   color: #6ee7b7;
 }
 
+@media (max-width: 1180px) {
+  .ent-plans-grid.ent-plans-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1040px) {
   .ent-pillars-grid,
   .ent-plans-grid {
@@ -143,7 +239,12 @@
 
 @media (max-width: 720px) {
   .ent-pillars-grid,
-  .ent-plans-grid {
+  .ent-plans-grid,
+  .ent-plans-grid.ent-plans-grid-4 {
     grid-template-columns: 1fr;
+  }
+
+  .pilot-callout {
+    padding: 1.15rem 1.1rem;
   }
 }
