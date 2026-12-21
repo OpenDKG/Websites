@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111317">
+  <meta name="description" content="How engineering teams stop Cursor, Claude Code, and Codex from leaking API keys, IBANs, and client secrets using a 100% local 2-Way PII DLP gateway and host-pinned Secret Vault — with zero EDR or VPN conflict.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="IronShroud">
+  <meta property="og:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)">
+  <meta property="og:description" content="Practical engineering guide: deploy a local 2-Way PII DLP gateway, host-pinned Secret Vault, and CI shadow-MCP scanner without touching CrowdStrike, Defender, or your VPN.">
+  <meta property="og:image" content="https://opendkg.org/ironshroud/assets/videos/ironshroud-enterprise-thumb.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)">
+  <meta name="twitter:description" content="Run local 2-Way PII DLP and a host-pinned Secret Vault for AI coding agents — zero cloud proxy, zero telemetry.">
+  <meta name="twitter:image" content="https://opendkg.org/ironshroud/assets/videos/ironshroud-enterprise-thumb.jpg">
+  <link rel="canonical" href="https://opendkg.org/ironshroud/guides/cursor-claude-code-local-dlp.html">
+  <meta property="og:url" content="https://opendkg.org/ironshroud/guides/cursor-claude-code-local-dlp.html">
+  <title>How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (Local AI DLP Guide)</title>
+  <link rel="icon" type="image/png" href="../assets/ironshroud-silver-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/ironshroud-silver-180.png">
+  <link rel="preload" href="../assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/titanium.css">
+  <link rel="stylesheet" href="../assets/refinements.css">
+  <link rel="stylesheet" href="../assets/silver-home.css">
+  <link rel="stylesheet" href="../assets/silver-effects.css">
+  <link rel="stylesheet" href="../assets/privacy-notice.css">
+  <link rel="stylesheet" href="../assets/enterprise.css">
+  <link rel="stylesheet" href="../assets/sovereign-theme.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/privacy-notice.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Stop Cursor & Claude Code from Leaking Secrets and PII (100% Local)",
+    "description": "Engineering guide to protecting developer workstations running Cursor, Claude Code, and Codex using a local 2-Way PII DLP gateway, host-pinned Secret Vault, and CI shadow-MCP scanner.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "author": { "@type": "Organization", "name": "IronShroud Engineering", "url": "https://opendkg.org/ironshroud/" },
+    "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
+    "mainEntityOfPage": "https://opendkg.org/ironshroud/guides/cursor-claude-code-local-dlp.html",
+    "image": "https://opendkg.org/ironshroud/assets/videos/ironshroud-enterprise-thumb.jpg"
+  }
+  </script>
+  <style>
+    .guide-article { max-width: 820px; margin: 0 auto; padding: 2.5rem 0 4rem; }
+    .guide-article h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.12; margin: 0.75rem 0 1rem; }
+    .guide-meta { font-size: 0.86rem; color: #94a3b8; margin-bottom: 2rem; }
+    .guide-article h2 { font-size: 1.5rem; margin: 2.4rem 0 0.75rem; }
+    .guide-article p, .guide-article li { font-size: 1rem; line-height: 1.72; color: #cbd5e1; }
+    .guide-article ul, .guide-article ol { padding-left: 1.35rem; display: grid; gap: 0.55rem; margin: 0.9rem 0 1.4rem; }
+    .guide-code { background: rgba(8,12,20,0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 1.1rem 1.25rem; overflow-x: auto; margin: 1.1rem 0 1.5rem; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88rem; line-height: 1.6; color: #e2e8f0; }
+    [data-theme="light"] .guide-article p, [data-theme="light"] .guide-article li { color: #334155; }
+    [data-theme="light"] .guide-article h1, [data-theme="light"] .guide-article h2 { color: #0f172a; }
+    [data-theme="light"] .guide-code { background: #0f172a; color: #f1f5f9; }
+  </style>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link" href="/ironshroud/" aria-label="IronShroud — Home"><img src="/ironshroud/assets/ironshroud-silver-lockup.webp" width="1100" height="300" alt="IronShroud"></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/ironshroud/#layers">12 Layers</a>
+          <a href="/ironshroud/#gateway">CLI &amp; Gateway</a>
+          <a href="/ironshroud/threatbridge.html">ThreatBridge</a>
+          <a href="/ironshroud/enterprise.html">AI DevSecOps</a>
+          <a href="/ironshroud/web3.html">Web3 Shield</a>
+          <a href="/ironshroud/audit.html">Audit</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="nav-cta" href="/ironshroud/enterprise.html#plans">AI DevSecOps Plans</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <article class="guide-article">
+        <div class="eyebrow"><span class="eyebrow-marker"></span> ENGINEERING GUIDE · LOCAL AI SECURITY</div>
+        <h1>How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)</h1>
+        <div class="guide-meta">Published December 21, 2026 · 4 min read · Applies to Windows, macOS &amp; Linux (<code>ironshroud</code> v1.0.10+)</div>
+
+        <p>Engineering teams using <strong>Cursor</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>OpenCode</strong> ship dramatically faster — but they also introduce a silent compliance gap. A single pasted <code>.env</code> file, customer IBAN, payment card, or proprietary project codename sent to an external LLM API can violate an NDA or GDPR in one keystroke.</p>
+
+        <p>Most cloud AI DLP vendors solve this by routing all of your source code through <em>their</em> third-party cloud proxy. For European software studios, fintech teams, and security-conscious startups, handing source code to yet another SaaS middleman is a non-starter. Equally, SecOps teams refuse to install tools that fight with <strong>CrowdStrike</strong>, <strong>Microsoft Defender</strong>, or corporate VPNs.</p>
+
+        <h2>1. Deploy the Standalone AI-Only Profile (Zero EDR Conflict)</h2>
+        <p>IronShroud ships a dedicated <code>--profile ai-only</code> CLI setup that leaves your OS firewall, DNS, and corporate VPN completely untouched. Every binary is verified against <code>SHA256SUMS.txt</code> and GitHub SLSA Build Provenance.</p>
+
+        <pre class="guide-code"><code># Linux &amp; macOS (Zero Firewall / DNS changes)
+curl -fsSL https://raw.githubusercontent.com/OpenDKG/IronShroud/main/scripts/install-cli.sh | bash -s -- --profile ai-only
+
+# Windows PowerShell
+&amp; ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/OpenDKG/IronShroud/main/scripts/install-cli.ps1'))) -Profile ai-only</code></pre>
+
+        <h2>2. Redact Secrets &amp; PII in Both Directions Locally</h2>
+        <p>Run the local reverse proxy on loopback (<code>127.0.0.1:47180</code>) and point your IDE or CLI base URL at it. IronShroud inspects both outbound prompts and inbound streaming SSE responses locally — including nested Base64, URL-encoded, HTML-entity, and Unicode-escaped payloads:</p>
+
+        <pre class="guide-code"><code>ironshroud gateway \
+  --upstream https://api.openai.com \
+  --listen http://127.0.0.1:47180/ \
+  --redact --pii-dlp \
+  --dlp-rules ./org-codenames.json</code></pre>
+
+        <ul>
+          <li><strong>Deterministic Checksums:</strong> Luhn-validated payment cards and ISO 7064 mod-97 IBANs prevent noisy false positives.</li>
+          <li><strong>ReDoS-Proof Custom Rules:</strong> Organization rules (client names, internal ticket prefixes, custom token formats) compile strictly with <code>RegexOptions.NonBacktracking</code> and fail closed if malformed.</li>
+          <li><strong>Zero Cloud Uploads:</strong> Redaction happens in RAM on the developer workstation before a single byte leaves your network.</li>
+        </ul>
+
+        <h2>3. Keep Real API Keys Out of <code>.env</code> with the Secret Vault</h2>
+        <p>Instead of giving AI coding agents plaintext credentials inside <code>.env</code>, store the real secret inside IronShroud's AES-256-GCM <strong>Agent Secret Vault</strong> pinned to the exact upstream host:</p>
+
+        <pre class="guide-code"><code>ironshroud vault set openai --host api.openai.com
+# Give your agent only the safe placeholder:
+# OPENAI_API_KEY=is_vault_openai</code></pre>
+
+        <p>When the agent calls <code>api.openai.com</code> through the local gateway, IronShroud injects the real key in transit and scrubs any echoed secret from the response. If a prompt injection tries to exfiltrate <code>is_vault_openai</code> to an attacker's domain, the host-pin check blocks it immediately.</p>
+
+        <h2>4. Catch Shadow MCP Servers in CI/CD in 3 Seconds</h2>
+        <p>Developers frequently add third-party MCP servers to <code>.cursor/mcp.json</code> or <code>.claude/settings.json</code> using unpinned <code>npx -y</code> packages. Add <code>ironshroud scan-org --ci</code> to GitHub Actions to fail pull requests (exit code <code>2</code>) whenever unvetted MCP servers or hardcoded secrets appear:</p>
+
+        <pre class="guide-code"><code>ironshroud scan-org --ci .</code></pre>
+
+        <div class="pilot-callout" style="margin-top:2.2rem">
+          <div class="pilot-callout-copy">
+            <span class="ent-badge-pill">Free 15-Minute Risk Check</span>
+            <h3>Want to test this on one of your repositories?</h3>
+            <p>Book a free 15-minute local <code>scan-org</code> &amp; MCP risk check with our engineering team — zero code leaves your machine. Founding teams get <strong>50% off year one</strong> on <a href="/ironshroud/enterprise.html#plans">AI DevSecOps ($12/dev/mo or $199/mo flat)</a>.</p>
+          </div>
+          <div class="pilot-callout-actions">
+            <a class="button button-primary" href="mailto:corporate@m3vc.org?subject=Free%2015-Min%20IronShroud%20AI%20%26%20MCP%20Risk%20Check">Book Risk Check</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/ironshroud/" aria-label="IronShroud — Home"><img src="/ironshroud/assets/ironshroud-silver-lockup.webp" width="1100" height="300" loading="lazy" alt="IronShroud"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/ironshroud/">Home</a><a href="/ironshroud/enterprise.html">AI DevSecOps</a><a href="/ironshroud/web3.html">Web3 Shield</a><a href="/ironshroud/audit.html">Audit</a><a href="https://github.com/OpenDKG/IronShroud" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> IronShroud contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+  </div>
+</body>
+</html>
