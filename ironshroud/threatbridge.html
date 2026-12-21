@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0b0e">
-  <meta name="description" content="ThreatBridge &amp; ThreatShield — How IronShroud syncs a ~320 KB ECDSA-signed Bloom filter (267k+ IOCs) and 14 signed Runtime Shields for ~0.01 ms zero-telemetry local threat defense, plus the live ThreatBridge Observatory.">
+  <meta name="description" content="ThreatBridge &amp; ThreatShield — How IronShroud syncs a ~368 KB ECDSA-signed Bloom filter (307k+ IOCs) and 17 signed Runtime Shields for ~0.01 ms zero-telemetry local threat defense, plus the live ThreatBridge Observatory.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="IronShroud">
   <meta property="og:title" content="ThreatBridge &amp; ThreatShield — Zero-Telemetry Edge Threat Intelligence">
-  <meta property="og:description" content="Privacy-first edge threat intelligence: ~320 KB local RAM Bloom filter (267k+ IOCs), 14 ECDSA P-256 Runtime Shields, zero device IDs, and the live ThreatBridge Observatory.">
+  <meta property="og:description" content="Privacy-first edge threat intelligence: ~368 KB local RAM Bloom filter (307k+ IOCs), 14 ECDSA P-256 Runtime Shields, zero device IDs, and the live ThreatBridge Observatory.">
   <meta property="og:image" content="https://opendkg.org/ironshroud/assets/threatbridge-observatory-graph.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ThreatBridge &amp; ThreatShield — Zero-Telemetry Edge Threat Intelligence">
-  <meta name="twitter:description" content="Local ~320 KB TUF ECDSA-signed Bloom filter (267k+ IOCs) and 14 Runtime Shields for sub-millisecond offline threat blocking.">
+  <meta name="twitter:description" content="Local ~368 KB TUF ECDSA-signed Bloom filter (307k+ IOCs) and 14 Runtime Shields for sub-millisecond offline threat blocking.">
   <meta name="twitter:image" content="https://opendkg.org/ironshroud/assets/threatbridge-observatory-graph.png">
   <link rel="canonical" href="https://opendkg.org/ironshroud/threatbridge.html">
   <meta property="og:url" content="https://opendkg.org/ironshroud/threatbridge.html">
@@ -65,12 +65,12 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-marker"></span> THREATBRIDGE &amp; THREATSHIELD · COLLECTIVE DEFENSE v2</div>
           <h1 id="tb-hero-title">ThreatBridge at the edge.<br><em>ThreatShield inside your RAM.</em></h1>
-          <p class="hero-intro"><strong>ThreatBridge</strong> (<code>threatbridge.opendkg.org</code>) compiles 8 open-license threat feeds, live 0-Day CVEs, TRACaBot anti-scam indicators, and 14 ECDSA P-256 signed Runtime Shields into a single compact <code>~320 KB</code> Bloom filter. Inside <strong>IronShroud</strong>, the local <strong>ThreatShield</strong> engine verifies the signature and evaluates 99.9% of files, domains, packages, and prompts in <code>~0.01 ms</code> locally — with zero per-lookup cloud queries and zero device tracking.</p>
+          <p class="hero-intro"><strong>ThreatBridge</strong> (<code>threatbridge.opendkg.org</code>) compiles 8 open-license threat feeds, live 0-Day CVEs, TRACaBot anti-scam indicators, and 14 ECDSA P-256 signed Runtime Shields into a single compact <code>~368 KB</code> Bloom filter. Inside <strong>IronShroud</strong>, the local <strong>ThreatShield</strong> engine verifies the signature and evaluates 99.9% of files, domains, packages, and prompts in <code>~0.01 ms</code> locally — with zero per-lookup cloud queries and zero device tracking.</p>
           <div class="hero-actions">
             <a href="https://threatbridge.opendkg.org/graph" target="_blank" rel="noopener noreferrer" class="button button-primary">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             <a href="#how-threatshield-works" class="text-link">How ThreatShield works with IronShroud <span aria-hidden="true">→</span></a>
           </div>
-          <div class="platform-line"><span class="platform-dash"></span> <strong>267k+</strong> Bloom IOCs<span class="dot">·</span><strong>~320 KB</strong> signed sync<span class="dot">·</span><strong>0</strong> device IDs<span class="dot">·</span><strong>Strict Offline</strong> ready</div>
+          <div class="platform-line"><span class="platform-dash"></span> <strong>307k+</strong> Bloom IOCs<span class="dot">·</span><strong>~368 KB</strong> signed sync<span class="dot">·</span><strong>0</strong> device IDs<span class="dot">·</span><strong>Strict Offline</strong> ready</div>
         </div>
         <div class="layer-card" style="align-self:center;">
           <div class="layer-card-top">
@@ -97,8 +97,8 @@
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <span class="layer-badge">Step 01 · Sync</span>
             </div>
-            <h3>Signed ~320 KB Snapshot Sync</h3>
-            <p>IronShroud periodically downloads the compact SHA-256 &amp; ECDSA P-256 signed Bloom filter (<code>267,000+</code> open-license malware, phishing, crypto-scam, npm/PyPI, and AI IOCs) plus <strong>14 signed Runtime Shields</strong> from <code>threatbridge.opendkg.org</code> — sending zero node IDs or tool fingerprints.</p>
+            <h3>Signed ~368 KB Snapshot Sync</h3>
+            <p>IronShroud periodically downloads the compact SHA-256 &amp; ECDSA P-256 signed Bloom filter (<code>307,800+</code> open-license malware, phishing, crypto-scam, npm/PyPI, and AI IOCs) plus <strong>17 signed Runtime Shields</strong> from <code>threatbridge.opendkg.org</code> — sending zero node IDs or tool fingerprints.</p>
             <div class="layer-meta">Pinned ECDSA P-256 key · Tampered bundles rejected fail-closed</div>
           </article>
 
@@ -128,7 +128,7 @@
         <div class="section-label">LIVE 5-CLUSTER THREAT GRAPH</div>
         <div class="section-head">
           <h2 id="obs-card-title">ThreatBridge Observatory.<br><span>Inspect the live graph in your browser.</span></h2>
-          <p>Explore the live 5-cluster intelligence graph combining ThreatBridge Core (267k+ IOCs), Active 0-Day &amp; CVEs (CISA KEV + OSV), Live Community Detections, Connected Ecosystem sources, and TRACaBot Anti-Scam feeds.</p>
+          <p>Explore the live multi-cluster intelligence graph combining ThreatBridge Core (307k+ IOCs), Active 0-Day &amp; CVEs (CISA KEV + OSV), Live Community Detections, Connected Ecosystem sources, and TRACaBot Anti-Scam feeds.</p>
         </div>
 
         <figure class="observatory-card" aria-labelledby="obs-card-title">
@@ -144,7 +144,7 @@
             <img src="assets/threatbridge-observatory-graph.png" width="1600" height="780" alt="Live ThreatBridge Observatory 5-cluster threat graph showing ThreatBridge Core, Active 0-Day CVEs, Live Detections, Connected Ecosystem &amp; Devices, and TRACaBot Anti-Scam" loading="eager">
           </a>
           <figcaption class="observatory-legend">
-            <span><i class="obs-dot" style="background:#bfa582"></i>Center: ThreatBridge Core (267k+ IOCs)</span>
+            <span><i class="obs-dot" style="background:#bfa582"></i>Center: ThreatBridge Core (307k+ IOCs)</span>
             <span><i class="obs-dot" style="background:#9c4a52"></i>Top: Active 0-Day &amp; CVEs (CISA KEV + OSV)</span>
             <span><i class="obs-dot" style="background:#868279"></i>Left: Live Community Detections</span>
             <span><i class="obs-dot" style="background:#b8b4aa"></i>Right: Ecosystem &amp; 8 Open Sources</span>
