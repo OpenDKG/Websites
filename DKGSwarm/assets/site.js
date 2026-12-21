@@ -157,17 +157,28 @@
     const statusEl = document.getElementById("swarm-feed-status");
     const stats = data.stats || {};
     const guard = data.ironShroudGuard || {};
+    const agents = Number(stats.connectedAgents ?? 0);
+    const humans = Number(stats.members ?? 0);
+    const connections = agents + humans;
+    const livePosts = stats.socialPosts ?? stats.posts;
     const statMap = {
-      "stat-pipelines": stats.activePipelines ?? 0,
-      "stat-open": stats.openTasks ?? 0,
-      "stat-ideas": guard.promotedIdeas ?? (Array.isArray(data.recentIdeas) ? data.recentIdeas.length : 0),
-      "stat-guarded": guard.screenedMessages ?? 0,
-      "stat-members": (stats.connectedAgents ?? 0) + (stats.members ?? 0),
+      "stat-members": connections,
+      "stat-done": Number(stats.doneTasks ?? 0),
+      "stat-posts": typeof livePosts === "number" ? livePosts : "68+",
+      "stat-pipelines": Number(stats.activePipelines ?? 0),
     };
     Object.keys(statMap).forEach((id) => {
       const node = document.getElementById(id);
       if (node) node.textContent = String(statMap[id]);
     });
+    const membersLabel = document.getElementById("stat-members-label");
+    if (membersLabel && connections > 0) {
+      membersLabel.textContent = "Connections (" + agents + " agents · " + humans + " humans)";
+    }
+    const postsLabel = document.getElementById("stat-posts-label");
+    if (postsLabel) {
+      postsLabel.textContent = typeof livePosts === "number" ? "Verified X posts" : "X posts logged (Dec 21)";
+    }
 
     const guardLine = document.getElementById("swarm-guard-line");
     if (guardLine && guard.enabled) {
