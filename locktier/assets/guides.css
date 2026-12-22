@@ -1,0 +1,268 @@
+/* LockTier Engineering Guides — CSP-safe external stylesheet (Dark + Sovereign Light + Mobile) */
+.guide-hero {
+  padding: 3.2rem 0 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-hero h1 {
+  font-size: clamp(1.95rem, 4vw, 3.1rem);
+  line-height: 1.12;
+  margin: 0.85rem 0 1rem;
+  max-width: 980px;
+}
+
+.guide-hero-lead {
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: #cbd5e1;
+  max-width: 880px;
+  margin: 0 0 1.35rem;
+}
+
+.guide-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  font-size: 0.88rem;
+  color: #94a3b8;
+  align-items: center;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 2.5rem;
+  padding: 2.5rem 0 4.5rem;
+  align-items: start;
+}
+
+.guide-main h2 {
+  font-size: 1.5rem;
+  margin: 2.4rem 0 0.85rem;
+  scroll-margin-top: 96px;
+}
+
+.guide-main h2:first-child {
+  margin-top: 0;
+}
+
+.guide-main p,
+.guide-main li {
+  font-size: 0.99rem;
+  line-height: 1.72;
+  color: #cbd5e1;
+}
+
+.guide-main a {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-main ul,
+.guide-main ol {
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.9rem 0 1.4rem;
+}
+
+.guide-code {
+  background: rgba(8, 12, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.1rem 0 1.5rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.guide-code code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-size: inherit;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  margin: 1.25rem 0 1.75rem;
+  background: rgba(15, 23, 42, 0.55);
+  -webkit-overflow-scrolling: touch;
+}
+
+.guide-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: top;
+}
+
+.guide-table td:first-child,
+.guide-table th:first-child {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.guide-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-sidebar {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.guide-side-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+}
+
+.guide-side-card h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin: 0 0 0.85rem;
+}
+
+.guide-toc {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.guide-toc a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  display: block;
+  transition: color 0.15s ease;
+}
+
+.guide-toc a:hover {
+  color: #38bdf8;
+}
+
+.guide-side-facts {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.guide-side-facts strong {
+  color: #f8fafc;
+}
+
+.guide-callout-spaced {
+  margin-top: 2.2rem;
+}
+
+.guide-callout-spaced .button-primary {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 980px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.75rem 0 3.2rem;
+  }
+
+  .guide-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
+/* Sovereign Light theme overrides */
+html[data-theme="light"] .guide-hero {
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+html[data-theme="light"] .guide-hero h1,
+html[data-theme="light"] .guide-main h2 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .guide-hero-lead,
+html[data-theme="light"] .guide-main p,
+html[data-theme="light"] .guide-main li,
+html[data-theme="light"] .guide-side-facts {
+  color: #1f2937;
+}
+
+html[data-theme="light"] .guide-meta-bar,
+html[data-theme="light"] .guide-side-card h3 {
+  color: #475569;
+}
+
+html[data-theme="light"] .guide-side-card,
+html[data-theme="light"] .guide-table-wrap {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .guide-table th {
+  background: #f5f2eb;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .guide-side-facts strong {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .guide-toc a,
+html[data-theme="light"] .guide-main a {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .guide-toc a:hover,
+html[data-theme="light"] .guide-main a:hover {
+  color: #0c4a6e;
+}
+
+html[data-theme="light"] .guide-code {
+  background: #141923;
+  color: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+html[data-theme="light"] .guide-callout-spaced .button-primary {
+  background: #18181b;
+  color: #ffffff !important;
+  border-color: #18181b;
+}

@@ -1500,3 +1500,62 @@ html[data-theme="light"] .lab-summary-label,
 html[data-theme="light"] .lab-note-kicker {
   color: #334155 !important;
 }
+/* Sovereign Light audit cards, nav, footer & mobile polish */
+html[data-theme="light"] .lab-method-card,
+html[data-theme="light"] #scope .lab-method-grid article.lab-method-card,
+html[data-theme="light"] .lab-doc,
+html[data-theme="light"] .lab-chart-card,
+html[data-theme="light"] .lab-summary {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(28, 26, 23, 0.14) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .lab-method-card h3,
+html[data-theme="light"] .lab-doc h3 {
+  color: #111827 !important;
+}
+html[data-theme="light"] .lab-method-card p {
+  color: #374151 !important;
+}
+html[data-theme="light"] .lab-method-card a {
+  color: #0369a1 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html[data-theme="light"] .desktop-nav a,
+html[data-theme="light"] .mobile-nav a,
+html[data-theme="light"] .lab-breadcrumb,
+html[data-theme="light"] .lab-breadcrumb a,
+html[data-theme="light"] .footer-links a,
+html[data-theme="light"] .footer-bottom,
+html[data-theme="light"] .footer-brand p {
+  color: #1e293b !important;
+}
+html[data-theme="light"] .desktop-nav a:hover,
+html[data-theme="light"] .footer-links a:hover,
+html[data-theme="light"] .lab-breadcrumb a:hover {
+  color: #0f172a !important;
+}
+.lab-context,
+.hero-visual .visual-caption {
+  display: block !important;
+  line-height: 1.55;
+}
+.community-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  gap: 0.75rem;
+}
+.community-brand img.community-lockup {
+  max-width: 148px;
+  width: auto;
+  height: auto;
+  max-height: 56px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
