@@ -96,3 +96,28 @@ body{background:var(--bg)}
     height: auto;
   }
 }
+
+/* 12-Layer Individual Tab Explorer (single spotlight card vs full 12-card grid) */
+.layers-tabs-12 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.layers-tabs-12 .layers-tab {
+  font-size: 0.84rem;
+  padding: 8px 13px;
+}
+#layers-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+#layers-grid.is-single .layer-card {
+  max-width: 860px;
+  padding: 28px 30px;
+}
+#layers-grid.is-single .layer-card h3 {
+  font-size: 1.38rem;
+}
+#layers-grid.is-single .layer-card p {
+  font-size: 1.02rem;
+  line-height: 1.68;
+}

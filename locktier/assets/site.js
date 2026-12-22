@@ -117,12 +117,16 @@ if (year) year.textContent = new Date().getFullYear();
   const cards = document.querySelectorAll('#layers-grid .layer-card[data-group]');
   if (!tabs.length || !cards.length) return;
 
+  const grid = document.getElementById('layers-grid');
   const activate = (group) => {
     tabs.forEach(t => {
       const active = t.getAttribute('data-layer-group') === group;
       t.classList.toggle('is-active', active);
       t.setAttribute('aria-selected', String(active));
     });
+    if (grid) {
+      grid.classList.toggle('is-single', group !== 'all');
+    }
     cards.forEach(card => {
       const match = group === 'all' || card.getAttribute('data-group') === group;
       card.hidden = !match;
