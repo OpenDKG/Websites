@@ -8,7 +8,7 @@ const opendkgPublicDir = path.join(repoRoot, "opendkg.org", "public");
 const distDir = path.join(repoRoot, "dist");
 
 const PROJECT_SITES = [
-  { src: "ironshroud", out: "ironshroud" },
+  { src: "locktier", out: "locktier" },
   { src: "Desktop", out: "desktop" },
   { src: "Graph", out: "graph" },
   { src: "VerityTrail", out: "veritytrail" },
