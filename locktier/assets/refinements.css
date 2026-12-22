@@ -111,8 +111,9 @@ body{background:var(--bg)}
   grid-template-columns: minmax(0, 1fr);
 }
 #layers-grid.is-single .layer-card {
-  max-width: 860px;
-  padding: 28px 30px;
+  max-width: none;
+  width: 100%;
+  padding: 28px 32px;
 }
 #layers-grid.is-single .layer-card h3 {
   font-size: 1.38rem;
