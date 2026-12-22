@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0b0e">
-  <meta name="description" content="LockTier Guard &amp; ThreatShield — How LockTier syncs a ~368 KB ECDSA-signed Bloom filter (307k+ IOCs) and 17 signed Runtime Shields for ~0.01 ms zero-telemetry local threat defense, plus the live LockTier Guard Observatory.">
+  <meta name="description" content="LockTier Guard — How LockTier syncs a ~368 KB ECDSA-signed Bloom filter (307k+ IOCs) and 17 signed Runtime Shields for ~0.01 ms zero-telemetry local threat defense, plus the live LockTier Guard Observatory.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
-  <meta property="og:title" content="LockTier Guard &amp; ThreatShield — Zero-Telemetry Edge Threat Intelligence">
-  <meta property="og:description" content="Privacy-first edge threat intelligence: ~368 KB local RAM Bloom filter (307k+ IOCs), 14 ECDSA P-256 Runtime Shields, zero device IDs, and the live LockTier Guard Observatory.">
+  <meta property="og:title" content="LockTier Guard — Zero-Telemetry Edge Threat Intelligence">
+  <meta property="og:description" content="Privacy-first edge threat intelligence: ~368 KB local RAM Bloom filter (307k+ IOCs), 17 ECDSA P-256 Runtime Shields, open Blackbox rulesets, zero device IDs, and the live LockTier Guard Observatory.">
   <meta property="og:image" content="https://opendkg.org/locktier/assets/threatbridge-observatory-graph.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LockTier Guard &amp; ThreatShield — Zero-Telemetry Edge Threat Intelligence">
-  <meta name="twitter:description" content="Local ~368 KB TUF ECDSA-signed Bloom filter (307k+ IOCs) and 14 Runtime Shields for sub-millisecond offline threat blocking.">
+  <meta name="twitter:title" content="LockTier Guard — Zero-Telemetry Edge Threat Intelligence">
+  <meta name="twitter:description" content="Local ~368 KB TUF ECDSA-signed Bloom filter (307k+ IOCs) and 17 Runtime Shields for sub-millisecond offline threat blocking.">
   <meta name="twitter:image" content="https://opendkg.org/locktier/assets/threatbridge-observatory-graph.png">
   <link rel="canonical" href="https://opendkg.org/locktier/guard.html">
   <meta property="og:url" content="https://opendkg.org/locktier/guard.html">
-  <title>LockTier Guard &amp; ThreatShield — Zero-Telemetry Threat Intelligence | LockTier</title>
+  <title>LockTier Guard — Zero-Telemetry Threat Intelligence | LockTier</title>
   <link rel="icon" type="image/png" href="assets/locktier-silver-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/locktier-silver-180.png">
   <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
@@ -63,12 +63,12 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="tb-hero-title">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-marker"></span> LOCKTIER GUARD &amp; THREATSHIELD · COLLECTIVE DEFENSE v2</div>
-          <h1 id="tb-hero-title">LockTier Guard at the edge.<br><em>ThreatShield inside your RAM.</em></h1>
-          <p class="hero-intro"><strong>LockTier Guard</strong> (<code>guard.opendkg.org</code>) compiles 8 open-license threat feeds, live 0-Day CVEs, TRACaBot anti-scam indicators, and 14 ECDSA P-256 signed Runtime Shields into a single compact <code>~368 KB</code> Bloom filter. Inside <strong>LockTier</strong>, the local <strong>ThreatShield</strong> engine verifies the signature and evaluates 99.9% of files, domains, packages, and prompts in <code>~0.01 ms</code> locally — with zero per-lookup cloud queries and zero device tracking.</p>
+          <div class="eyebrow"><span class="eyebrow-marker"></span> LOCKTIER GUARD · COLLECTIVE DEFENSE v2</div>
+          <h1 id="tb-hero-title">LockTier Guard at the edge.<br><em>Sub-millisecond checks inside your RAM.</em></h1>
+          <p class="hero-intro"><strong>LockTier Guard</strong> (<code>guard.opendkg.org</code>) compiles 8 open-license threat feeds, live 0-Day CVEs, TRACaBot anti-scam indicators, open Blackbox rulesets (<code>/v1/blackbox/ruleset</code>), and <strong>17 ECDSA P-256 signed Runtime Shields</strong> into a single compact <code>~368 KB</code> Bloom filter. Inside <strong>LockTier</strong>, the local Guard engine verifies the signature and evaluates 99.9% of files, domains, packages, and prompts in <code>~0.01 ms</code> locally — with zero per-lookup cloud queries and zero device tracking.</p>
           <div class="hero-actions">
             <a href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer" class="button button-primary">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a href="#how-threatshield-works" class="text-link">How ThreatShield works with LockTier <span aria-hidden="true">→</span></a>
+            <a href="#how-guard-works" class="text-link">How LockTier Guard works locally <span aria-hidden="true">→</span></a>
           </div>
           <div class="platform-line"><span class="platform-dash"></span> <strong>307k+</strong> Bloom IOCs<span class="dot">·</span><strong>~368 KB</strong> signed sync<span class="dot">·</span><strong>0</strong> device IDs<span class="dot">·</span><strong>Strict Offline</strong> ready</div>
         </div>
@@ -77,18 +77,18 @@
             <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
             <span class="layer-badge">Architecture</span>
           </div>
-          <h3>LockTier Guard vs. ThreatShield</h3>
-          <p><strong>LockTier Guard</strong> is the open edge relay &amp; live threat observatory that publishes cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code>).</p>
-          <p><strong>ThreatShield</strong> is LockTier's local on-device defense engine that verifies those signatures, runs sub-millisecond RAM checks across Downloads, Firewall, MCP configs, and the AI Gateway, and stays 100% silent in Strict Offline Mode.</p>
+          <h3>Edge Thin Relay + Local RAM Engine</h3>
+          <p><strong>LockTier Guard Edge</strong> is the open relay &amp; live threat observatory that publishes cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code>).</p>
+          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, runs sub-millisecond RAM checks across Downloads, Firewall, MCP configs, Payment Guard, and the AI Gateway, renders a built-in offline Desktop Threat Graph, and stays 100% silent in Strict Offline Mode.</p>
           <div class="layer-meta">TUF / ECDSA P-256 verified · Zero telemetry by default</div>
         </div>
       </section>
 
-      <section class="section shell" id="how-threatshield-works" aria-labelledby="ts-how-title">
-        <div class="section-label">HOW THREATSHIELD WORKS WITH LOCKTIER</div>
+      <section class="section shell" id="how-guard-works" aria-labelledby="ts-how-title">
+        <div class="section-label">HOW LOCKTIER GUARD WORKS LOCALLY</div>
         <div class="section-head">
           <h2 id="ts-how-title">Local-first verification.<br><span>Zero browsing or file leaks.</span></h2>
-          <p>Conventional cloud reputation tools send every URL, file hash, or package name you touch to a vendor backend. LockTier flips that model completely: ThreatShield pulls a tiny signed index and answers almost every check locally inside RAM.</p>
+          <p>Conventional cloud reputation tools send every URL, file hash, or package name you touch to a vendor backend. LockTier flips that model completely: LockTier Guard pulls a tiny signed index and answers almost every check locally inside RAM.</p>
         </div>
 
         <div class="ent-pillars-grid">
@@ -108,7 +108,7 @@
               <span class="layer-badge">Step 02 · RAM Check</span>
             </div>
             <h3>~0.01 ms Local Lookup (99.9% Offline)</h3>
-            <p>Whenever a new file hits <code>Downloads</code>, an app opens a socket, or an AI agent installs an MCP package, <strong>ThreatShield</strong> checks the local Bloom filter in RAM. Verified clean files generate <strong>zero network queries</strong> (independently audited: 296/296 clean downloads = 0 packets).</p>
+            <p>Whenever a new file hits <code>Downloads</code>, an app opens a socket, or an AI agent installs an MCP package, <strong>LockTier Guard</strong> checks the local Bloom filter in RAM. Verified clean files generate <strong>zero network queries</strong> (independently audited: 296/296 clean downloads = 0 packets).</p>
             <div class="layer-meta">Downloads Watcher · Firewall · MCP Guard · AI Gateway</div>
           </article>
 
@@ -134,9 +134,9 @@
         <figure class="observatory-card" aria-labelledby="obs-card-title">
           <div class="observatory-card-head">
             <div>
-              <span class="map-eyebrow">LOCKTIER GUARD.OPENDKG.ORG/GRAPH</span>
+              <span class="map-eyebrow">GUARD.OPENDKG.ORG/GRAPH</span>
               <h3>Interactive 5-Cluster Threat Observatory</h3>
-              <p>Read-only public view of verified open-license indicators feeding LockTier's ThreatShield Bloom index.</p>
+              <p>Read-only public view of verified open-license indicators feeding LockTier's local Guard Bloom index.</p>
             </div>
             <a class="button button-primary" href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
           </div>
