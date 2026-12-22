@@ -1452,3 +1452,51 @@ html[data-theme="light"] .lt-brand-wordmark,
 body.theme-light .lt-brand-wordmark {
   color: #11161f;
 }
+/* Sovereign Light WCAG contrast hardening for tables, inline code, cyan/blue accents & links */
+html[data-theme="light"] .lab-table th,
+html[data-theme="light"] .lab-table thead th,
+html[data-theme="light"] .lab-table tbody th,
+html[data-theme="light"] .guide-table th {
+  color: #111827 !important;
+  border-bottom-color: rgba(15, 23, 42, 0.16) !important;
+}
+html[data-theme="light"] .lab-table td,
+html[data-theme="light"] .guide-table td {
+  color: #1f2937 !important;
+  border-bottom-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="light"] .lab-table strong,
+html[data-theme="light"] .guide-table strong {
+  color: #0f172a !important;
+}
+html[data-theme="light"] .lab-table td strong[style*="#10b981"],
+html[data-theme="light"] .lab-table td strong[style*="#34d399"] {
+  color: #047857 !important;
+}
+html[data-theme="light"] :not(pre) > code {
+  background: #eae5db !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+html[data-theme="light"] .lab-lead,
+html[data-theme="light"] .lab-context,
+html[data-theme="light"] .lab-note p,
+html[data-theme="light"] .lab-doc p,
+html[data-theme="light"] .section-head p,
+html[data-theme="light"] .lab-summary-note,
+html[data-theme="light"] .lab-summary-head span {
+  color: #27272a !important;
+}
+html[data-theme="light"] .lab-note a,
+html[data-theme="light"] .text-link,
+html[data-theme="light"] .guide-main a,
+html[data-theme="light"] .guide-toc a,
+html[data-theme="light"] .ent-badge-pill,
+html[data-theme="light"] .lab-table a {
+  color: #0369a1 !important;
+}
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .lab-summary-label,
+html[data-theme="light"] .lab-note-kicker {
+  color: #334155 !important;
+}
