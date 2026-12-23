@@ -1559,3 +1559,21 @@ html[data-theme="light"] .lab-breadcrumb a:hover {
   display: block;
   margin: 0 auto;
 }
+
+
+/* Ensure Audit nav link has no stale box/background on audit.html and matches sibling hover underline */
+.desktop-nav a.nav-pentesting[aria-current="page"],
+.mobile-nav a.nav-pentesting[aria-current="page"],
+.desktop-nav a.nav-pentesting:hover,
+.mobile-nav a.nav-pentesting:hover {
+  background: transparent;
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.desktop-nav a.nav-pentesting::after {
+  left: 0;
+  right: 0;
+  bottom: -9px;
+}
