@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111214">
-  <meta name="description" content="LockTier Security Assurance &amp; Audit Report: 30 internal adversarial red-team hardening rounds across Windows, Linux, macOS, CLI, AI Security Gateway, and Enterprise (v1.2.1).">
+  <meta name="description" content="LockTier Security Assurance &amp; Audit Report: 100 internal adversarial red-team, fuzzing &amp; Lean 4 formal verification rounds (199 remediated findings) across Windows, Linux, macOS, CLI, AI Security Gateway, and Enterprise (v1.2.2).">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
-  <meta property="og:title" content="LockTier — 30-Round Security Assurance &amp; Red-Team Report (v1.2.1)">
-  <meta property="og:description" content="30 internal adversarial red-team rounds, 1,700+ automated regression tests, Strict Offline zero-egress, fail-closed mcp-wrap schema pinning, Non-Custodial Payment &amp; x402 Guard, and ARTEX/AOF webshell defense across Community and Enterprise.">
+  <meta property="og:title" content="LockTier — 100-Round Security Assurance &amp; Formal Verification Report (v1.2.2)">
+  <meta property="og:description" content="100 internal adversarial red-team &amp; fuzzing rounds, 5 Lean 4 formal proofs, 199 remediated findings, 4,500+ automated regression tests, 0.00% developer FP corpus, and honest Capability &amp; Boundary Matrix across Community and Enterprise.">
   <meta property="og:image" content="https://opendkg.org/locktier/assets/pentesting/threat-graph-and-findings.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LockTier — 30-Round Security Assurance &amp; Red-Team Report (v1.2.1)">
-  <meta name="twitter:description" content="30 internal adversarial red-team rounds and 1,700+ automated regression tests across Windows, Linux, macOS, CLI, and AI Gateway.">
+  <meta name="twitter:title" content="LockTier — 100-Round Security Assurance &amp; Formal Verification Report (v1.2.2)">
+  <meta name="twitter:description" content="100 internal adversarial red-team rounds, 5 Lean 4 formal proofs, 199 remediated findings, and 4,500+ automated regression tests across Windows, Linux, macOS, CLI, and AI Gateway.">
   <meta name="twitter:image" content="https://opendkg.org/locktier/assets/pentesting/threat-graph-and-findings.png">
   <link rel="canonical" href="https://opendkg.org/locktier/audit.html">
   <meta property="og:url" content="https://opendkg.org/locktier/audit.html">
-  <title>LockTier — 30-Round Security Assurance &amp; Red-Team Report (v1.2.1)</title>
+  <title>LockTier — 100-Round Security Assurance &amp; Formal Verification Report (v1.2.2)</title>
   <link rel="icon" type="image/png" href="assets/locktier-silver-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/locktier-silver-180.png">
   <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
@@ -63,37 +63,37 @@
         <a class="lab-breadcrumb" href="index.html">← <span>Back to LockTier</span></a>
         <div class="lab-hero-grid">
           <div>
-            <div class="eyebrow"><span class="eyebrow-marker"></span> LOCKTIER v1.2.1 · SECURITY ASSURANCE</div>
-            <h1 id="lab-title">Security Assurance.<span>Tested in the open. Hardened across 30 red-team rounds.</span></h1>
-            <p class="lab-lead">Every release of LockTier is backed by <strong>30 internal adversarial red-team, fuzzing, encoding-evasion, false-positive, and live Enterprise hardening rounds</strong> across Windows, Linux, and macOS — with <strong>zero open Critical or High findings</strong> and <strong>1,700+ automated regression tests</strong>.</p>
+            <div class="eyebrow"><span class="eyebrow-marker"></span> LOCKTIER v1.2.2 · SECURITY ASSURANCE</div>
+            <h1 id="lab-title">Security Assurance.<span>Tested in the open. Hardened across 100 red-team &amp; formal-proof rounds.</span></h1>
+            <p class="lab-lead">Every release of LockTier is backed by <strong>100 internal adversarial red-team, fuzzing, encoding-evasion, false-positive, and Lean 4 formal verification rounds</strong> (plus ARTEX/AOF) across Windows, Linux, and macOS — with <strong>199 remediated findings (0 Critical)</strong>, <strong>5 Lean 4 formal proofs</strong>, and <strong>4,500+ automated regression tests</strong>.</p>
             <div class="lab-actions">
-              <a class="button button-primary" href="assets/pentesting/downloads/locktier-security-audit-report-2026-12.pdf" download>Download Assurance Report PDF <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></a>
+              <a class="button button-primary" href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener">Read Capability &amp; Boundary Matrix ↗</a>
               <a class="text-link" href="#domains">Verified security domains <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             </div>
-            <p class="lab-context">Updated December 22, 2026 · Community &amp; Enterprise (<code>v1.2.1</code>) · Project-led adversarial red-teaming (independent third-party audit planned)</p>
+            <p class="lab-context">Updated December 23, 2026 · Community &amp; Enterprise (<code>v1.2.2</code>) · Project-led adversarial red-teaming &amp; Lean 4 proofs (independent third-party audit planned)</p>
           </div>
           <aside class="lab-summary" aria-label="Security audit summary">
-            <div class="lab-summary-label">ASSURANCE SNAPSHOT · v1.2.1</div>
+            <div class="lab-summary-label">ASSURANCE SNAPSHOT · v1.2.2</div>
             <div class="lab-summary-head">
               <div>
-                <div class="lab-summary-number">30 / 30</div>
-                <span>red-team rounds closed · 0 open Critical/High</span>
+                <div class="lab-summary-number">100 / 100</div>
+                <span>rounds closed · 199 findings remediated · 5 Lean 4 proofs</span>
               </div>
               <img class="lab-summary-mark" src="assets/locktier-silver-shield.webp" width="640" height="702" alt="" aria-hidden="true">
             </div>
             <div class="lab-meter" aria-hidden="true"><span></span></div>
             <div class="lab-summary-foot">
-              <span>1,700+ automated tests</span>
-              <span>Win · Linux · macOS · CLI</span>
+              <span>4,500+ automated tests</span>
+              <span>0.00% FP · &lt;5 ms regex</span>
             </div>
-            <p class="lab-summary-note">Covers OS firewall &amp; DNS, Strict Offline zero-egress, installer &amp; IPC isolation, zero-Python AI agent &amp; ARTEX/AOF webshell defense, Non-Custodial Payment &amp; x402 Guard, closed fixed-point 2-way DLP, multi-vendor SSE reassembly, static AI-config &amp; rotsquatting scanning, mandatory TUF ECDSA feeds, and offline Enterprise licensing.</p>
+            <p class="lab-summary-note">Covers OS firewall &amp; DNS, Strict Offline zero-egress, embedded SHA-256 Setup manifest &amp; IPC isolation, AI agent hook self-defense &amp; ARTEX/AOF webshell defense, Non-Custodial Payment &amp; x402 Guard, 2-way SSE DLP, Lean 4 verified Secret Vault, fail-closed MCP pinning, and Enterprise fail-closed MDM policy.</p>
           </aside>
         </div>
         <div class="lab-stats" aria-label="Key audit metrics">
-          <div class="lab-stat"><strong>30 Red-Team Rounds</strong><span>All Critical &amp; High findings remediated</span></div>
-          <div class="lab-stat"><strong>1,700+ Tests</strong><span>Automated CI regression suite · 0 warnings</span></div>
-          <div class="lab-stat"><strong>378,337 Flows</strong><span>Live workstation verification · 0 leaks</span></div>
-          <div class="lab-stat"><strong>64,670 Files</strong><span>7 public MCP repos · 0.00% prod FP</span></div>
+          <div class="lab-stat"><strong>100 Rounds + ARTEX</strong><span>199 findings remediated · 0 Critical</span></div>
+          <div class="lab-stat"><strong>5 Lean 4 Proofs</strong><span>Formal verification (R56–R60) · 2 vault counterexamples fixed</span></div>
+          <div class="lab-stat"><strong>4,500+ Tests</strong><span>Community &amp; Enterprise CI · 0 warnings · 0.00% FP</span></div>
+          <div class="lab-stat"><strong>&lt;5 ms Regex</strong><span>110 patterns on 64 KB adversarial inputs · +0 handles (10k)</span></div>
         </div>
       </section>
 
@@ -109,7 +109,7 @@
       <section class="lab-section shell" id="phases" aria-labelledby="phases-title">
         <div class="section-label">VERIFICATION TIMELINE · NOV–DEC 2026</div>
         <div class="section-head">
-          <h2 id="phases-title">Eight consecutive hardening phases.<br><span>From isolated VM to adversarial v1.2.1.</span></h2>
+          <h2 id="phases-title">Ten consecutive hardening phases.<br><span>From isolated VM to 100-round &amp; Lean 4 verified v1.2.2.</span></h2>
           <p>Each round targets a real attack surface, reproduces issues on shipped binaries, locks the fix behind automated regression tests, and re-verifies before release.</p>
         </div>
         <div class="lab-chart-card">
@@ -172,6 +172,18 @@
                   <td>Embedded-only setup manifest &amp; allowlisted <code>e_sqlite3.dll</code> service copy, absolute-path OS remediation with 10s process-tree timeout, SSE split-chunk &amp; non-text Vault scrubbing, dynamic runtime Strict Offline &amp; UI mandatory TUF manifest verification, 2 MiB bounded relay reads, deep Non-Custodial Payment/<code>x402</code> hardening (read-only calldata bypass, array/alias/recipient shadowing, unknown selectors, duplicate JSON keys, cross-process ledger lock, SSE <code>402</code>, Unicode homoglyphs, zero-value eviction flood), bounded MCP stdio readers &amp; duplicate tool-name blocking, <code>.git/config [include]</code> &amp; devcontainer <code>capAdd</code> scanning, junction ancestor staging resolution, and expanded ARTEX/AOF webshell &amp; deobfuscation rules.</td>
                   <td><strong style="color:#10b981">PASSED</strong></td>
                 </tr>
+                <tr>
+                  <th scope="row">9 · Waves 1–8 Red-Team, Decepticon &amp; Lean 4 Formal Proofs (R31–R65)</th>
+                  <td>62 verified findings across 35 rounds + 5 Lean 4 (<code>code-proof</code>) formal proofs (<code>R56–R60</code>)</td>
+                  <td>Service DLL/pipe image-swap hardening (<code>R31</code>, <code>R33</code>), Runtime Shields rollback &amp; dead-rule fixes, DNS hex tunneling &amp; temp masquerade, IDE/browser extension supply-chain guard (<code>R42</code>), cross-chain decimal &amp; IDN punycode payment hardening, Lean 4 formal verification of <code>AgentPaymentGuardEngine</code>, <code>AgentSecretVault</code> (2 counterexamples found &amp; fixed in <code>R57</code>), <code>mcp-wrap</code> pinning, DLP/StrictOffline, and IPC/OS audit, Linux <code>systemd</code> / macOS <code>launchd</code> symlink-escape &amp; Keychain/<code>secret-tool</code> hardening (<code>R63</code>), and Windows Codex PowerShell injection fix (<code>R65</code>).</td>
+                  <td><strong style="color:#10b981">PASSED</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">10 · v1.2.2 Waves 9–15 Deep Fuzzing, Parity &amp; Stress Marathon (R66–R100)</th>
+                  <td>86 verified findings across 35 rounds (31 atomic commits · Dual-Edition verified)</td>
+                  <td>Fail-closed <code>EnterpriseManagedPolicy</code> (Community &amp; Enterprise overlay), Compliance Evidence Pack &amp; Approved MCP Allowlist hardening, AI agent hook self-defense (<code>settings.json</code>/<code>disableAllHooks</code>, ANSI-C/brace/8.3/ADS/multilingual/homoglyph), cross-harness policy parity, SSE per-field split-secret DLP, embedded Setup SHA-256 payload manifest &amp; PATH-free PowerShell resolution, crash-resilient SQLite/pin/policy stores, <strong>0.00% FP developer corpus (<code>R91</code>)</strong>, <strong>10k-iteration leak torture (+0 handles, <code>R92</code>)</strong>, <strong>110 regex patterns &lt;5 ms (<code>R93</code>)</strong>, headless 20-page/10-theme UI stress (<code>R94</code>), Strict Offline verification (<code>R95</code>), and honest <code>CAPABILITY_MATRIX.md</code> (<code>R98</code>).</td>
+                  <td><strong style="color:#10b981">PASSED</strong></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -230,7 +242,7 @@
           </div>
           <div class="lab-chart-source">
             <span>Public source &amp; security policy:</span>
-            <span><a href="https://github.com/OpenDKG/LockTier/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">docs/AUDIT.md ↗</a> &nbsp; / &nbsp; <a href="https://github.com/OpenDKG/LockTier/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md ↗</a> &nbsp; / &nbsp; <a href="https://github.com/OpenDKG/LockTier/releases/latest" target="_blank" rel="noopener">Latest Release ↗</a></span>
+            <span><a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener">CAPABILITY_MATRIX.md ↗</a> &nbsp; / &nbsp; <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">docs/AUDIT.md ↗</a> &nbsp; / &nbsp; <a href="https://github.com/OpenDKG/LockTier/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md ↗</a> &nbsp; / &nbsp; <a href="https://github.com/OpenDKG/LockTier/releases/latest" target="_blank" rel="noopener">Latest Release ↗</a></span>
           </div>
         </div>
       </section>
@@ -240,22 +252,22 @@
           <div class="section-label">AUDIT REPORT &amp; DOCUMENTATION</div>
           <div class="section-head">
             <h2 id="docs-title">One clean report.<br><span>Full archive if you need it.</span></h2>
-            <p>Download the concise December 2026 Executive Assurance Report covering all 30 internal red-team rounds (through <code>v1.2.1</code>), or inspect the public repository and lab archive.</p>
+            <p>Inspect the honest <code>v1.2.2</code> Capability &amp; Boundary Matrix, public 100-round assurance summary, Lean 4 formal proofs, or historical lab archive.</p>
           </div>
           <div class="lab-docs-grid">
-            <a class="lab-doc" href="assets/pentesting/downloads/locktier-security-audit-report-2026-12.pdf" download>
-              <span class="lab-doc-icon" aria-hidden="true">PDF</span>
+            <a class="lab-doc" href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener">
+              <span class="lab-doc-icon" aria-hidden="true">MX</span>
               <div>
-                <h3>LockTier Security Assurance Report (v1.2.1)</h3>
-                <p>Executive PDF summary of all 30 internal red-team rounds across Desktop, Service, CLI, Strict Offline zero-egress, AI Gateway DLP, Rehydration Boundary, <code>mcp-wrap</code>, Non-Custodial Payment &amp; <code>x402</code> Guard, ARTEX Webshell Defense, <code>LT-AI-001..008</code>, LockTier Guard TUF, and live Enterprise verification.</p>
-                <div class="lab-doc-bottom"><span>PDF · 30 Rounds · Executive</span><span>Download <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></span></div>
+                <h3>Honest Capability &amp; Boundary Matrix (v1.2.2)</h3>
+                <p>Transparent three-tier table detailing what LockTier deterministically blocks, what it warns/audits on, and what inherently requires an OS, container, or kernel sandbox.</p>
+                <div class="lab-doc-bottom"><span>GitHub · 100 Rounds · 199 Fixes</span><span>Open ↗</span></div>
               </div>
             </a>
             <a class="lab-doc" href="https://github.com/OpenDKG/LockTier/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">
               <span class="lab-doc-icon" aria-hidden="true">GH</span>
               <div>
-                <h3>Public Audit &amp; Architecture Disclosure</h3>
-                <p>Live repository security summary, threat model, and release verification links maintained alongside the open-source codebase.</p>
+                <h3>Public Audit &amp; Lean 4 Verification</h3>
+                <p>Live 100-round assurance snapshot, 5 Lean 4 formal proofs (<code>R56–R60</code>), 0.00% FP &amp; &lt;5 ms regex benchmarks, and release verification links.</p>
                 <div class="lab-doc-bottom"><span>GitHub · OpenDKG/LockTier</span><span>Open ↗</span></div>
               </div>
             </a>
@@ -280,7 +292,7 @@
           <article class="lab-method-card">
             <span>INTERNAL ADVERSARIAL TESTING</span>
             <h3>Not yet third-party certified.</h3>
-            <p>All 30 internal red-team rounds were conducted by the project team using isolated VMs, synthetic payloads, and live workstations. Independent third-party security audits are planned; full technical dossiers are available to commercial evaluators under NDA.</p>
+            <p>All 100 internal red-team, fuzzing, and Lean 4 formal verification rounds were conducted by the project team using isolated harnesses, synthetic payloads, and live workstations. Independent third-party security audits are planned; full technical dossiers are available to commercial evaluators under NDA.</p>
           </article>
           <article class="lab-method-card">
             <span>DEFENSE-IN-DEPTH ROLE</span>
