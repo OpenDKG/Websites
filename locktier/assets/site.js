@@ -87,26 +87,35 @@ if (year) year.textContent = new Date().getFullYear();
       const text = code ? code.textContent.trim() : '';
       if (!text) return;
       const span = btn.querySelector('span');
+      let copied = false;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
-        } else {
+          copied = true;
+        }
+      } catch { /* fallback below */ }
+      if (!copied) {
+        try {
           const ta = document.createElement('textarea');
           ta.value = text;
+          ta.setAttribute('readonly', '');
           ta.style.position = 'fixed';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
+          ta.focus();
           ta.select();
-          document.execCommand('copy');
+          copied = document.execCommand('copy');
           document.body.removeChild(ta);
-        }
+        } catch { /* ignore clipboard errors */ }
+      }
+      if (copied) {
         btn.classList.add('is-copied');
         if (span) span.textContent = 'Copied';
         window.setTimeout(() => {
           btn.classList.remove('is-copied');
           if (span) span.textContent = 'Copy';
         }, 1800);
-      } catch { /* ignore clipboard errors */ }
+      }
     });
   });
 })();
