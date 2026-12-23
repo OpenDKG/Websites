@@ -7,7 +7,7 @@
   <meta name="description" content="How engineering teams stop Cursor, Claude Code, Codex, and OpenCode from leaking secrets and PII using a 100% local 2-Way DLP gateway, host-pinned Secret Vault, fail-closed mcp-wrap schema pinning, and LT-AI-001..008 repo auditing — with zero EDR conflict.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LockTier">
-  <meta property="og:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local · v1.2.0)">
+  <meta property="og:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)">
   <meta property="og:description" content="Practical engineering guide: deploy a local 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed mcp-wrap schema pinning, and LT-AI-001..008 CI scanner without touching CrowdStrike, Defender, or your VPN.">
   <meta property="og:image" content="https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
   <meta name="twitter:image" content="https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg">
   <link rel="canonical" href="https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp">
   <meta property="og:url" content="https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp">
-  <title>How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (Local AI DLP Guide · v1.2.0)</title>
+  <title>How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (Local AI DLP Guide)</title>
   <link rel="icon" type="image/png" href="/locktier/assets/locktier-silver-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/locktier/assets/locktier-silver-180.png">
   <link rel="preload" href="/locktier/assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
@@ -81,7 +81,7 @@
 
     <main id="main" class="shell">
       <section class="guide-hero">
-        <div class="eyebrow"><span class="eyebrow-marker"></span> ENGINEERING GUIDE · LOCAL AI DEVSECOPS (v1.2.0)</div>
+        <div class="eyebrow"><span class="eyebrow-marker"></span> ENGINEERING GUIDE · LOCAL AI DEVSECOPS</div>
         <h1>How to Stop Cursor, Claude Code &amp; Codex from Leaking Secrets and PII (100% Local)</h1>
         <p class="guide-hero-lead">Deploy a 100% local 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed <code>mcp-wrap</code> SHA-256 schema pinning, and <code>LT-AI-001..008</code> repo/workstation scanning — without touching CrowdStrike, Defender, or your corporate VPN.</p>
         <div class="guide-meta-bar">
@@ -89,7 +89,7 @@
           <span>·</span>
           <span>6 min read</span>
           <span>·</span>
-          <span>Applies to Windows, macOS &amp; Linux (<code>locktier v1.2.0</code>)</span>
+          <span>Applies to Windows, macOS &amp; Linux (<code>locktier</code> CLI &amp; Desktop)</span>
           <span>·</span>
           <span>Zero Cloud Telemetry</span>
         </div>
@@ -201,12 +201,12 @@ locktier mcp-wrap --verify-receipts</code></pre>
           </div>
 
           <div class="guide-side-card">
-            <h3>Quick Facts (v1.2.0)</h3>
+            <h3>Quick Facts</h3>
             <div class="guide-side-facts">
               <div><strong>EDR Conflict:</strong> None (<code>--profile ai-only</code>)</div>
               <div><strong>Telemetry:</strong> 0 bytes uploaded</div>
               <div><strong>Platforms:</strong> Win x64, Linux, macOS ARM/Intel</div>
-              <div><strong>Test Suite:</strong> 1,500+ automated tests</div>
+              <div><strong>Test Suite:</strong> 1,700+ automated tests (30 red-team rounds)</div>
               <div><strong>Audit:</strong> <a href="/locktier/audit.html">29 red-team rounds →</a></div>
             </div>
           </div>
