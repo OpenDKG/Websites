@@ -35,15 +35,27 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "How to Stop MCP Tool Rug-Pulls & Shadow MCP Servers Locally",
-    "description": "Engineering guide to auditing local MCP configurations, enforcing SHA-256 schema pinning with locktier mcp-wrap, and verifying ECDSA-signed local action receipts.",
-    "datePublished": "2026-12-23",
-    "dateModified": "2026-12-23",
-    "author": { "@type": "Organization", "name": "LockTier Engineering", "url": "https://opendkg.org/locktier/" },
-    "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
-    "mainEntityOfPage": "https://opendkg.org/locktier/guides/mcp-security-schema-pinning",
-    "image": "https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg"
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "How to Stop MCP Tool Rug-Pulls & Shadow MCP Servers Locally",
+        "description": "Engineering guide to auditing local MCP configurations, enforcing SHA-256 schema pinning with locktier mcp-wrap, and verifying ECDSA-signed local action receipts.",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "LockTier Engineering", "url": "https://opendkg.org/locktier/" },
+        "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
+        "mainEntityOfPage": "https://opendkg.org/locktier/guides/mcp-security-schema-pinning",
+        "image": "https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "LockTier", "item": "https://opendkg.org/locktier/" },
+          { "@type": "ListItem", "position": 2, "name": "Engineering Guides", "item": "https://opendkg.org/locktier/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Stopping MCP Tool Rug-Pulls & Shadow MCP Servers", "item": "https://opendkg.org/locktier/guides/mcp-security-schema-pinning" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -57,7 +69,7 @@
           <a href="/locktier/#layers">12 Layers</a>
           <a href="/locktier/enterprise.html">AI DevSecOps</a>
           <a href="/locktier/web3.html">Web3 Shield</a>
-          <a href="/locktier/guides/cursor-claude-code-local-dlp" aria-current="page">Guides</a>
+          <a href="/locktier/guides/" aria-current="page">Guides</a>
           <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
         </nav>
         <div class="nav-actions">
@@ -73,13 +85,14 @@
         <a href="/locktier/#layers">12 Layers</a>
         <a href="/locktier/enterprise.html">AI DevSecOps</a>
         <a href="/locktier/web3.html">Web3 Shield</a>
-        <a href="/locktier/guides/cursor-claude-code-local-dlp" aria-current="page">Guides</a>
+        <a href="/locktier/guides/" aria-current="page">Guides</a>
         <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
       </nav>
     </header>
 
     <main id="main" class="shell">
       <section class="guide-hero">
+        <a class="guide-breadcrumb" href="/locktier/guides/">← All Engineering Guides</a>
         <div class="eyebrow"><span class="eyebrow-marker"></span> ENGINEERING GUIDE · MCP SECURITY</div>
         <h1>How to Stop MCP Tool Rug-Pulls &amp; Shadow MCP Servers Locally</h1>
         <p class="guide-hero-lead">Audit IDE and repository MCP configurations, enforce SHA-256 schema pinning on stdio MCP servers with <code>locktier mcp-wrap</code>, and verify ECDSA-signed local action receipts — with zero cloud dependency.</p>
@@ -167,17 +180,29 @@ locktier mcp-wrap --verify-receipts</code></pre>
               <div><strong>Boundaries:</strong> <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability Matrix ↗</a></div>
             </div>
           </div>
-
-          <div class="guide-side-card">
-            <h3>More Engineering Guides</h3>
-            <ul class="guide-toc">
-              <li><a href="/locktier/guides/cursor-claude-code-local-dlp">Local 2-Way PII DLP &amp; Secret Vault →</a></li>
-              <li><a href="/locktier/guides/clickfix-clipboard-os-hardening">Blocking ClickFix, Crypto-Clippers &amp; OS Hardening →</a></li>
-              <li><a href="/locktier/audit.html">100+ Round Security Assurance Report →</a></li>
-            </ul>
-          </div>
         </aside>
       </div>
+
+      <section class="guide-related" aria-label="Continue reading">
+        <div class="guide-related-head">
+          <h2>Continue Reading</h2>
+          <a class="guide-related-all" href="/locktier/guides/">All guides →</a>
+        </div>
+        <div class="guide-related-grid">
+          <a class="guide-related-card" href="/locktier/guides/cursor-claude-code-local-dlp">
+            <div class="guide-card-badges"><span class="guide-cat-pill">AI Agent DLP</span></div>
+            <h3>Local 2-Way PII DLP &amp; Host-Pinned Secret Vault</h3>
+            <p>Keep real API keys out of <code>.env</code>, scrub secrets in both directions on <code>127.0.0.1</code>, and audit repos against <code>LT-AI-001..008</code>.</p>
+            <div class="guide-card-footer"><span>6 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+          <a class="guide-related-card" href="/locktier/guides/clickfix-clipboard-os-hardening">
+            <div class="guide-card-badges"><span class="guide-cat-pill cat-device">Device &amp; OS Hardening</span></div>
+            <h3>Blocking Fake-CAPTCHA (ClickFix), Crypto-Clippers &amp; OS Hardening</h3>
+            <p>Defend Windows, macOS, and Linux workstations against Win+R clipboard lures, wallet swaps, and weak OS defaults with safe rollback.</p>
+            <div class="guide-card-footer"><span>4 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">AI DevSecOps</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
