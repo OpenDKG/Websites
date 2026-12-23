@@ -39,7 +39,7 @@
     "headline": "How to Stop Cursor & Claude Code from Leaking Secrets and PII (100% Local)",
     "description": "Engineering guide to protecting developer workstations running Cursor, Claude Code, Codex, and OpenCode using a local 2-Way PII DLP gateway, Rehydration Boundary, fail-closed mcp-wrap schema pinning, host-pinned Secret Vault, and LT-AI-001..008 scanner.",
     "datePublished": "2026-12-21",
-    "dateModified": "2026-12-21",
+    "dateModified": "2026-12-23",
     "author": { "@type": "Organization", "name": "LockTier Engineering", "url": "https://opendkg.org/locktier/" },
     "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
     "mainEntityOfPage": "https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp",
@@ -85,7 +85,7 @@
         <h1>How to Stop Cursor, Claude Code &amp; Codex from Leaking Secrets and PII (100% Local)</h1>
         <p class="guide-hero-lead">Deploy a 100% local 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed <code>mcp-wrap</code> SHA-256 schema pinning, and <code>LT-AI-001..008</code> repo/workstation scanning — without touching CrowdStrike, Defender, or your corporate VPN.</p>
         <div class="guide-meta-bar">
-          <span>Updated December 21, 2026</span>
+          <span>Updated December 23, 2026</span>
           <span>·</span>
           <span>6 min read</span>
           <span>·</span>
@@ -99,7 +99,7 @@
         <article class="guide-main">
           <p>Engineering teams using <strong>Cursor</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>OpenCode</strong> ship dramatically faster — but they also introduce a silent compliance and supply-chain gap. A single pasted <code>.env</code> file, customer IBAN, payment card, or poisoned MCP tool description can violate an NDA, leak credentials, or trigger RCE in one turn.</p>
 
-          <p>Most cloud AI DLP vendors solve this by routing all of your source code through <em>their</em> third-party cloud proxy. For European software studios, fintech teams, Web3 builders, and security-conscious startups, handing source code to another SaaS middleman is a non-starter. Equally, SecOps teams refuse to install tools that fight with <strong>CrowdStrike</strong>, <strong>Microsoft Defender</strong>, or corporate VPNs.</p>
+          <p>Most cloud AI DLP vendors solve this by routing all of your source code through <em>their</em> third-party cloud proxy. For regulated software studios, fintech teams, Web3 builders, and security-conscious startups, handing source code to another SaaS middleman is a non-starter. Equally, SecOps teams refuse to install tools that fight with <strong>CrowdStrike</strong>, <strong>Microsoft Defender</strong>, or corporate VPNs.</p>
 
           <h2 id="step-1">1. Deploy the Standalone AI-Only Profile (Zero EDR Conflict)</h2>
           <p>LockTier ships a dedicated <code>--profile ai-only</code> CLI setup that leaves your OS firewall, DNS, and corporate VPN completely untouched. Every binary is verified against <code>SHA256SUMS.txt</code> and GitHub SLSA Build Provenance.</p>
@@ -206,14 +206,17 @@ locktier mcp-wrap --verify-receipts</code></pre>
               <div><strong>EDR Conflict:</strong> None (<code>--profile ai-only</code>)</div>
               <div><strong>Telemetry:</strong> 0 bytes uploaded</div>
               <div><strong>Platforms:</strong> Win x64, Linux, macOS ARM/Intel</div>
-              <div><strong>Test Suite:</strong> 1,700+ automated tests (30 red-team rounds)</div>
-              <div><strong>Audit:</strong> <a href="/locktier/audit.html">29 red-team rounds →</a></div>
+              <div><strong>Test Suite:</strong> 4,500+ automated tests (0.00% dev FP)</div>
+              <div><strong>Audit:</strong> <a href="/locktier/audit.html">100+ rounds &amp; 5 Lean 4 proofs →</a></div>
+              <div><strong>Boundaries:</strong> <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability Matrix ↗</a></div>
             </div>
           </div>
 
           <div class="guide-side-card">
-            <h3>Related Pages</h3>
+            <h3>More Engineering Guides</h3>
             <ul class="guide-toc">
+              <li><a href="/locktier/guides/mcp-security-schema-pinning">Stopping MCP Tool Rug-Pulls &amp; Shadow MCP →</a></li>
+              <li><a href="/locktier/guides/clickfix-clipboard-os-hardening">Blocking ClickFix, Crypto-Clippers &amp; OS Hardening →</a></li>
               <li><a href="/locktier/enterprise.html">AI DevSecOps Plans ($12/dev/mo) →</a></li>
               <li><a href="/locktier/web3.html">Web3 &amp; Crypto Shield ($2,900/yr) →</a></li>
               <li><a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CLI_AND_GATEWAY.md" target="_blank" rel="noopener noreferrer">Full CLI &amp; Gateway Docs (GitHub) →</a></li>
