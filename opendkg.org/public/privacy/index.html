@@ -49,7 +49,7 @@
 
     <section class="section">
       <div class="shell prose">
-        <p><strong>Effective date:</strong> 2026-12-12</p>
+        <p><strong>Effective date:</strong> 2026-12-24</p>
 
         <h2>1. Scope and controller</h2>
         <p>This Privacy Policy applies to the public website <strong>opendkg.org</strong> and every project site served under it — <strong>/locktier/</strong>, <strong>/desktop/</strong>, <strong>/graph/</strong> and <strong>/veritytrail/</strong> — and to the <strong>LockTier</strong> desktop application (Windows, Linux, and macOS), published by the independent OpenDKG open-source initiative (<a href="mailto:contact@opendkg.org">contact@opendkg.org</a>). Sections 5–7 describe the data flows of the <strong>OpenDKG Desktop</strong>, <strong>DKG Graph Local</strong> and <strong>VerityTrail</strong> applications, which are in development and not yet publicly released.</p>
@@ -67,20 +67,23 @@
         <h2>3. LockTier desktop application</h2>
         <ul>
           <li><strong>No telemetry or accounts:</strong> LockTier does not include usage telemetry, analytics, crash-reporting pipelines, ads, or account registration. OpenDKG does not operate a central server that receives your browsing history, firewall rules, prompts, or file contents.</li>
-          <li><strong>Local storage:</strong> Network flow history (<code>locktier.db</code>), agent hook evidence metadata (<code>agent-evidence.jsonl</code>), firewall baselines, and local settings remain on your machine. You can inspect, clear, or uninstall them at any time.</li>
+          <li><strong>Local storage:</strong> Network flow history (<code>locktier.db</code>), agent hook evidence metadata (<code>agent-evidence.jsonl</code>), firewall baselines, signed local ONNX neural model bundles, and local settings remain on your machine. You can inspect, clear, or uninstall them at any time.</li>
+          <li><strong>Local Neural Behavioral AI (Layer 13):</strong> The bundled <code>locktier-neurald</code> sidecar runs strictly on loopback (<code>127.0.0.1</code>) on your CPU. Process sequences, files, and prompts never leave your device.</li>
         </ul>
 
         <h2>4. Optional and user-controlled network features in LockTier</h2>
         <p>When core local monitoring runs, LockTier makes no outbound telemetry connections. Network connections occur only for the features below according to your settings and installation choice:</p>
         <ul>
-          <li><strong>Blackbox &amp; OriginTrail DKG threat sharing (consented / toggleable):</strong> During Complete installation or First-Run setup, or via the toggles on the Agent Protection page and Blackbox Configure dialog, you may choose whether to enable Blackbox automatic community threat sharing or submit manual verified IOC reports. Shared reports contain sanitized/redacted threat sightings and indicators only; local custom rules, secrets, and private prompts are excluded by design. Public CC0 DKG replicas may retain published sightings even after retraction. Turning automatic sharing off keeps all local agent blocking functional without publishing sightings.</li>
+          <li><strong>LockTier Guard signed intelligence &amp; Neural model updates (<code>guard.opendkg.org</code>):</strong> When Strict Offline Mode is not active, LockTier downloads the TUF ECDSA P-256 signed Bloom filter (<code>~368 KB</code>, 307,800+ open-license indicators), 17 signed Runtime Shields, and (when <em>AutoSyncModel</em> is enabled) signed Layer 13 LockTier Neural ONNX model bundles over HTTPS with zero device IDs. Strict Offline Mode (<code>LOCKTIER_OFFLINE=1</code> or Enterprise MDM <code>forceStrictOffline</code>) silences all outbound relay and model-sync requests.</li>
+          <li><strong>Opt-in Neural Pattern Sharing &amp; Community Threat Sharing (strictly off by default):</strong> Neither community threat sharing nor Layer 13 Neural Pattern Sharing is enabled by default. If you explicitly opt in to Neural Pattern Sharing, LockTier emits only fixed, schema-validated enums (attack family, confidence bucket, OS class, model version) to <code>guard.opendkg.org/v1/neural/observations</code> — strictly zero file names, file paths, command lines, usernames, or IP addresses.</li>
+          <li><strong>Optional Blackbox &amp; OriginTrail DKG integrations (never installed by default):</strong> Neither Umanitek Blackbox nor OriginTrail DKG is installed automatically in any profile (<code>Full</code>, <code>Partial</code>, <code>Slim</code>, <code>Custom</code>, or <code>Enterprise</code>). They are downloaded and started only if you explicitly choose to install them later from <em>Integrations</em>.</li>
           <li><strong>Update checks:</strong> When enabled (on by default; can be turned off under <em>Settings → Updates</em>), LockTier queries GitHub Releases (<code>api.github.com/repos/OpenDKG/LockTier/releases/latest</code>) at startup, every 6 hours, or when you click <em>Check for updates now</em>. No installation ID, hardware identifier, or credentials are sent; GitHub receives standard HTTP request metadata and the product version User-Agent header.</li>
-          <li><strong>Privacy Shield DNS (opt-in / Complete install):</strong> When enabled, non-blocked DNS queries are forwarded to the upstream resolver you select (such as Cloudflare DNS-over-HTTPS at <code>1.1.1.1</code> or a custom resolver), and configured public blocklists are downloaded when refreshed.</li>
+          <li><strong>Privacy Shield DNS (Full, Partial &amp; Slim installs; optional in Custom):</strong> When enabled, non-blocked DNS queries are forwarded over encrypted DNS-over-HTTPS to your selected upstreams (default Cloudflare <code>1.1.1.1</code> and Quad9 <code>9.9.9.9</code>), automatically deferring to active VPN tunnels, and configured public blocklists refresh every 24 hours.</li>
           <li><strong>Opt-in external integrations (off by default):</strong>
             <ul>
-              <li><em>VirusTotal (VT Check):</em> Sends only the SHA-256 hash of a selected file when you manually request a lookup, using the API key you provide; files are never uploaded.</li>
+              <li><em>VirusTotal (VT Check &amp; Safe Local Drag-and-Drop):</em> Computes SHA-256 strictly locally (rejecting UNC/device/reparse paths) and sends only the SHA-256 hash using the API key you provide; files are never uploaded.</li>
               <li><em>Community feed:</em> Fetches indicators only from the HTTPS feed URL you enable.</li>
-              <li><em>AI Analyst:</em> Uses local Ollama on your machine by default. If you configure an external LLM provider, only the prompt and redacted network snapshot you explicitly submit are sent to that provider.</li>
+              <li><em>AI Analyst:</em> Off by default. Uses local CLI/Ollama when configured, or sends only the prompt and redacted network snapshot you explicitly submit to an external provider you choose.</li>
             </ul>
           </li>
         </ul>

@@ -1,6 +1,6 @@
 # LockTier Website
 
-The standalone, local-first **LockTier** project website, maintained in [OpenDKG](https://github.com/OpenDKG). LockTier focuses on protecting AI agents and the operating system around them, with optional Umanitek Agent Blackbox and OriginTrail DKG integration.
+The standalone, local-first **LockTier** project website (13 protection layers, local ONNX Neural Behavioral AI, AI DevSecOps, Web3 Shield, LockTier Guard Observatory, Engineering Guides, and Security Audit), maintained in [OpenDKG](https://github.com/OpenDKG). LockTier protects Windows, macOS, and Linux endpoints and AI coding agents, with optional Umanitek Agent Blackbox and OriginTrail DKG integration.
 
 ## Site architecture
 
@@ -8,7 +8,7 @@ The standalone, local-first **LockTier** project website, maintained in [OpenDKG
 - Self-hosted Manrope and Space Grotesk fonts (`assets/fonts/`), included with their SIL OFL licenses.
 - Titanium LockTier shield, horizontal wordmark, and site icons. The hero uses an authentic LockTier Glass Dark dashboard screenshot.
 - The community section uses the titanium OpenDKG logo from the [organization profile assets](https://github.com/OpenDKG/.github/tree/main/assets).
-- Main page: `index.html`; base theme: `assets/site.css`; graphite and titanium theme: `assets/titanium.css`; navigation: `assets/site.js`.
+- Main pages: `index.html` (13-layer switcher), `enterprise.html` (AI DevSecOps & Enterprise), `web3.html` (Web3 Shield), `guard.html` (LockTier Guard & 8-cluster Observatory), `audit.html` (Security Assurance & Formal Proofs), `guides/` (4 Engineering Guides incl. `neural-behavioral-ai-onnx.html`). Base theme: `assets/site.css`; Sovereign Dark/Light themes: `assets/sovereign-theme.css`; navigation & 13-layer switcher: `assets/site.js`.
 - The intelligence section adds subtle layered-vector artwork, and the OpenDKG section adds a low-contrast wave, using original project logos (no extra JavaScript or tracking).
 - Approved silver/graphite shield and wordmark are served as optimized transparent WebP assets (`assets/locktier-silver-*`); dedicated PNG sizes cover favicons and touch icons. The approved design was exported with genuine alpha, including the A aperture and letter counters. Shared finishing adjustments live in `assets/refinements.css`.
 - `assets/silver-home.css` extends the pentesting chart palette (`#c5cbd3`, `#aeb6c1`, `#747d89`) to the product page, including fine section rules, graph fills, cards and icon treatments. The intelligence-loop infographic uses the supplied original OriginTrail, Umanitek and Blackbox artwork in `assets/brands/`, rather than approximate brand glyphs.

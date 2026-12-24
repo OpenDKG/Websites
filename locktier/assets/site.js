@@ -120,7 +120,7 @@ if (year) year.textContent = new Date().getFullYear();
   });
 })();
 
-/* Sovereign 12-Layer Compact Tab Switcher */
+/* Sovereign 13-Layer Compact Tab Switcher */
 (function initLayerTabs() {
   const tabs = document.querySelectorAll('.layers-tab[data-layer-group]');
   const cards = document.querySelectorAll('#layers-grid .layer-card[data-group]');

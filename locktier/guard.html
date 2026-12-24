@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0b0e">
-  <meta name="description" content="LockTier Guard — How LockTier syncs a ~368 KB ECDSA-signed Bloom filter (307k+ IOCs) and 17 signed Runtime Shields for ~0.01 ms zero-telemetry local threat defense, plus the live LockTier Guard Observatory.">
+  <meta name="description" content="LockTier Guard — How LockTier syncs a ~368 KB ECDSA-signed Bloom filter (307k+ IOCs), 17 signed Runtime Shields, and signed Layer 13 LockTier Neural ONNX models for zero-telemetry local defense, plus the live 8-Cluster LockTier Guard Observatory.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
   <meta property="og:title" content="LockTier Guard — Zero-Telemetry Edge Threat Intelligence">
@@ -40,7 +40,7 @@
       <div class="shell nav-bar">
         <a class="logo-link" href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a>
         <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/locktier/#layers">12 Layers</a>
+          <a href="/locktier/#layers">13 Layers</a>
           <a href="/locktier/enterprise.html">AI DevSecOps</a>
           <a href="/locktier/web3.html">Web3 Shield</a>
           <a href="/locktier/guides/">Guides</a>
@@ -56,7 +56,7 @@
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
       <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
-        <a href="/locktier/#layers">12 Layers</a><a href="/locktier/enterprise.html">AI DevSecOps</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a href="/locktier/#layers">13 Layers</a><a href="/locktier/enterprise.html">AI DevSecOps</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
       </nav>
     </header>
 
@@ -65,7 +65,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-marker"></span> LOCKTIER GUARD · COLLECTIVE DEFENSE v2</div>
           <h1 id="tb-hero-title">LockTier Guard at the edge.<br><em>Sub-millisecond checks inside your RAM.</em></h1>
-          <p class="hero-intro"><strong>LockTier Guard</strong> (<code>guard.opendkg.org</code>) compiles 8 open-license threat feeds, live 0-Day CVEs, TRACaBot anti-scam indicators, open Blackbox rulesets (<code>/v1/blackbox/ruleset</code>), and <strong>17 ECDSA P-256 signed Runtime Shields</strong> into a single compact <code>~368 KB</code> Bloom filter. Inside <strong>LockTier</strong>, the local Guard engine verifies the signature and evaluates 99.9% of files, domains, packages, and prompts in <code>~0.01 ms</code> locally — with zero per-lookup cloud queries and zero device tracking.</p>
+          <p class="hero-intro"><strong>LockTier Guard</strong> (<code>guard.opendkg.org</code>) compiles 8 open-license threat feeds, live 0-Day CVEs, TRACaBot anti-scam indicators, open Blackbox rulesets (<code>/v1/blackbox/ruleset</code>), <strong>17 ECDSA P-256 signed Runtime Shields</strong>, and signed <strong>Layer 13 LockTier Neural ONNX model bundles</strong> (<code>/v1/neural/*</code>) alongside a compact <code>~368 KB</code> Bloom filter. Inside <strong>LockTier</strong>, the local engine verifies every signature and evaluates 99.9% of files, domains, packages, and prompts in <code>~0.01 ms</code> locally — with zero per-lookup cloud queries and zero device tracking.</p>
           <div class="hero-actions">
             <a href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer" class="button button-primary">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             <a href="#how-guard-works" class="text-link">How LockTier Guard works locally <span aria-hidden="true">→</span></a>
@@ -78,8 +78,8 @@
             <span class="layer-badge">Architecture</span>
           </div>
           <h3>Edge Thin Relay + Local RAM Engine</h3>
-          <p><strong>LockTier Guard Edge</strong> is the open relay &amp; live threat observatory that publishes cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code>).</p>
-          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, runs sub-millisecond RAM checks across Downloads, Firewall, MCP configs, Payment Guard, and the AI Gateway, renders a built-in offline Desktop Threat Graph, and stays 100% silent in Strict Offline Mode.</p>
+          <p><strong>LockTier Guard Edge</strong> is the open relay &amp; live 8-cluster threat observatory that publishes cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code> + signed <code>/v1/neural/*</code> ONNX bundles).</p>
+          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, runs sub-millisecond RAM checks across Downloads, Firewall, MCP configs, Payment Guard, the AI Gateway, and Layer 13 Neural AI, renders a built-in offline Desktop Threat Graph, and stays 100% silent in Strict Offline Mode.</p>
           <div class="layer-meta">TUF / ECDSA P-256 verified · Zero telemetry by default</div>
         </div>
       </section>
@@ -97,8 +97,8 @@
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <span class="layer-badge">Step 01 · Sync</span>
             </div>
-            <h3>Signed ~368 KB Snapshot Sync</h3>
-            <p>LockTier periodically downloads the compact SHA-256 &amp; ECDSA P-256 signed Bloom filter (<code>307,800+</code> open-license malware, phishing, crypto-scam, npm/PyPI, and AI IOCs) plus <strong>17 signed Runtime Shields</strong> from <code>guard.opendkg.org</code> — sending zero node IDs or tool fingerprints.</p>
+            <h3>Signed ~368 KB Snapshot &amp; Neural Model Sync</h3>
+            <p>LockTier periodically downloads the compact SHA-256 &amp; ECDSA P-256 signed Bloom filter (<code>307,800+</code> open-license malware, phishing, crypto-scam, npm/PyPI, and AI IOCs), <strong>17 signed Runtime Shields</strong>, and optional signed <strong>Layer 13 Neural ONNX bundles</strong> (<code>AutoSyncModel</code>) from <code>guard.opendkg.org</code> — sending zero node IDs or tool fingerprints.</p>
             <div class="layer-meta">Pinned ECDSA P-256 key · Tampered bundles rejected fail-closed</div>
           </article>
 
@@ -117,38 +117,42 @@
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
               <span class="layer-badge">Step 03 · Choice</span>
             </div>
-            <h3>Opt-In Sightings &amp; Strict Offline Mode</h3>
-            <p>Community threat sharing is <strong>off by default</strong>. Only if you explicitly enable sharing does LockTier emit stripped, non-PII indicator hashes (requiring 3-node quorum before promotion). Setting <code>LOCKTIER_OFFLINE=1</code> silences every outbound request completely.</p>
+            <h3>Opt-In Sightings, Neural Sharing &amp; Strict Offline</h3>
+            <p>Both Community threat sharing and <strong>Layer 13 Neural Pattern Sharing</strong> are <strong>off by default</strong>. Only if you explicitly opt in does LockTier emit stripped, zero-PII indicator hashes or fixed attack-family enums (zero file paths, command lines, usernames, or IPs). Setting <code>LOCKTIER_OFFLINE=1</code> or MDM <code>forceStrictOffline</code> silences every outbound request completely.</p>
             <div class="layer-meta">Zero auto-uploads · /v1/observations/withdraw supported</div>
           </article>
         </div>
       </section>
 
       <section class="section shell" id="observatory" aria-labelledby="obs-card-title">
-        <div class="section-label">LIVE 5-CLUSTER THREAT GRAPH</div>
+        <div class="section-label">LIVE 8-CLUSTER THREAT GRAPH · INCL. LOCKTIER NEURAL AI</div>
         <div class="section-head">
-          <h2 id="obs-card-title">LockTier Guard Observatory.<br><span>Inspect the live graph in your browser.</span></h2>
-          <p>Explore the live multi-cluster intelligence graph combining LockTier Guard Core (307k+ IOCs), Active 0-Day &amp; CVEs (CISA KEV + OSV), Live Community Detections, Connected Ecosystem sources, and TRACaBot Anti-Scam feeds.</p>
+          <h2 id="obs-card-title">LockTier Guard Observatory.<br><span>Inspect all 8 live clusters in your browser.</span></h2>
+          <p>Explore the live multi-cluster intelligence graph combining LockTier Guard Core (307k+ IOCs), Active 0-Day &amp; CVEs (CISA KEV + OSV), Live Community Detections, Connected Ecosystem sources, TRACaBot Anti-Scam, and the new <strong>8th Cluster: LockTier Neural AI</strong> (7 behavioral attack-family satellites, 100% zero-PII).</p>
         </div>
 
         <figure class="observatory-card" aria-labelledby="obs-card-title">
           <div class="observatory-card-head">
             <div>
               <span class="map-eyebrow">GUARD.OPENDKG.ORG/GRAPH</span>
-              <h3>Interactive 5-Cluster Threat Observatory</h3>
-              <p>Read-only public view of verified open-license indicators feeding LockTier's local Guard Bloom index.</p>
+              <h3>Interactive 8-Cluster Threat Observatory</h3>
+              <p>Read-only public view of verified open-license indicators and zero-PII Neural behavioral families feeding LockTier's local shields.</p>
             </div>
-            <a class="button button-primary" href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="button button-primary" href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a class="button" href="https://guard.opendkg.org/?focus=neural" target="_blank" rel="noopener noreferrer">Focus Neural Cluster →</a>
+            </div>
           </div>
           <a class="observatory-img-link" href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer" title="Open interactive LockTier Guard Observatory">
-            <img src="assets/threatbridge-observatory-graph.png" width="1600" height="780" alt="Live LockTier Guard Observatory 5-cluster threat graph showing LockTier Guard Core, Active 0-Day CVEs, Live Detections, Connected Ecosystem &amp; Devices, and TRACaBot Anti-Scam" loading="eager">
+            <img src="assets/threatbridge-observatory-graph.png" width="1600" height="780" alt="Live LockTier Guard Observatory multi-cluster threat graph showing LockTier Guard Core, Active 0-Day CVEs, Live Detections, Connected Ecosystem, TRACaBot Anti-Scam, and LockTier Neural AI" loading="eager">
           </a>
           <figcaption class="observatory-legend">
             <span><i class="obs-dot" style="background:#bfa582"></i>Center: LockTier Guard Core (307k+ IOCs)</span>
-            <span><i class="obs-dot" style="background:#9c4a52"></i>Top: Active 0-Day &amp; CVEs (CISA KEV + OSV)</span>
-            <span><i class="obs-dot" style="background:#868279"></i>Left: Live Community Detections</span>
-            <span><i class="obs-dot" style="background:#b8b4aa"></i>Right: Ecosystem &amp; 8 Open Sources</span>
-            <span><i class="obs-dot" style="background:#1f7a56"></i>Bottom: TRACaBot Anti-Scam</span>
+            <span><i class="obs-dot" style="background:#9c4a52"></i>Active 0-Day &amp; CVEs (CISA KEV + OSV)</span>
+            <span><i class="obs-dot" style="background:#868279"></i>Live Community Detections</span>
+            <span><i class="obs-dot" style="background:#b8b4aa"></i>Ecosystem &amp; Open Sources</span>
+            <span><i class="obs-dot" style="background:#1f7a56"></i>TRACaBot Anti-Scam</span>
+            <span><i class="obs-dot" style="background:#38bdf8"></i>8th Cluster: LockTier Neural AI (7 Behavioral Families)</span>
           </figcaption>
         </figure>
 
@@ -158,7 +162,7 @@
       </section>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Shared knowledge by choice.</p></div><div class="footer-links"><a href="/locktier/#layers">12 Layers</a><a href="/locktier/#gateway">CLI &amp; Gateway</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Enterprise</a><a href="/locktier/audit.html">Audit</a><a href="https://opendkg.org/privacy/">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Open-source project.</span><span>Independent project · Third-party integrations are optional and do not imply endorsement.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Shared knowledge by choice.</p></div><div class="footer-links"><a href="/locktier/#layers">13 Layers</a><a href="/locktier/#gateway">CLI &amp; Gateway</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Enterprise</a><a href="/locktier/audit.html">Audit</a><a href="https://opendkg.org/privacy/">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Open-source project.</span><span>Independent project · Third-party integrations are optional and do not imply endorsement.</span></div></footer>
   </div>
 
   <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
