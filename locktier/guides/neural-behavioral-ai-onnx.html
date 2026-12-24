@@ -94,8 +94,8 @@
       <section class="guide-hero">
         <a class="guide-breadcrumb" href="/locktier/guides/">← All Engineering Guides</a>
         <div class="eyebrow"><span class="eyebrow-marker"></span> ARCHITECTURE GUIDE · LAYER 13 (LOCKTIER NEURAL AI)</div>
-        <h1>Layer 13: 100% Local ONNX Behavioral AI, ECDSA Model Signing &amp; OCSF SIEM</h1>
-        <p class="guide-hero-lead">How LockTier runs behavioral sequence scoring locally on your CPU via the open-source Rust sidecar <code>locktier-neurald</code> (~1.7 ms latency, ~59 MB RAM), verifies ECDSA P-256 signed ONNX bundles fail-closed, and keeps zero-PII sharing strictly opt-in.</p>
+        <h1>Layer 13: Hybrid Local ONNX Behavioral AI, Zero-PII Edge Judge &amp; OCSF SIEM</h1>
+        <p class="guide-hero-lead">How LockTier resolves 99.9% of behavioral scoring locally on your CPU via the open-source Rust sidecar <code>locktier-neurald</code> (~1.7 ms latency, ~59 MB RAM), verifies ECDSA P-256 signed bundles fail-closed, and optionally verifies ~0.1% suspicious sequences via stateless zero-PII numeric embeddings on <code>guard.opendkg.org/v1/neural/judge</code>.</p>
         <div class="guide-meta-bar">
           <span>Published December 24, 2026</span>
           <span>·</span>
@@ -103,7 +103,7 @@
           <span>·</span>
           <span>Windows, macOS &amp; Linux (Full, Partial, Slim &amp; Enterprise)</span>
           <span>·</span>
-          <span>Zero Cloud Uploads</span>
+          <span>Zero Telemetry · Zero-PII Edge</span>
         </div>
       </section>
 
@@ -138,8 +138,10 @@ locktier total-scan --json</code></pre>
 
           <p>Automatic updates can be toggled anytime via the <strong>Auto-sync signed models</strong> checkbox on the Neural Dashboard, and are completely silenced when <code>LOCKTIER_OFFLINE=1</code> or Enterprise MDM <code>forceStrictOffline</code> is active.</p>
 
-          <h2 id="step-3">3. Transparent Open-Core Licensing &amp; Zero-PII Observatory Sharing</h2>
-          <p>LockTier follows a clear <strong>Open-Core</strong> model: the entire client, Desktop UI, CLI, <code>locktier-neurald</code> Rust sidecar, and verification code are open source under <strong>GPL-3.0-or-later</strong> in <code>OpenDKG/LockTier</code>. Pre-trained signed ONNX weights distributed via <code>guard.opendkg.org/v1/neural/*</code> are free for personal non-commercial use under <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/NEURAL_MODEL_LICENSE.md" target="_blank" rel="noopener noreferrer">NEURAL_MODEL_LICENSE.md ↗</a>, while commercial redistribution and enterprise governance require a commercial license.</p>
+          <h2 id="step-3">3. Hybrid 2-Stage Edge Judge, Open-Core Licensing &amp; Zero-PII Sharing</h2>
+          <p>Just like LockTier Guard's local Bloom filter + <code>/v1/check</code> design, Layer 13 uses a transparent <strong>Hybrid 2-Stage Bridge</strong>: <strong>99.9% of events stay 100% local</strong> inside the air-gapped <code>127.0.0.1</code> sidecar. Only ~0.1% suspicious sequences optionally escalate an <strong>irreversible quantized 128-dim numeric embedding vector + timing deltas</strong> (<code>&lt;= 8 KiB</code>; zero text, zero file paths, zero usernames, zero device IDs, zero server storage) to the stateless Edge Neural Judge at <code>POST https://guard.opendkg.org/v1/neural/judge</code> (~2 ms RAM evaluation; Enterprise <code>islic1.</code> keys receive priority limits). You can disable Edge verification in 1 click on the Neural Dashboard, and it is automatically silenced in Strict Offline Mode.</p>
+
+          <p>LockTier follows a clear <strong>Open-Core</strong> model: the entire client, Desktop UI, CLI, <code>locktier-neurald</code> Rust sidecar, and verification code are open source under <strong>GPL-3.0-or-later</strong> in <code>OpenDKG/LockTier</code>. Pre-trained signed ONNX weights distributed via <code>guard.opendkg.org/v1/neural/*</code> are free for personal non-commercial use under <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/NEURAL_MODEL_LICENSE.md" target="_blank" rel="noopener noreferrer">NEURAL_MODEL_LICENSE.md ↗</a>, while commercial redistribution, private Edge Judge weights, and enterprise governance require a commercial license.</p>
 
           <p><strong>Neural Pattern Sharing is OFF by default.</strong> If you explicitly enable sharing on the Neural Dashboard, LockTier transmits only strict allowlisted fixed enums (attack family, confidence bucket, OS class, and model version) — zero file names, zero paths, zero command lines, zero usernames, and zero IP addresses — to the <strong>8th LockTier Guard Observatory cluster</strong> (<a href="https://guard.opendkg.org/?focus=neural" target="_blank" rel="noopener noreferrer">guard.opendkg.org/?focus=neural ↗</a>).</p>
 

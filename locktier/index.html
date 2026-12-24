@@ -328,9 +328,9 @@
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
               <span class="layer-badge badge-new">Layer 13 · LockTier Neural Behavioral AI</span>
             </div>
-            <h3>100% Local ONNX Behavioral Sidecar (<code>locktier-neurald</code>)</h3>
-            <p>Lightweight Rust ONNX Runtime sidecar scoring live behavioral event sequences across 7 attack families right on your CPU (~1.7 ms latency, ~59 MB RAM, zero cloud uploads). Receives ECDSA P-256 signed model bundles via <code>guard.opendkg.org/v1/neural/*</code>, offers user-confirmed Safe Quarantine and direct click-to-finding critical alerts, feeds the 8th Observatory cluster strictly on opt-in zero-PII enums, and supports Enterprise MDM <code>forceNeuralGuardOn</code> + OCSF v1.1 SIEM. <a href="/locktier/guides/neural-behavioral-ai-onnx">Read architecture guide →</a></p>
-            <div class="layer-meta">locktier neural · ECDSA signed ONNX · Zero cloud uploads · Open-Core</div>
+            <h3>Hybrid Local ONNX + Zero-PII Edge Behavioral AI (<code>locktier-neurald</code>)</h3>
+            <p>Lightweight Rust ONNX Runtime sidecar resolves <strong>99.9% of behavioral scoring locally on your CPU</strong> (~1.7 ms latency, ~59 MB RAM). Only ~0.1% suspicious sequences optionally verify via irreversible 128-dim numeric embeddings (zero text, zero paths, zero PII, zero server storage) on the stateless Edge Neural Judge (<code>guard.opendkg.org/v1/neural/judge</code>; 1-click toggle &amp; silenced in Strict Offline). Includes ECDSA P-256 signed bundles, user-confirmed Safe Quarantine, direct click-to-finding critical alerts, 8th Observatory cluster opt-in sharing, and Enterprise MDM + OCSF v1.1 SIEM. <a href="/locktier/guides/neural-behavioral-ai-onnx">Read architecture guide →</a></p>
+            <div class="layer-meta">99.9% local CPU · Zero-PII Edge Judge · ECDSA signed · Open-Core</div>
           </article>
         </div>
         <div class="layers-strip-note">

@@ -78,8 +78,8 @@
             <span class="layer-badge">Architecture</span>
           </div>
           <h3>Edge Thin Relay + Local RAM Engine</h3>
-          <p><strong>LockTier Guard Edge</strong> is the open relay &amp; live 8-cluster threat observatory that publishes cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code> + signed <code>/v1/neural/*</code> ONNX bundles).</p>
-          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, runs sub-millisecond RAM checks across Downloads, Firewall, MCP configs, Payment Guard, the AI Gateway, and Layer 13 Neural AI, renders a built-in offline Desktop Threat Graph, and stays 100% silent in Strict Offline Mode.</p>
+          <p><strong>LockTier Guard Edge</strong> is the open relay, stateless <strong>Edge Neural Judge</strong> (<code>POST /v1/neural/judge</code>, evaluating irreversible numeric embeddings in RAM with zero storage), and live 8-cluster threat observatory publishing cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code> + signed <code>/v1/neural/*</code> ONNX bundles).</p>
+          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, resolves 99.9% of Bloom &amp; Layer 13 Neural checks locally in RAM/CPU, escalates only ~0.1% suspicious hits with zero PII, renders a built-in offline Desktop Threat Graph, and stays 100% silent in Strict Offline Mode.</p>
           <div class="layer-meta">TUF / ECDSA P-256 verified · Zero telemetry by default</div>
         </div>
       </section>
