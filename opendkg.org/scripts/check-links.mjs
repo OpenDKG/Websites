@@ -5,8 +5,8 @@ import { pathToFileURL } from "node:url";
 
 
 function stripHash(url) {
-  const i = url.indexOf("#");
-  return i === -1 ? url : url.slice(0, i);
+  const noHash = url.includes("#") ? url.slice(0, url.indexOf("#")) : url;
+  return noHash.includes("?") ? noHash.slice(0, noHash.indexOf("?")) : noHash;
 }
 
 function getHash(url) {
@@ -37,7 +37,11 @@ export function collectIds(html) {
 // Project sites keep their own markup conventions (scripts, inline styles, no
 // skip link), so only those umbrella conventions are skipped for them; links,
 // anchors, metadata and the sitemap are checked everywhere.
-const projectTrees = new Set(["ironshroud", "desktop", "graph", "veritytrail", "sidekick", "wiki", "verifier"]);
+const projectTrees = new Set([
+  "ironshroud", "locktier", "desktop", "graph", "veritytrail", "sidekick",
+  "wiki", "verifier", "dkgswarm", "membridge", "n8n", "mcp-guard", "recant",
+]);
+const isRedirectStub = (html) => /<meta[^>]*http-equiv="refresh"/i.test(html);
 const inProjectTree = (rel = "") => projectTrees.has(rel.split(/[\\/]/)[0]);
 
 async function walkHtml(dir, root = dir) {
@@ -81,7 +85,16 @@ export async function resolveTarget(root, fromFile, rawUrl) {
       const info = await stat(file);
       if (info.isDirectory()) file = path.join(file, "index.html");
     } catch {
-      // Missing files are handled by the caller.
+      // Support Cloudflare Pages clean/extensionless HTML routes (e.g. /locktier/guides/foo -> foo.html).
+      if (!path.extname(file)) {
+        try {
+          const htmlFile = `${file}.html`;
+          const htmlInfo = await stat(htmlFile);
+          if (htmlInfo.isFile()) file = htmlFile;
+        } catch {
+          // Missing files are handled by the caller.
+        }
+      }
     }
   }
   return { file, hash };
@@ -151,29 +164,36 @@ export async function checkSite(root = "public", { external = false } = {}) {
   const externalLinks = new Set();
   let checked = 0;
 
+  const redirectPages = new Set();
+
   for (const file of pages) {
     const rel = path.relative(root, file) || "index.html";
     const html = await readFile(file, "utf8");
-    for (const err of pageBasics(html, rel)) errors.push(`${rel}: ${err}`);
+    const redirectStub = isRedirectStub(html);
+    if (redirectStub) {
+      redirectPages.add(file);
+    } else {
+      for (const err of pageBasics(html, rel)) errors.push(`${rel}: ${err}`);
 
-    const title = html.match(/<title>([^<]*)<\/title>/i)?.[1];
-    if (title) {
-      if (titles.has(title)) errors.push(`${rel}: duplicate title also in ${titles.get(title)}`);
-      titles.set(title, rel);
-    }
-    const description = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/i)?.[1];
-    if (description) {
-      if (descriptions.has(description)) {
-        errors.push(`${rel}: duplicate meta description also in ${descriptions.get(description)}`);
+      const title = html.match(/<title>([^<]*)<\/title>/i)?.[1];
+      if (title) {
+        if (titles.has(title)) errors.push(`${rel}: duplicate title also in ${titles.get(title)}`);
+        titles.set(title, rel);
       }
-      descriptions.set(description, rel);
-    }
-    const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
-    if (canonical) {
-      if (canonicals.has(canonical)) {
-        errors.push(`${rel}: duplicate canonical also in ${canonicals.get(canonical)}`);
+      const description = html.match(/<meta[^>]*name="description"[^>]*content="([^"]+)"/i)?.[1];
+      if (description) {
+        if (descriptions.has(description)) {
+          errors.push(`${rel}: duplicate meta description also in ${descriptions.get(description)}`);
+        }
+        descriptions.set(description, rel);
       }
-      canonicals.set(canonical, rel);
+      const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];
+      if (canonical) {
+        if (canonicals.has(canonical)) {
+          errors.push(`${rel}: duplicate canonical also in ${canonicals.get(canonical)}`);
+        }
+        canonicals.set(canonical, rel);
+      }
     }
 
     for (const link of extractLinks(html)) {
@@ -216,7 +236,7 @@ export async function checkSite(root = "public", { external = false } = {}) {
     const sitemap = await readFile(sitemapPath, "utf8");
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const expected = pages
-      .filter((file) => path.basename(file) !== "404.html")
+      .filter((file) => path.basename(file) !== "404.html" && !redirectPages.has(file))
       .map((file) => {
         const rel = path.relative(root, file).replace(/\\/g, "/");
         if (rel === "index.html") return "https://opendkg.org/";
