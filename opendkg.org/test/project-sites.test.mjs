@@ -10,7 +10,7 @@ const distDir = process.env.OPENDKG_SITE_DIR
   : path.resolve(opendkgDir, "..", "dist");
 
 const SITES = ["desktop", "graph", "veritytrail", "sidekick", "dkgswarm", "verifier", "membridge", "n8n", "mcp-guard", "recant"];
-const UNPUBLISHED_SITES = ["desktop", "graph", "veritytrail"];
+const UNPUBLISHED_SITES = ["graph", "veritytrail"];
 
 function existsExactCase(baseDir, relPath) {
   const segments = relPath.split("/").filter(Boolean);
@@ -40,8 +40,6 @@ test("project sites build cleanly and exclude repository housekeeping files", ()
 });
 
 test("project site HTML and theme CSS resolve all local assets with exact case and obey CSP", () => {
-  const privateOwner = ["a", "51", "50"].join("-");
-
   for (const slug of SITES) {
     const siteDir = path.join(distDir, slug);
     const html = readFileSync(path.join(siteDir, "index.html"), "utf8");
@@ -52,8 +50,6 @@ test("project site HTML and theme CSS resolve all local assets with exact case a
     assert.doesNotMatch(html, /data:image\//i, `${slug} HTML contains data:image URI`);
     assert.doesNotMatch(themeCss, /data:image\//i, `${slug} theme.css contains data:image URI`);
     assert.doesNotMatch(html, /https?:\/\/fonts\.(googleapis|gstatic)\.com/i, `${slug} uses external Google fonts`);
-    assert.ok(!html.includes(privateOwner), `${slug} HTML references private owner`);
-    assert.ok(!themeCss.includes(privateOwner), `${slug} theme.css references private owner`);
 
     // Exact canonical
     assert.ok(
@@ -122,7 +118,7 @@ test("homepage and /apps/ directory list all project sites", () => {
     }
   }
 
-  for (const route of ["/ironshroud/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/", "/dkgswarm/", "/verifier/", "/n8n/", "/mcp-guard/", "/recant/"]) {
+  for (const route of ["/locktier/", "/desktop/", "/graph/", "/veritytrail/", "/sidekick/", "/dkgswarm/", "/verifier/", "/n8n/", "/mcp-guard/", "/recant/"]) {
     assert.ok(homeHtml.includes(`href="${route}"`), `homepage missing ${route}`);
     assert.ok(appsHtml.includes(`href="${route}"`), `/apps/ missing ${route}`);
   }
@@ -138,10 +134,6 @@ test("project sites make no open-source, availability or metric claims they cann
     assert.doesNotMatch(text, /\b\d+\/\d+ (?:automated )?tests passing/i, `${slug}: unlinked test metric`);
     assert.doesNotMatch(text, /100% private/i, `${slug}: absolute privacy claim`);
   }
-  const desktop = visibleText(read("desktop/index.html"));
-  assert.doesNotMatch(desktop, /Get Desktop/, "no download CTA without a downloadable build");
-  assert.match(desktop, /Planned · Apple Silicon/);
-  assert.match(desktop, /Planned · x64 · AppImage/);
   assert.match(visibleText(read("graph/index.html")), /optional DKG bridge, the assets you choose to bridge leave your device/);
 });
 

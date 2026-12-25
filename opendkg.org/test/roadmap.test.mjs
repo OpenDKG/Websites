@@ -14,10 +14,9 @@ const UMBRELLA_PAGES = [
   "index.html",
   "404.html",
   "apps/index.html",
-  "donate/index.html",
+  "support/index.html",
   "transparency/index.html",
   "privacy/index.html",
-  "DKGSwarm/index.html",
   "blackbox/index.html",
   "tracabot/index.html",
 ];
@@ -50,12 +49,12 @@ test("homepage has a roadmap preview section that uses external CSS only", () =>
   assert.ok(!/\sstyle="/i.test(html), "index.html contains an inline style attribute");
 });
 
-test("roadmap lists IronShroud and Windows-ready tools in Now and cross-platform packaging in Next", () => {
+test("roadmap lists LockTier and Windows-ready tools in Now and cross-platform packaging in Next", () => {
   const html = read("index.html");
   const now = html.match(/<article class="phase phase-now"[\s\S]*?<\/article>/);
   assert.ok(now, "missing Now phase card");
-  assert.ok(now[0].includes('href="/ironshroud/"'), "Now phase missing IronShroud");
-  assert.ok(now[0].includes('href="/mcp-guard/"'), "Now phase missing IronShroud MCP Guard");
+  assert.ok(now[0].includes('href="/locktier/"'), "Now phase missing LockTier");
+  assert.ok(now[0].includes('href="/mcp-guard/"'), "Now phase missing LockTier MCP Guard");
   assert.ok(now[0].includes('href="/graph/"'), "Now phase missing DKG Graph Local");
   const next = html.match(/<article class="phase phase-next"[\s\S]*?<\/article>/);
   assert.ok(next, "missing Next phase card");

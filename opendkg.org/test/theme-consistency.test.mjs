@@ -14,10 +14,9 @@ const UMBRELLA_PAGES = [
   "404.html",
   "apps/index.html",
   "services/index.html",
-  "donate/index.html",
+  "support/index.html",
   "transparency/index.html",
   "privacy/index.html",
-  "DKGSwarm/index.html",
   "blackbox/index.html",
   "tracabot/index.html",
 ];
@@ -37,7 +36,6 @@ test("all non-vendored umbrella pages share the Graphite & Titanium dark theme a
     "services/index.html",
     "transparency/index.html",
     "privacy/index.html",
-    "DKGSwarm/index.html",
     "blackbox/index.html",
     "tracabot/index.html",
   ]) {

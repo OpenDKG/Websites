@@ -17,7 +17,7 @@ const PRIMARY_NAV_HREFS = [
   "/services/",
   "/#open-source",
   "/#roadmap",
-  "/donate/",
+  "/support/",
   "https://github.com/OpenDKG",
 ];
 
@@ -44,8 +44,8 @@ test("mobile CSS keeps all primary nav links visible and wraps cleanly", () => {
   );
 });
 
-test("primary nav keeps all 7 links and active aria-current across /, /apps/, /services/, /donate/, and 404", () => {
-  for (const rel of ["index.html", "apps/index.html", "services/index.html", "donate/index.html", "404.html"]) {
+test("primary nav keeps all 7 links and active aria-current across /, /apps/, /services/, /support/, and 404", () => {
+  for (const rel of ["index.html", "apps/index.html", "services/index.html", "support/index.html", "404.html"]) {
     const html = read(rel);
     const navMatch = html.match(/<nav class="nav" aria-label="Primary">([\s\S]*?)<\/nav>/);
     assert.ok(navMatch, `${rel} missing primary nav`);
@@ -55,5 +55,5 @@ test("primary nav keeps all 7 links and active aria-current across /, /apps/, /s
 
   assert.match(read("apps/index.html"), /<a href="\/apps\/" aria-current="page">/);
   assert.match(read("services/index.html"), /<a href="\/services\/" aria-current="page">/);
-  assert.match(read("donate/index.html"), /<a class="nav-donate" href="\/donate\/" aria-current="page">/);
+  assert.match(read("support/index.html"), /<a class="nav-donate" href="\/support\/" aria-current="page">/);
 });
