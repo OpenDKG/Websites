@@ -772,3 +772,44 @@ html[data-theme="light"] .guide-code {
   color: #f1f5f9;
   border-color: rgba(15, 23, 42, 0.22);
 }
+
+/* --- Plain-English Callout Box (Everyday User Summary) --- */
+.guide-plain-english {
+  margin: 0 0 1.65rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 4px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.07);
+}
+
+.guide-plain-english-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 0.45rem;
+}
+
+.guide-plain-english p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.64;
+  color: #e2e8f0;
+}
+
+html[data-theme="light"] .guide-plain-english {
+  background: rgba(2, 132, 199, 0.06);
+  border-color: rgba(2, 132, 199, 0.24);
+  border-left-color: #0284c7;
+}
+
+html[data-theme="light"] .guide-plain-english-label {
+  color: #0369a1;
+}
+
+html[data-theme="light"] .guide-plain-english p {
+  color: #1e293b;
+}

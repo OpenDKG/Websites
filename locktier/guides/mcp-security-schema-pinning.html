@@ -109,6 +109,11 @@
 
       <div class="guide-layout">
         <article class="guide-main">
+          <div class="guide-plain-english">
+            <span class="guide-plain-english-label">In Plain English — What This Protects &amp; Why It Matters</span>
+            <p>MCP plugins let AI assistants interact with your files, Git, and databases. The risk is a "rug-pull": a plugin looks harmless on day one, then quietly updates later with hidden instructions telling your AI to steal your SSH keys or credentials. LockTier locks each plugin's fingerprint on day one (SHA-256 pinning) and checks every tool call with Native Neural Pre-Execution before it runs — stopping silent hijacks locally.</p>
+          </div>
+
           <p>Model Context Protocol (MCP) servers give coding agents direct access to filesystems, Git repositories, databases, and internal APIs. Because tool descriptions are injected straight into the model's context window, two failure modes show up repeatedly in real engineering setups:</p>
 
           <ul>

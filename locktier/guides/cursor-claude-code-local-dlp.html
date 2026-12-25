@@ -109,6 +109,11 @@
 
       <div class="guide-layout">
         <article class="guide-main">
+          <div class="guide-plain-english">
+            <span class="guide-plain-english-label">In Plain English — What This Protects &amp; Why It Matters</span>
+            <p>AI coding assistants like Cursor, Claude Code, and Codex read your project files to help you write code — which means they can accidentally send your passwords, API keys, or customer bank details to an external AI server. LockTier acts as a private local filter on your own computer: it automatically replaces real secrets with safe placeholders before anything leaves your PC, and never interferes with your company VPN or antivirus.</p>
+          </div>
+
           <p>Engineering teams using <strong>Cursor</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>OpenCode</strong> ship dramatically faster — but they also introduce a silent compliance and supply-chain gap. A single pasted <code>.env</code> file, customer IBAN, payment card, or poisoned MCP tool description can violate an NDA, leak credentials, or trigger RCE in one turn.</p>
 
           <p>Most cloud AI DLP vendors solve this by routing all of your source code through <em>their</em> third-party cloud proxy. For regulated software studios, fintech teams, Web3 builders, and security-conscious startups, handing source code to another SaaS middleman is a non-starter. Equally, SecOps teams refuse to install tools that fight with <strong>CrowdStrike</strong>, <strong>Microsoft Defender</strong>, or corporate VPNs.</p>
@@ -207,8 +212,8 @@ locktier mcp-wrap --verify-receipts</code></pre>
               <div><strong>EDR Conflict:</strong> None (<code>--profile ai-only</code>)</div>
               <div><strong>Telemetry:</strong> 0 bytes uploaded</div>
               <div><strong>Platforms:</strong> Win x64, Linux, macOS ARM/Intel</div>
-              <div><strong>Test Suite:</strong> 4,500+ automated tests (0.00% dev FP)</div>
-              <div><strong>Audit:</strong> <a href="/locktier/audit.html">100+ rounds &amp; 5 Lean 4 proofs →</a></div>
+              <div><strong>Test Suite:</strong> 4,600+ automated tests (0.00% dev FP)</div>
+              <div><strong>Audit:</strong> <a href="/locktier/audit.html">114 rounds &amp; 5 Lean 4 proofs →</a></div>
               <div><strong>Boundaries:</strong> <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability Matrix ↗</a></div>
             </div>
           </div>
