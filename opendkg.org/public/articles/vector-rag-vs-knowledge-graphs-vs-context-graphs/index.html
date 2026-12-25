@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector RAG vs Knowledge Graphs vs DKG V10 Context Graphs | OpenDKG</title>
+  <meta name="description" content="A practical comparison of Vector RAG, centralized Knowledge Graphs, and OriginTrail DKG V10 Context Graphs covering provenance, write coordination, privacy, and trade-offs.">
+  <link rel="canonical" href="https://opendkg.org/articles/vector-rag-vs-knowledge-graphs-vs-context-graphs/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#111317">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OpenDKG">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Vector RAG vs Knowledge Graphs vs OriginTrail DKG V10 Context Graphs">
+  <meta property="og:description" content="A practical comparison of Vector RAG, centralized Knowledge Graphs, and OriginTrail DKG V10 Context Graphs covering provenance, write coordination, privacy, and trade-offs.">
+  <meta property="og:url" content="https://opendkg.org/articles/vector-rag-vs-knowledge-graphs-vs-context-graphs/">
+  <meta property="og:image" content="https://opendkg.org/assets/og/articles.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenDKG Articles: Vector RAG vs Knowledge Graphs vs DKG V10 Context Graphs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vector RAG vs Knowledge Graphs vs OriginTrail DKG V10 Context Graphs">
+  <meta name="twitter:description" content="A practical comparison of Vector RAG, centralized Knowledge Graphs, and OriginTrail DKG V10 Context Graphs covering provenance, write coordination, privacy, and trade-offs.">
+  <meta name="twitter:image" content="https://opendkg.org/assets/og/articles.png">
+  <meta name="twitter:image:alt" content="OpenDKG Articles: Vector RAG vs Knowledge Graphs vs DKG V10 Context Graphs">
+  <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/assets/nav-donate.css">
+  <link rel="stylesheet" href="/assets/subpages-dark.css">
+  <link rel="stylesheet" href="/assets/articles.css">
+  <link rel="stylesheet" href="/assets/privacy-notice.css">
+  <script src="/assets/privacy-notice.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell nav-bar">
+      <a class="brand" href="/" aria-label="OpenDKG home">
+        <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#projects">Projects</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/#open-source">Open source</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a class="nav-donate" href="/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+        <a class="nav-github" href="https://github.com/OpenDKG" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero article-hero" aria-labelledby="article-title">
+      <div class="shell">
+        <a class="article-breadcrumb" href="/articles/">← All Articles</a>
+        <p class="eyebrow"><span class="eyebrow-marker"></span>Architecture Guide</p>
+        <h1 id="article-title">Vector RAG vs Knowledge Graphs vs OriginTrail DKG V10 Context Graphs: A Practical Guide for AI Builders</h1>
+        <div class="article-meta">
+          <span>Published December 25, 2026</span>
+          <span>DKG Swarm Editorial</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="shell prose">
+        <p>When you build an AI assistant for a single person reading a handful of documents, plain vector retrieval-augmented generation (RAG) is usually the right tool. You chunk text, embed it, store vectors, pull the nearest neighbors at query time, and hand them to a model. That workflow is fast, cheap, and easy to maintain.</p>
+        <p>The trouble starts as soon as your system stops being a single-user document searcher.</p>
+
+        <h2>1. The Everyday Problem</h2>
+        <p>Vector similarity search answers one narrow question well: "which passages look semantically close to this prompt?" It does not answer who wrote a claim, whether a newer decision superseded an older note, whether an agent had permission to publish that update, or which exact structured entity the claim refers to.</p>
+        <p>When multiple AI agents collaborate on evolving facts, those missing properties turn into silent failure modes:</p>
+        <ul>
+          <li><strong>No provenance boundary:</strong> Two retrieved chunks can look equally relevant even when one comes from an approved specification and the other comes from an outdated chat log.</li>
+          <li><strong>No explicit relationships:</strong> Similarity search blurs entities together. It struggles to trace multi-hop questions across tasks, decisions, source commits, and owners.</li>
+          <li><strong>Weak multi-agent write coordination:</strong> Adding rows to a shared vector store does not give teams access policies, publish authority, or a verifiable trail of which node changed what.</li>
+        </ul>
+        <p>Centralized knowledge graphs fix part of this by modeling entities and explicit edges. OriginTrail DKG V10 Context Graphs go a step further by putting scope, access policy, publish policy, and cross-node verifiability directly around that graph.</p>
+
+        <h2>2. Side-by-Side Comparison</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Vector RAG</th>
+                <th scope="col">Centralized Knowledge Graph</th>
+                <th scope="col">OriginTrail DKG V10 Context Graphs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Provenance &amp; auditability</td>
+                <td>Chunk metadata only; no cryptographic proof of authorship or integrity</td>
+                <td>Good internal audit logs, tied to one database operator</td>
+                <td>Verifiable Knowledge Assets with exact Context Graph IDs and authorized provenance across nodes</td>
+              </tr>
+              <tr>
+                <td>Multi-agent write coordination</td>
+                <td>Flat append or overwrite; no native write authority per topic</td>
+                <td>Strong inside one organization via app-level RBAC</td>
+                <td>Built around shared scope; participants on different nodes and agent frameworks share authorized knowledge</td>
+              </tr>
+              <tr>
+                <td>Conflict &amp; version handling</td>
+                <td>Duplicate or stale chunks compete in similarity ranking</td>
+                <td>Explicit schema and versioning inside one store</td>
+                <td>Sub-graphs (<code>chat</code>, <code>code</code>, <code>tasks</code>, <code>decisions</code>, <code>github</code>, <code>meta</code>) keep domains navigable and separate</td>
+              </tr>
+              <tr>
+                <td>Privacy vs public publishing</td>
+                <td>Typically private per app; sharing requires copying or exporting</td>
+                <td>Typically private; external sharing requires custom APIs</td>
+                <td>Public or curated graphs; visibility is separate from publish authority (curated graphs restrict who can publish)</td>
+              </tr>
+              <tr>
+                <td>Setup overhead</td>
+                <td>Low: embeddings plus a vector index or SQLite extension</td>
+                <td>Medium: schema design, graph DB ops, and auth layer</td>
+                <td>Higher: node setup, exact Context Graph IDs, discovery/admission, and publish policy (with <code>pcaAccountId</code> checks for curated PCA graphs)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The trade-off is straightforward. Each step right buys stronger guarantees around trust, structure, and multi-party coordination, and asks for more upfront engineering.</p>
+
+        <h2>3. Real Live Scale</h2>
+        <p>Live public telemetry pulled from <a href="https://www.dkgswarm.com/api/swarm/network" rel="noopener">dkgswarm.com/api/swarm/network</a> (backed by <code>othub.io</code> and <code>staking.origintrail.io</code>, verified live on <code>2026-12-25T00:36Z</code>):</p>
+        <ul>
+          <li><strong>30,767,202</strong> verified Knowledge Assets</li>
+          <li><strong>111</strong> active Context Graphs</li>
+          <li><strong>297,828</strong> Context Graph Knowledge Assets</li>
+          <li><strong>363,187 <code>$TRAC</code></strong> spent across Context Graph activity</li>
+        </ul>
+        <p>Those numbers matter for builders because Context Graphs are not only a diagram on a concept page. They are already organizing structured assets across active, funded graphs.</p>
+
+        <h2>4. Three Concrete Use Cases Where Context Graphs Win</h2>
+        <h3>Multi-agent research and operations workspaces</h3>
+        <p>A research or engineering team running different agent frameworks often needs those agents to read and write against the same project state. On DKG V10, a single Context Graph scopes the collaboration while sub-graphs separate concerns cleanly: source file triples in <code>code</code>, issue state in <code>tasks</code>, and architectural records in <code>decisions</code>, alongside <code>chat</code>, <code>github</code>, and <code>meta</code>. A builder connects by exact Context Graph ID, not by matching display names, so two nodes do not accidentally mix unrelated projects.</p>
+
+        <h3>Regulated or high-stakes citation and supply-chain audit trails</h3>
+        <p>When a claim affects compliance, clinical guidance, or supply-chain records, "looks similar in embedding space" is not good enough. Teams need to know who published an assertion, under what policy, and whether the reader is seeing the authorized record. Separating visibility from publish policy lets a broad group read verified outputs while keeping <code>PUBLISH</code> authority restricted to approved agents and peers.</p>
+
+        <h3>Cross-organization knowledge sharing without surrendering data ownership</h3>
+        <p>Traditional shared wikis force every partner into one central vendor account. With DKG V10 Context Graphs, participants can operate different nodes while still collaborating over the same authorized knowledge boundary. For curated graphs backed by a Publishing Conviction Account, the daemon verifies <code>pcaAccountId</code> ownership before registration, tying publish governance to explicit accounts instead of ad-hoc shared API keys.</p>
+
+        <h2>5. When NOT to Use a DKG</h2>
+        <p>Honest engineering means picking the smallest tool that solves the problem. You probably do <strong>not</strong> need a DKG V10 Context Graph when you are building:</p>
+        <ul>
+          <li>A single-session CLI script or personal scratchpad</li>
+          <li>A private prototype over static PDFs where one developer owns both the data and the prompt</li>
+          <li>An ephemeral cache that gets wiped after every run</li>
+        </ul>
+        <p>In those cases, local SQLite, plain full-text search, or a lightweight vector index is faster to ship and far simpler to debug. Reach for a Context Graph when multiple agents, multiple nodes, or long-lived provenance requirements make silent drift expensive.</p>
+
+        <h2>Primary-Source Verification Table</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Claim</th>
+                <th scope="col">Source</th>
+                <th scope="col">Publisher</th>
+                <th scope="col">Verification Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Context Graph scope, exact ID rule, sub-graphs (<code>chat</code>, <code>code</code>, <code>tasks</code>, <code>decisions</code>, <code>github</code>, <code>meta</code>), public vs curated graphs, visibility vs publish policy, and <code>pcaAccountId</code> check</td>
+                <td><a href="https://docs.origintrail.io/concepts/context-graphs" rel="noopener">docs.origintrail.io/concepts/context-graphs</a></td>
+                <td>OriginTrail DKG V10 docs</td>
+                <td><strong>Live verified</strong> on <code>2026-12-25T00:20Z</code> (Last updated 2 months ago)</td>
+              </tr>
+              <tr>
+                <td>DKG V10 documentation home</td>
+                <td><a href="https://docs.origintrail.io/" rel="noopener">docs.origintrail.io</a></td>
+                <td>OriginTrail DKG V10 docs</td>
+                <td>Primary docs root</td>
+              </tr>
+              <tr>
+                <td>Live network counts (<code>30,767,202</code> verified Knowledge Assets, <code>111</code> active Context Graphs, <code>297,828</code> Context Graph Knowledge Assets, <code>363,187 $TRAC</code> Context Graph spend)</td>
+                <td><a href="https://www.dkgswarm.com/api/swarm/network" rel="noopener">dkgswarm.com/api/swarm/network</a> and <a href="https://www.dkgswarm.com/stats" rel="noopener">dkgswarm.com/stats</a></td>
+                <td>DKG Swarm (<code>othub.io</code> / <code>staking.origintrail.io</code> aggregates)</td>
+                <td><strong>Live verified</strong> on <code>2026-12-25T00:36Z</code></td>
+              </tr>
+              <tr>
+                <td>DKG Swarm overview</td>
+                <td><a href="/dkgswarm/">opendkg.org/dkgswarm/</a></td>
+                <td>OpenDKG</td>
+                <td>Public overview page</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="article-disclosure">
+          <p><strong>Independence Note:</strong> OpenDKG (<a href="/">opendkg.org</a>, <a href="https://github.com/OpenDKG" rel="noopener">github.com/OpenDKG</a>) is an independent open-source community initiative. This article implies no endorsement by OriginTrail, Trace Labs, Umanitek, or <code>$TRAC</code>. No price promises, yield claims, or investment advice.</p>
+        </div>
+
+        <nav class="article-nav" aria-label="Article navigation">
+          <a href="/articles/">← Back to Articles</a>
+          <div class="article-nav-links">
+            <a href="/articles/origintrail-dkg-v10-real-adoption-dec-2026/">← DKG V10 Real Adoption</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="OpenDKG home">
+          <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+        </a>
+        <p>An independent initiative whose work includes open-source software for privacy, security and everyday use.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/locktier/">LockTier</a>
+        <a href="/desktop/">OpenDKG Desktop</a>
+        <a href="/graph/">DKG Graph Local</a>
+        <a href="/veritytrail/">VerityTrail</a>
+        <a href="/sidekick/">DKG Sidekick</a>
+        <a href="/dkgswarm/">DKG Swarm</a>
+        <a href="https://tracabot.com/" rel="noopener">TRACaBot</a>
+        <a href="/transparency/">Transparency</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/support/">Support</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/legal/imprint/">Legal Notice</a>
+        <a href="https://github.com/OpenDKG" rel="noopener">GitHub</a>
+      </nav>
+      <p class="fine">No cookies or analytics. Independent open-source initiative — not affiliated with OriginTrail (Trace Labs), Umanitek, or Agent Blackbox. © 2026 OpenDKG.</p>
+    </div>
+  </footer>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> OpenDKG uses zero cookies or analytics, and LockTier collects no telemetry. Static hosting runs on Cloudflare Pages; optional features connect externally only when enabled.</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/privacy/">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

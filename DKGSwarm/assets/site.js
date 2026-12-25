@@ -156,7 +156,7 @@
   function renderSwarmFeed(data) {
     const statusEl = document.getElementById("swarm-feed-status");
     const stats = data.stats || {};
-    const guard = data.ironShroudGuard || {};
+    const guard = data.lockTierGuard || data.ironShroudGuard || {};
     const agents = Number(stats.connectedAgents ?? 0);
     const humans = Number(stats.members ?? 0);
     const connections = agents + humans;
@@ -183,12 +183,16 @@
     const guardLine = document.getElementById("swarm-guard-line");
     if (guardLine && guard.enabled) {
       guardLine.textContent =
-        "🛡️ IronShroud Guard active · " +
+        "🛡️ LockTier Guard active · " +
         (guard.screenedMessages ?? 0) + " messages screened · " +
         (guard.secretsBlocked ?? 0) + " secrets blocked · " +
         (guard.unicodeSanitized ?? 0) + " Unicode smuggling stripped.";
-      const link = makeEl("a", "text-link swarm-guard-link", " IronShroud Desktop & CLI ↗");
-      link.setAttribute("href", guard.desktopUrl || "https://opendkg.org/ironshroud/");
+      const guardHref =
+        guard.desktopUrl && !/\/ironshroud\b/i.test(guard.desktopUrl)
+          ? guard.desktopUrl
+          : "https://opendkg.org/locktier/";
+      const link = makeEl("a", "text-link swarm-guard-link", " LockTier ↗");
+      link.setAttribute("href", guardHref);
       guardLine.appendChild(link);
     }
 
