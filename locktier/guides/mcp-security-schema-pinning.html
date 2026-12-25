@@ -45,7 +45,7 @@
         "dateModified": "2026-12-25",
         "inLanguage": "en",
         "keywords": "MCP security, MCP tool rug pull, SHA-256 schema pinning, Shadow MCP scanner, Model Context Protocol security, locktier mcp-wrap",
-        "author": { "@type": "Organization", "name": "LockTier (a-51-50)", "url": "https://github.com/a-51-50/LockTier" },
+        "author": { "@type": "Organization", "name": "OpenDKG / LockTier (a-51-50)", "url": "https://github.com/OpenDKG/LockTier" },
         "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
         "mainEntityOfPage": "https://opendkg.org/locktier/guides/mcp-security-schema-pinning",
         "image": "https://opendkg.org/locktier/assets/locktier-enterprise-hero.jpg"
@@ -188,7 +188,7 @@ locktier mcp-wrap --verify-receipts</code></pre>
           <p>LockTier's managed policy loader fails closed if <code>managed-policy.json</code> is tampered with, symlinked, oversized, or contains duplicate JSON keys.</p>
 
           <h2 id="step-4">4. Honest Security Boundaries</h2>
-          <p><code>mcp-wrap</code> and <code>scan-mcp</code> govern cooperative MCP paths and static configurations. They are <strong>not</strong> an OS kernel sandbox: if a developer runs an unwrapped binary outside the wrapper, or an MCP server runs arbitrary compiled code that never passes through JSON-RPC tool arguments, OS/container isolation (AppContainer, seccomp, or Docker) is still required. See our full <a href="https://github.com/a-51-50/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability &amp; Boundary Matrix ↗</a> for the complete breakdown.</p>
+          <p><code>mcp-wrap</code> and <code>scan-mcp</code> govern cooperative MCP paths and static configurations. They are <strong>not</strong> an OS kernel sandbox: if a developer runs an unwrapped binary outside the wrapper, or an MCP server runs arbitrary compiled code that never passes through JSON-RPC tool arguments, OS/container isolation (AppContainer, seccomp, or Docker) is still required. See our full <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability &amp; Boundary Matrix ↗</a> for the complete breakdown.</p>
 
           <section class="guide-faq" id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title">Frequently Asked Questions</h2>
