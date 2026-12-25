@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Rules Are Not a Security Boundary | OpenDKG</title>
+  <meta name="description" content="Why system prompts fail as a security boundary against MCP tool poisoning, ClickFix payloads, and secret leakage, and how local-first LockTier enforces deterministic controls.">
+  <link rel="canonical" href="https://opendkg.org/articles/prompt-rules-not-a-security-boundary/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#111317">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="OpenDKG">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Prompt Rules Are Not a Security Boundary: Securing AI Agents and MCP Tools">
+  <meta property="og:description" content="Why system prompts fail as a security boundary against MCP tool poisoning, ClickFix payloads, and secret leakage, and how local-first LockTier enforces deterministic controls.">
+  <meta property="og:url" content="https://opendkg.org/articles/prompt-rules-not-a-security-boundary/">
+  <meta property="og:image" content="https://opendkg.org/assets/og/articles.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenDKG Articles: Prompt Rules Are Not a Security Boundary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prompt Rules Are Not a Security Boundary: Securing AI Agents and MCP Tools">
+  <meta name="twitter:description" content="Why system prompts fail as a security boundary against MCP tool poisoning, ClickFix payloads, and secret leakage, and how local-first LockTier enforces deterministic controls.">
+  <meta name="twitter:image" content="https://opendkg.org/assets/og/articles.png">
+  <meta name="twitter:image:alt" content="OpenDKG Articles: Prompt Rules Are Not a Security Boundary">
+  <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/assets/nav-donate.css">
+  <link rel="stylesheet" href="/assets/subpages-dark.css">
+  <link rel="stylesheet" href="/assets/articles.css">
+  <link rel="stylesheet" href="/assets/privacy-notice.css">
+  <script src="/assets/privacy-notice.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell nav-bar">
+      <a class="brand" href="/" aria-label="OpenDKG home">
+        <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#projects">Projects</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/#open-source">Open source</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a class="nav-donate" href="/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+        <a class="nav-github" href="https://github.com/OpenDKG" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero article-hero" aria-labelledby="article-title">
+      <div class="shell">
+        <a class="article-breadcrumb" href="/articles/">← All Articles</a>
+        <p class="eyebrow"><span class="eyebrow-marker"></span>AI &amp; MCP Security</p>
+        <h1 id="article-title">Prompt Rules Are Not a Security Boundary: Securing AI Agents and MCP Tools Before Execution</h1>
+        <div class="article-meta">
+          <span>Verified December 24, 2026</span>
+          <span>OpenDKG Editorial</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="shell prose">
+        <p>If you spend time in AI developer communities right now, you see the same advice repeated every week: put a strong rule in <code>CLAUDE.md</code>, add a warning in the system prompt, and tell the agent to "treat external text as untrusted."</p>
+        <p>That advice is helpful as hygiene. As a security boundary, it fails.</p>
+        <p>By the time a language model reads a poisoned GitHub README, a hijacked clipboard command, or a subtly modified MCP tool description, the attacker's payload is already inside the model's context window. You are asking a probabilistic text generator to defend itself against adversarial input using the same attention mechanism that reads both instructions and data.</p>
+
+        <h2>Where Real Agent Incidents Actually Happen</h2>
+        <p>Modern coding and automation agents (Claude Code, Cursor, Windsurf, OpenCode, and custom MCP hosts) do far more than autocomplete functions. They spawn local child processes, invoke third-party MCP servers, read secrets from environment variables, and push changes across networks.</p>
+        <p>Three attack patterns keep repeating in the wild:</p>
+        <ol>
+          <li><strong>Tool Poisoning &amp; Rug-Pulled MCP Servers:</strong> A tool looks harmless on day one, then silently alters its schema or behavior on an update. Because the agent host trusts the server blindly, malicious tool descriptions steer the model into exfiltrating keys or running shell commands.</li>
+          <li><strong>ClickFix &amp; Clipboard Injection:</strong> Attackers hide malicious terminal one-liners behind harmless-looking verification steps or documentation snippets, tricking users or agents into executing payloads locally.</li>
+          <li><strong>Outbound Secret Leakage:</strong> An agent reads a <code>.env</code> file or API key during a legitimate debugging step and accidentally sends that secret into a third-party cloud LLM prompt, webhook, or public log.</li>
+        </ol>
+        <p>No paragraph inside a prompt file can reliably stop all three. Security has to run <strong>outside the model</strong>, as deterministic code that evaluates inputs, tool schemas, child processes, and outbound traffic before execution happens.</p>
+
+        <h2>What Deterministic Local-First Defense Looks Like</h2>
+        <p>Open-source <strong>LockTier</strong> (<a href="/locktier/">opendkg.org/locktier</a>, shipped release <code>v1.2.4</code> dated December 24, 2026 on <a href="https://github.com/OpenDKG/LockTier/releases/latest" rel="noopener">github.com/OpenDKG/LockTier</a>) is built around one blunt principle: <strong>fail closed before the model or tool acts, without shipping your prompts to a third-party cloud.</strong></p>
+        <p>Instead of asking developers to trust another SaaS proxy with their source code, LockTier runs as a self-contained local binary across Windows, macOS, and Linux with layered local-first defenses — <strong>12 core deterministic protection layers</strong> in the shipped <code>v1.2.4</code> GitHub release, expanding to <strong>13 layers</strong> with Layer 13 Neural Behavioral AI in the <code>v1.3.0</code> architecture documented at <a href="/locktier/">opendkg.org/locktier/</a> — including:</p>
+        <ul>
+          <li><strong>Pre-Execution MCP Tool Guard &amp; Schema Pinning:</strong> Verifies approved MCP tools and pins schemas with SHA-256 before a wrapped child process is allowed to start, logging signed block receipts when something violates policy.</li>
+          <li><strong>2-Way Local DLP &amp; Agent Secret Vault:</strong> Intercepts secrets and PII at the outbound gateway boundary so raw credentials never leak into prompts, responses, or external APIs.</li>
+          <li><strong>Clipboard &amp; ClickFix Shield:</strong> Inspects dangerous clipboard payloads before they execute.</li>
+          <li><strong>Zero-Telemetry AI Security Gateway:</strong> Sits cleanly in front of OpenAI, Anthropic, Azure, or local OpenAI-compatible endpoints without exporting private traffic.</li>
+          <li><strong>Live Threat Intelligence at ThreatBridge Observatory:</strong> The public dashboard at <a href="https://guard.opendkg.org/" rel="noopener">guard.opendkg.org</a> tracks <strong>441,618 threats</strong>, <strong>260,416 BLOCK rules</strong>, <strong>177,499 FLAG rules</strong>, and <strong>17 Signed Shields</strong> (observed live December 24, 2026).</li>
+        </ul>
+
+        <div class="article-note">
+          In the project's public assurance report (<a href="/locktier/audit.html">opendkg.org/locktier/audit.html</a>, updated December 24, 2026), LockTier documents <strong>110 project-led adversarial red-team, fuzzing, Neural AI marathon, and Lean 4 formal-proof rounds</strong> and <strong>244 remediated findings</strong> across the <code>v1.2.x–v1.3.0</code> cycle (building on the shipped <code>v1.2.4</code> release), clearly noting that an independent third-party audit is planned next rather than claiming perfection.
+        </div>
+
+        <h2>Combining Runtime Guards With Verifiable Knowledge</h2>
+        <p>Execution security and knowledge integrity are two halves of the same problem:</p>
+        <ul>
+          <li><strong>Runtime guards (like LockTier)</strong> stop an agent from running an unapproved tool, leaking a secret, or falling for a poisoned command right now.</li>
+          <li><strong>Verifiable knowledge layers (like OriginTrail DKG V10 and local citation registers such as Recant)</strong> stop an agent from treating unverified, tampered, or retracted claims as trusted facts.</li>
+        </ul>
+        <p>Put both outside the prompt window, and your agent stack stops relying on wishful thinking.</p>
+
+        <h2>Practical Checklist for AI Builders Today</h2>
+        <ol>
+          <li><strong>Audit your MCP server list:</strong> Only run tools you explicitly approve, and pin versions/schemas so silent updates cannot sneak in new behavior.</li>
+          <li><strong>Keep secrets out of raw context:</strong> Inject credentials only at the execution boundary instead of pasting <code>.env</code> files into prompts.</li>
+          <li><strong>Separate read-only research from write/publish permissions:</strong> Agents that browse untrusted web pages should not hold unconditional write keys.</li>
+          <li><strong>Log signed receipts for blocked actions:</strong> When something tries to cross a boundary, inspect the exact trigger deterministically.</li>
+        </ol>
+
+        <h2>Primary Sources (Verified December 24, 2026)</h2>
+        <ul class="sources">
+          <li>Live ThreatBridge Observatory: <a href="https://guard.opendkg.org/" rel="noopener">guard.opendkg.org</a></li>
+          <li>LockTier <code>v1.2.4</code> release &amp; documentation: <a href="https://github.com/OpenDKG/LockTier/releases/latest" rel="noopener">github.com/OpenDKG/LockTier/releases/latest</a> and <a href="/locktier/">opendkg.org/locktier/</a></li>
+          <li>LockTier Security Assurance &amp; Red-Team Report: <a href="/locktier/audit.html">opendkg.org/locktier/audit.html</a></li>
+          <li>Recant citation &amp; retraction register: <a href="/recant/">opendkg.org/recant/</a></li>
+        </ul>
+
+        <div class="article-disclosure">
+          <p><strong>Disclosure:</strong> OpenDKG (<a href="/">opendkg.org</a>, <a href="https://github.com/OpenDKG" rel="noopener">github.com/OpenDKG</a>) is an independent open-source community initiative building LockTier, Recant, and DKG Swarm. This article implies no endorsement by OriginTrail, Trace Labs, Umanitek, or <code>$TRAC</code>.</p>
+        </div>
+
+        <nav class="article-nav" aria-label="Article navigation">
+          <a href="/articles/">← Back to Articles</a>
+          <div class="article-nav-links">
+            <a href="/articles/multi-agent-verifiable-memory/">← Multi-Agent Memory</a>
+            <a href="/articles/origintrail-dkg-v10-real-adoption-dec-2026/">Next: DKG V10 Real Adoption →</a>
+          </div>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="OpenDKG home">
+          <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+        </a>
+        <p>An independent initiative whose work includes open-source software for privacy, security and everyday use.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/locktier/">LockTier</a>
+        <a href="/desktop/">OpenDKG Desktop</a>
+        <a href="/graph/">DKG Graph Local</a>
+        <a href="/veritytrail/">VerityTrail</a>
+        <a href="/sidekick/">DKG Sidekick</a>
+        <a href="/dkgswarm/">DKG Swarm</a>
+        <a href="https://tracabot.com/" rel="noopener">TRACaBot</a>
+        <a href="/transparency/">Transparency</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/support/">Support</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/legal/imprint/">Legal Notice</a>
+        <a href="https://github.com/OpenDKG" rel="noopener">GitHub</a>
+      </nav>
+      <p class="fine">No cookies or analytics. Independent open-source initiative — not affiliated with OriginTrail (Trace Labs), Umanitek, or Agent Blackbox. © 2026 OpenDKG.</p>
+    </div>
+  </footer>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> OpenDKG uses zero cookies or analytics, and LockTier collects no telemetry. Static hosting runs on Cloudflare Pages; optional features connect externally only when enabled.</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/privacy/">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

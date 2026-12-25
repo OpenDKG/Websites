@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source: a-51-50/ironshroud-mcp-guard. Served at https://opendkg.org/mcp-guard/ via the opendkg.org Pages build. -->
+<!-- Source: OpenDKG/LockTier (MCP Guard). Served at https://opendkg.org/mcp-guard/ via the opendkg.org Pages build. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -67,7 +67,7 @@
           <p class="hero-intro">IronShroud MCP Guard is a small, offline-first NativeAOT <code>stdio</code> proxy that sits between AI coding hosts and local Model Context Protocol (MCP) servers — blocking schema rug-pulls, protected-path reads, secret leaks, and risky shell payloads in sub-millisecond latency.</p>
           <div class="hero-actions">
             <a href="#download" class="button button-primary">Download &amp; Releases <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a href="https://github.com/a-51-50/ironshroud-mcp-guard" class="text-link" rel="noopener">View source on GitHub <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/OpenDKG/LockTier" class="text-link" rel="noopener">View source on GitHub <span aria-hidden="true">→</span></a>
           </div>
           <div class="platform-line"><span class="platform-dash"></span> Single NativeAOT binary <strong>5.17 MiB</strong><span class="dot">·</span><strong>0.34 ms p99 (1 KiB)</strong><span class="dot">·</span><strong>MCP 2025-11-25 &amp; 2026-07-28</strong></div>
         </div>
@@ -220,11 +220,10 @@ IronShroud.McpGuard evidence verify `
           </div>
 
           <div class="code-card">
-            <div class="code-card-head">4. Build from Source <span>.NET 10 NativeAOT</span></div>
-            <pre><code>git clone https://github.com/a-51-50/ironshroud-mcp-guard.git
-cd ironshroud-mcp-guard
-dotnet test tests/IronShroud.McpGuard.Tests/IronShroud.McpGuard.Tests.csproj -c Release
-.\scripts\publish.ps1 -Runtime win-x64</code></pre>
+            <div class="code-card-head">4. Build from Source <span>.NET 10 · Bundled in LockTier</span></div>
+            <pre><code>git clone https://github.com/OpenDKG/LockTier.git
+cd LockTier
+dotnet test LockTier.sln -c Release</code></pre>
           </div>
         </div>
       </section>
@@ -250,7 +249,7 @@ dotnet test tests/IronShroud.McpGuard.Tests/IronShroud.McpGuard.Tests.csproj -c 
           <article class="feature-card">
             <span class="feature-badge">ZERO TELEMETRY</span>
             <h3>100% Local-First Privacy</h3>
-            <p>IronShroud MCP Guard opens no network listeners, performs zero external network calls, and never logs raw secrets or tool payloads. Full policy in <a href="https://github.com/a-51-50/ironshroud-mcp-guard/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
+            <p>IronShroud MCP Guard opens no network listeners, performs zero external network calls, and never logs raw secrets or tool payloads. Full policy in <a href="https://github.com/OpenDKG/LockTier/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
           </article>
         </div>
       </section>
@@ -263,8 +262,8 @@ dotnet test tests/IronShroud.McpGuard.Tests/IronShroud.McpGuard.Tests.csproj -c 
             <p>Official releases include the self-contained NativeAOT executable, <code>SHA256SUMS.txt</code>, <code>release.json</code>, CycloneDX SBOM, and GitHub Build Provenance Attestations. <strong>Free code signing provided by <a href="https://signpath.io/" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" rel="noopener">SignPath Foundation</a>.</strong></p>
           </div>
           <div class="cta-actions">
-            <a class="button button-primary" href="https://github.com/a-51-50/ironshroud-mcp-guard/releases" rel="noopener">GitHub Releases <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a class="button button-secondary" href="https://github.com/a-51-50/ironshroud-mcp-guard" rel="noopener">Source Repository</a>
+            <a class="button button-primary" href="https://github.com/OpenDKG/LockTier/releases" rel="noopener">GitHub Releases <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+            <a class="button button-secondary" href="https://github.com/OpenDKG/LockTier" rel="noopener">Source Repository</a>
             <a class="button button-secondary" href="https://opendkg.org/ironshroud/">Explore IronShroud</a>
           </div>
         </div>
@@ -286,7 +285,7 @@ dotnet test tests/IronShroud.McpGuard.Tests/IronShroud.McpGuard.Tests.csproj -c 
           <a href="https://opendkg.org/apps/">Apps</a>
           <a href="https://opendkg.org/privacy/">Privacy</a>
           <a href="https://opendkg.org/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span> Support</a>
-          <a href="https://github.com/a-51-50/ironshroud-mcp-guard" rel="noopener">GitHub</a>
+          <a href="https://github.com/OpenDKG/LockTier" rel="noopener">GitHub</a>
         </div>
       </div>
     </footer>
