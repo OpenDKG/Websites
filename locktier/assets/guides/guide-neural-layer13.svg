@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Sovereign Platinum Local Neural Behavioral AI Architecture Artwork">
+  <defs>
+    <radialGradient id="bgRad" cx="50%" cy="48%" r="64%">
+      <stop offset="0%" stop-color="#191a20"/>
+      <stop offset="52%" stop-color="#0f1014"/>
+      <stop offset="100%" stop-color="#090a0d"/>
+    </radialGradient>
+    <radialGradient id="champagneGlow" cx="50%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#bfa582" stop-opacity="0.26"/>
+      <stop offset="48%" stop-color="#bfa582" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#bfa582" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="50%" cy="50%" r="28%">
+      <stop offset="0%" stop-color="#1f7a56" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1f7a56" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chipMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#272930"/>
+      <stop offset="45%" stop-color="#16181e"/>
+      <stop offset="100%" stop-color="#0e1014"/>
+    </linearGradient>
+    <linearGradient id="rimGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5d7be"/>
+      <stop offset="50%" stop-color="#bfa582"/>
+      <stop offset="100%" stop-color="#6b5a44"/>
+    </linearGradient>
+    <linearGradient id="traceFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#bfa582" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#bfa582" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#bfa582" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgRad)"/>
+  <rect width="1280" height="720" fill="url(#champagneGlow)"/>
+
+  <!-- Architectural precision grid -->
+  <g stroke="#eceae4" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 120 H1280 M0 240 H1280 M0 360 H1280 M0 480 H1280 M0 600 H1280"/>
+    <path d="M160 0 V720 M320 0 V720 M480 0 V720 M640 0 V720 M800 0 V720 M960 0 V720 M1120 0 V720"/>
+  </g>
+
+  <!-- Outer concentric orbital rings -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="640" cy="360" r="268" stroke="#eceae4" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="640" cy="360" r="222" stroke="#bfa582" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="6 10"/>
+    <circle cx="640" cy="360" r="176" stroke="#eceae4" stroke-opacity="0.12" stroke-width="1"/>
+  </g>
+
+  <!-- Precision gold optical bus traces -->
+  <g fill="none" stroke="url(#traceFade)" stroke-width="1.6">
+    <path d="M120 360 H455 M825 360 H1160"/>
+    <path d="M190 250 H365 L455 315 M1090 250 H915 L825 315"/>
+    <path d="M190 470 H365 L455 405 M1090 470 H915 L825 405"/>
+  </g>
+
+  <!-- Satellite behavioral nodes (7 attack families, subtle platinum + gold) -->
+  <g>
+    <circle cx="260" cy="250" r="5" fill="#bfa582"/>
+    <circle cx="260" cy="250" r="14" fill="none" stroke="#bfa582" stroke-opacity="0.28"/>
+    <circle cx="215" cy="360" r="4.5" fill="#eceae4"/>
+    <circle cx="215" cy="360" r="13" fill="none" stroke="#eceae4" stroke-opacity="0.22"/>
+    <circle cx="260" cy="470" r="5" fill="#bfa582"/>
+    <circle cx="260" cy="470" r="14" fill="none" stroke="#bfa582" stroke-opacity="0.28"/>
+    <circle cx="1020" cy="250" r="5" fill="#bfa582"/>
+    <circle cx="1020" cy="250" r="14" fill="none" stroke="#bfa582" stroke-opacity="0.28"/>
+    <circle cx="1065" cy="360" r="4.5" fill="#34d399"/>
+    <circle cx="1065" cy="360" r="13" fill="none" stroke="#34d399" stroke-opacity="0.32"/>
+    <circle cx="1020" cy="470" r="5" fill="#bfa582"/>
+    <circle cx="1020" cy="470" r="14" fill="none" stroke="#bfa582" stroke-opacity="0.28"/>
+    <circle cx="640" cy="92" r="5" fill="#eceae4"/>
+    <circle cx="640" cy="92" r="14" fill="none" stroke="#bfa582" stroke-opacity="0.32"/>
+    <line x1="640" y1="106" x2="640" y2="215" stroke="#bfa582" stroke-opacity="0.3" stroke-width="1.2"/>
+  </g>
+
+  <!-- Central Brushed Titanium Neural Core -->
+  <g transform="translate(495, 215)">
+    <!-- Subtle shadow -->
+    <rect x="8" y="14" width="290" height="290" rx="34" fill="#000000" fill-opacity="0.55"/>
+    <!-- Outer machined bevel -->
+    <rect x="0" y="0" width="290" height="290" rx="32" fill="url(#chipMetal)" stroke="url(#rimGold)" stroke-width="2"/>
+    <!-- Inner obsidian recess -->
+    <rect x="20" y="20" width="250" height="250" rx="22" fill="#0b0c10" stroke="#eceae4" stroke-opacity="0.12" stroke-width="1.2"/>
+    <rect x="20" y="20" width="250" height="250" rx="22" fill="url(#emeraldGlow)"/>
+
+    <!-- Inner Neural Lattice Geometry -->
+    <g stroke="#bfa582" stroke-opacity="0.45" stroke-width="1.35">
+      <line x1="78" y1="88" x2="145" y2="68"/>
+      <line x1="212" y1="88" x2="145" y2="68"/>
+      <line x1="78" y1="88" x2="145" y2="145"/>
+      <line x1="212" y1="88" x2="145" y2="145"/>
+      <line x1="78" y1="202" x2="145" y2="145"/>
+      <line x1="212" y1="202" x2="145" y2="145"/>
+      <line x1="78" y1="88" x2="78" y2="202"/>
+      <line x1="212" y1="88" x2="212" y2="202"/>
+      <line x1="78" y1="202" x2="145" y2="222"/>
+      <line x1="212" y1="202" x2="145" y2="222"/>
+      <line x1="145" y1="68" x2="145" y2="222" stroke="#34d399" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Lattice vertices -->
+    <circle cx="145" cy="68" r="6" fill="#eceae4"/>
+    <circle cx="78" cy="88" r="5.5" fill="#bfa582"/>
+    <circle cx="212" cy="88" r="5.5" fill="#bfa582"/>
+    <circle cx="78" cy="202" r="5.5" fill="#bfa582"/>
+    <circle cx="212" cy="202" r="5.5" fill="#bfa582"/>
+    <circle cx="145" cy="222" r="6" fill="#eceae4"/>
+
+    <!-- Center luminous shield core -->
+    <circle cx="145" cy="145" r="28" fill="#12161d" stroke="url(#rimGold)" stroke-width="2"/>
+    <circle cx="145" cy="145" r="18" fill="#1f7a56" fill-opacity="0.28" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.3"/>
+    <circle cx="145" cy="145" r="6.5" fill="#eceae4"/>
+
+    <!-- Micro corner bolts -->
+    <circle cx="38" cy="38" r="3" fill="#bfa582" fill-opacity="0.5"/>
+    <circle cx="252" cy="38" r="3" fill="#bfa582" fill-opacity="0.5"/>
+    <circle cx="38" cy="252" r="3" fill="#bfa582" fill-opacity="0.5"/>
+    <circle cx="252" cy="252" r="3" fill="#bfa582" fill-opacity="0.5"/>
+  </g>
+</svg>

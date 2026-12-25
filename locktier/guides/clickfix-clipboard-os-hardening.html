@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="description" content="How to defend Windows, macOS, and Linux workstations against fake-CAPTCHA ClickFix clipboard lures, crypto-clipper wallet swaps, and weak OS defaults using LockTier Device Shield (Layers 10–12).">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LockTier">
   <meta property="og:title" content="Stopping Fake-CAPTCHA (ClickFix) &amp; Crypto-Clippers + 1-Click OS Hardening">
-  <meta property="og:description" content="Practical guide to LockTier Device Shield (Layers 10–12): granular Clipboard Shield rules, encrypted Secret Vault, and reversible OS posture hardening.">
-  <meta property="og:image" content="https://opendkg.org/locktier/assets/videos/locktier-community-thumb.jpg">
+  <meta property="og:description" content="Practical guide to LockTier Device Shield (Layers 10–12): Hybrid ClickFix Clipboard Shield, crypto-clipper protection, Secret Vault, and reversible OS hardening.">
+  <meta property="og:image" content="https://opendkg.org/locktier/assets/guides/guide-device-guard.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Stopping Fake-CAPTCHA (ClickFix) &amp; Crypto-Clippers + 1-Click OS Hardening">
   <meta name="twitter:description" content="Stop ClickFix PowerShell lures, silent crypto-wallet swaps, and copied API-key leaks with LockTier Layers 10–12.">
-  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/videos/locktier-community-thumb.jpg">
+  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/guides/guide-device-guard.jpg">
   <link rel="canonical" href="https://opendkg.org/locktier/guides/clickfix-clipboard-os-hardening">
   <meta property="og:url" content="https://opendkg.org/locktier/guides/clickfix-clipboard-os-hardening">
   <title>Stopping Fake-CAPTCHA (ClickFix), Crypto-Clippers &amp; OS Hardening (LockTier Guide)</title>
@@ -41,11 +42,33 @@
         "headline": "Stopping Fake-CAPTCHA (ClickFix) & Crypto-Clippers + 1-Click OS Hardening",
         "description": "Practical workstation guide to blocking fake-CAPTCHA ClickFix shell lures, detecting crypto-clipper wallet address swaps, auto-clearing copied API keys, and auditing OS hardening posture.",
         "datePublished": "2026-12-23",
-        "dateModified": "2026-12-23",
-        "author": { "@type": "Organization", "name": "LockTier Engineering", "url": "https://opendkg.org/locktier/" },
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "keywords": "ClickFix protection, fake CAPTCHA PowerShell block, crypto clipper protection, clipboard security Windows, OS hardening tool",
+        "author": { "@type": "Organization", "name": "LockTier (a-51-50)", "url": "https://github.com/a-51-50/LockTier" },
         "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
         "mainEntityOfPage": "https://opendkg.org/locktier/guides/clickfix-clipboard-os-hardening",
-        "image": "https://opendkg.org/locktier/assets/videos/locktier-community-thumb.jpg"
+        "image": "https://opendkg.org/locktier/assets/guides/guide-device-guard.jpg"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a fake-CAPTCHA ClickFix attack and how does it bypass browser filters?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A ClickFix page displays a fake 'Verify you are human' dialog that secretly copies an obfuscated PowerShell, mshta, or curl command to your clipboard and tricks you into pressing Win+R, Ctrl+V, and Enter. Because nothing is downloaded by the browser, traditional download filters miss it — LockTier intercepts and clears the poisoned clipboard locally before you paste." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does LockTier stop crypto-clipper wallet address swaps?",
+            "acceptedAnswer": { "@type": "Answer", "text": "LockTier monitors clipboard sequence updates locally with near-zero CPU overhead and flags or clears rapid same-chain or zero-width-obfuscated BTC, EVM, Solana, and TRON address replacements before you paste into a wallet." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I safely undo OS hardening changes applied in Layer 12?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Layer 12 OS Hardening runs read-only until you click Apply Fix (Admin), clearly states whether a reboot is needed, and includes a built-in Undo/Rollback option for every change." }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -97,7 +120,7 @@
         <h1>Stopping Fake-CAPTCHA (ClickFix) &amp; Crypto-Clippers + 1-Click OS Hardening</h1>
         <p class="guide-hero-lead">How LockTier's Device Shield intercepts disguised Win+R shell lures, catches silent crypto-wallet address swaps, auto-clears copied API tokens, and lets you audit or fix OS hardening controls with safe rollback.</p>
         <div class="guide-meta-bar">
-          <span>Published December 23, 2026</span>
+          <span>Updated December 25, 2026</span>
           <span>·</span>
           <span>4 min read</span>
           <span>·</span>
@@ -105,6 +128,9 @@
           <span>·</span>
           <span>Zero Telemetry</span>
         </div>
+        <figure class="guide-hero-cover">
+          <img src="/locktier/assets/guides/guide-device-guard.jpg" width="1280" height="720" alt="LockTier Device Shield protecting clipboard against ClickFix lures, crypto-clippers, and OS posture gaps" loading="eager">
+        </figure>
       </section>
 
       <div class="guide-layout">
@@ -148,7 +174,25 @@ locktier harden --apply &lt;check-id&gt;</code></pre>
           <p>Every check explains in plain language what the setting protects, clearly labels whether a PC restart is required, and provides a <strong>1-click Apply Fix (Admin)</strong>, <strong>Undo</strong>, or <strong>Copy Cmd</strong> option so nothing is ever changed silently behind your back.</p>
 
           <h2 id="step-3">3. Honest Boundaries</h2>
-          <p>Clipboard Shield inspects text up to 16 KiB head/tail windows after trimming, and OS Hardening checks are read-only until you explicitly approve a fix. LockTier complements — and does not replace — built-in OS antivirus (Microsoft Defender / macOS XProtect), hardware wallets, and offline backups. See the full <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability &amp; Boundary Matrix ↗</a>.</p>
+          <p>Clipboard Shield inspects text up to 16 KiB head/tail windows after trimming, and OS Hardening checks are read-only until you explicitly approve a fix. LockTier complements — and does not replace — built-in OS antivirus (Microsoft Defender / macOS XProtect), hardware wallets, and offline backups. See the full <a href="https://github.com/a-51-50/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability &amp; Boundary Matrix ↗</a>.</p>
+
+          <section class="guide-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <div class="guide-faq-list">
+              <details class="guide-faq-item" open>
+                <summary>What is a fake-CAPTCHA ClickFix attack and why does it bypass browser filters?</summary>
+                <p>ClickFix tricks you into copying and running a hidden command yourself (<code>Win+R → Ctrl+V → Enter</code>) instead of downloading an installer. Because no file crosses the browser download manager, LockTier's Hybrid Layer 10 + Layer 13 Clipboard Shield inspects and clears malicious commands locally before you paste.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>How does LockTier stop crypto-clipper wallet address swaps?</summary>
+                <p>It watches clipboard sequence changes locally (near-zero idle CPU on Windows via <code>GetClipboardSequenceNumber</code>) and catches silent BTC, ETH/EVM, Solana, and TRON address swaps within seconds before a transfer is signed.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Can I safely undo OS hardening fixes in Layer 12?</summary>
+                <p>Yes. Every check starts read-only, explains in plain English what it protects, indicates whether a restart is required, and provides a 1-click Undo/Rollback option.</p>
+              </details>
+            </div>
+          </section>
         </article>
 
         <aside class="guide-sidebar" aria-label="Guide quick navigation">

@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="description" content="How engineering teams stop Cursor, Claude Code, Codex, and OpenCode from leaking secrets and PII using a 100% local 2-Way DLP gateway, host-pinned Secret Vault, fail-closed mcp-wrap schema pinning, and LT-AI-001..008 repo auditing — with zero EDR conflict.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LockTier">
   <meta property="og:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)">
   <meta property="og:description" content="Practical engineering guide: deploy a local 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed mcp-wrap schema pinning, and LT-AI-001..008 CI scanner without touching CrowdStrike, Defender, or your VPN.">
-  <meta property="og:image" content="https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg">
+  <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)">
   <meta name="twitter:description" content="Run local 2-Way PII DLP, mcp-wrap schema pinning, and a host-pinned Secret Vault for AI coding agents — zero cloud proxy, zero telemetry.">
-  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg">
+  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
   <link rel="canonical" href="https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp">
   <meta property="og:url" content="https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp">
   <title>How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (Local AI DLP Guide)</title>
@@ -41,11 +42,33 @@
         "headline": "How to Stop Cursor & Claude Code from Leaking Secrets and PII (100% Local)",
         "description": "Engineering guide to protecting developer workstations running Cursor, Claude Code, Codex, and OpenCode using a local 2-Way PII DLP gateway, Rehydration Boundary, fail-closed mcp-wrap schema pinning, host-pinned Secret Vault, and LT-AI-001..008 scanner.",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-23",
-        "author": { "@type": "Organization", "name": "LockTier Engineering", "url": "https://opendkg.org/locktier/" },
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "keywords": "Cursor DLP, Claude Code secret protection, local AI gateway, Agent Secret Vault, MCP security, zero telemetry AI DLP",
+        "author": { "@type": "Organization", "name": "LockTier (a-51-50)", "url": "https://github.com/a-51-50/LockTier" },
         "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
         "mainEntityOfPage": "https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp",
-        "image": "https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg"
+        "image": "https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Cursor or Claude Code send my .env secrets to the cloud?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AI coding assistants can accidentally read local .env files, terminal output, or customer PII and include them in outbound LLM prompts. LockTier intercepts requests on 127.0.0.1 and redacts secrets and PII locally in RAM before traffic leaves your workstation." }
+          },
+          {
+            "@type": "Question",
+            "name": "Will LockTier's local AI DLP gateway conflict with CrowdStrike, Defender, or my corporate VPN?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Deploying LockTier with --profile ai-only runs strictly in user-space on loopback (127.0.0.1) without installing a kernel driver or modifying your OS firewall, DNS, or corporate VPN tunnels." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the LockTier Agent Secret Vault keep API keys out of .env?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You store the real API key encrypted locally via AES-256-GCM and give your AI agent an opaque lt_vault_alias placeholder pinned to one exact upstream host. LockTier swaps the real key only at the outbound HTTPS boundary and blocks rehydration inside tool calls, URLs, or Markdown." }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -97,7 +120,7 @@
         <h1>How to Stop Cursor, Claude Code &amp; Codex from Leaking Secrets and PII (100% Local)</h1>
         <p class="guide-hero-lead">Deploy a 100% local 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed <code>mcp-wrap</code> SHA-256 schema pinning, and <code>LT-AI-001..008</code> repo/workstation scanning — without touching CrowdStrike, Defender, or your corporate VPN.</p>
         <div class="guide-meta-bar">
-          <span>Updated December 23, 2026</span>
+          <span>Updated December 25, 2026</span>
           <span>·</span>
           <span>6 min read</span>
           <span>·</span>
@@ -105,6 +128,9 @@
           <span>·</span>
           <span>Zero Cloud Telemetry</span>
         </div>
+        <figure class="guide-hero-cover">
+          <img src="/locktier/assets/locktier-v2-gateway-visual.jpg" width="1376" height="768" alt="LockTier local 2-Way AI DLP gateway filtering sensitive keys and PII before cloud LLM transmission" loading="eager">
+        </figure>
       </section>
 
       <div class="guide-layout">
@@ -192,6 +218,24 @@ locktier mcp-wrap --verify-receipts</code></pre>
               </tbody>
             </table>
           </div>
+
+          <section class="guide-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <div class="guide-faq-list">
+              <details class="guide-faq-item" open>
+                <summary>Does Cursor or Claude Code send my <code>.env</code> secrets to the cloud?</summary>
+                <p>AI coding assistants read files in your workspace and terminal outputs to answer prompts, which can accidentally expose API keys, PEM keys, or customer PII. LockTier runs on <code>127.0.0.1</code> and redacts secrets and PII locally in RAM before a single byte leaves your workstation.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Will LockTier's AI DLP gateway conflict with CrowdStrike, Defender, or my corporate VPN?</summary>
+                <p>No. Installing with <code>--profile ai-only</code> runs strictly in user-space without installing any kernel driver or touching your OS firewall, DNS settings, or corporate VPN tunnels (Cloudflare WARP, NordLayer, Cisco AnyConnect, GlobalProtect, FortiClient, Zscaler, Tailscale).</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>How does the Agent Secret Vault protect keys if an agent is prompt-injected?</summary>
+                <p>Your AI agent only sees an opaque <code>lt_vault_&lt;alias&gt;</code> placeholder pinned to a single approved upstream host. LockTier's Rehydration Boundary refuses to swap placeholders inside tool calls, raw URLs, or Markdown image links, and scrubs any echoed secret from inbound responses.</p>
+              </details>
+            </div>
+          </section>
         </article>
 
         <aside class="guide-sidebar" aria-label="Guide quick navigation">

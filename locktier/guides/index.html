@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111317">
-  <meta name="description" content="LockTier Engineering Guides: practical, zero-telemetry architecture notes and workstation playbooks for local AI agent DLP, MCP schema pinning, and OS hardening.">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="description" content="LockTier Security Guides: plain-English walkthroughs and engineering playbooks for stopping Cursor &amp; Claude Code secret leaks, blocking MCP tool rug-pulls, defeating fake-CAPTCHA ClickFix lures, and running local Layer 13 Neural Behavioral AI on Windows, macOS, and Linux.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
-  <meta property="og:title" content="LockTier Engineering Guides — Local AI DLP, MCP Security &amp; OS Hardening">
-  <meta property="og:description" content="Technical playbooks for stopping AI coding agent secret leaks, MCP tool rug-pulls, fake-CAPTCHA ClickFix lures, and crypto-clippers locally.">
-  <meta property="og:image" content="https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg">
+  <meta property="og:title" content="LockTier Security Guides — Local AI DLP, MCP Pinning, ClickFix &amp; Neural AI">
+  <meta property="og:description" content="Plain-English and engineering guides for protecting your PC, AI coding agents, MCP servers, and API secrets locally — zero cloud telemetry.">
+  <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LockTier Engineering Guides">
-  <meta name="twitter:description" content="Practical, zero-telemetry architecture guides for local AI agent DLP, MCP schema pinning, and workstation hardening.">
-  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/videos/locktier-enterprise-thumb.jpg">
+  <meta name="twitter:title" content="LockTier Security Guides — Local AI DLP, MCP Pinning &amp; ClickFix Defense">
+  <meta name="twitter:description" content="Step-by-step zero-telemetry security playbooks for developers, everyday users, and SME security teams.">
+  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
   <link rel="canonical" href="https://opendkg.org/locktier/guides/">
   <meta property="og:url" content="https://opendkg.org/locktier/guides/">
-  <title>Engineering Guides — LockTier</title>
+  <title>Security Guides — Local AI DLP, MCP Pinning, ClickFix &amp; Neural AI | LockTier</title>
   <link rel="icon" type="image/png" href="/locktier/assets/locktier-silver-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/locktier/assets/locktier-silver-180.png">
   <link rel="preload" href="/locktier/assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
@@ -38,16 +39,26 @@
     "@graph": [
       {
         "@type": "CollectionPage",
-        "name": "LockTier Engineering Guides",
-        "description": "Practical, zero-telemetry architecture notes and workstation playbooks for local AI agent DLP, MCP schema pinning, and OS hardening.",
+        "name": "LockTier Security & Engineering Guides",
+        "description": "Plain-English and engineering playbooks for local AI agent DLP, fail-closed MCP schema pinning, ClickFix clipboard defense, and Layer 13 Neural Behavioral AI.",
         "url": "https://opendkg.org/locktier/guides/",
-        "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" }
+        "inLanguage": "en",
+        "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "How to Stop Cursor, Claude Code & Codex from Leaking Secrets and PII (100% Local)", "url": "https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp" },
+            { "@type": "ListItem", "position": 2, "name": "How to Stop MCP Tool Rug-Pulls & Shadow MCP Servers Locally", "url": "https://opendkg.org/locktier/guides/mcp-security-schema-pinning" },
+            { "@type": "ListItem", "position": 3, "name": "Stopping Fake-CAPTCHA (ClickFix) & Crypto-Clippers + 1-Click OS Hardening", "url": "https://opendkg.org/locktier/guides/clickfix-clipboard-os-hardening" },
+            { "@type": "ListItem", "position": 4, "name": "Layer 13: Local Neural Behavioral AI, Native Pre-Execution & OCSF/CEF SIEM", "url": "https://opendkg.org/locktier/guides/neural-behavioral-ai-onnx" }
+          ]
+        }
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "LockTier", "item": "https://opendkg.org/locktier/" },
-          { "@type": "ListItem", "position": 2, "name": "Engineering Guides", "item": "https://opendkg.org/locktier/guides/" }
+          { "@type": "ListItem", "position": 2, "name": "Security Guides", "item": "https://opendkg.org/locktier/guides/" }
         ]
       }
     ]
@@ -69,7 +80,7 @@
         </nav>
         <div class="nav-actions">
           <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
           <a class="nav-cta" href="/locktier/#download">Get LockTier</a>
@@ -88,8 +99,8 @@
     <main id="main" class="shell">
       <section class="guides-hub-hero">
         <div class="eyebrow"><span class="eyebrow-marker"></span> PLAIN-ENGLISH &amp; ENGINEERING GUIDES · ZERO TELEMETRY</div>
-        <h1>LockTier Guides</h1>
-        <p class="guides-hub-lead">Clear, plain-English explanations and step-by-step setup guides for everyday users, developers, and security teams — covering local AI privacy, MCP safety, fake-CAPTCHA ClickFix defense, and Layer 13 Neural Behavioral AI.</p>
+        <h1>LockTier <em>Guides</em></h1>
+        <p class="guides-hub-lead">Clear, plain-English explanations and step-by-step setup playbooks for everyday users, developers, and security teams — covering local AI secret protection, MCP safety, fake-CAPTCHA ClickFix defense, and Layer 13 Neural Behavioral AI.</p>
         <div class="guides-filter-bar" role="group" aria-label="Filter guides by topic" data-guide-filters>
           <button type="button" class="guides-filter-pill is-active" data-filter="all" aria-pressed="true">All Guides</button>
           <button type="button" class="guides-filter-pill" data-filter="ai-dlp" aria-pressed="false">AI Agent DLP</button>
@@ -102,59 +113,32 @@
       <div class="guides-hub-body">
         <!-- Featured Hero Guide -->
         <a class="guide-featured-card" href="/locktier/guides/cursor-claude-code-local-dlp" data-guide-featured data-category="ai-dlp">
-          <div class="guide-featured-visual" aria-hidden="true">
-            <svg viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="14" y="28" width="96" height="62" rx="12" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.5" fill="rgba(56,189,248,0.08)"/>
-              <text x="62" y="54" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="11" font-weight="600">AI AGENT</text>
-              <text x="62" y="72" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9">Cursor / Claude</text>
-              <rect x="132" y="18" width="96" height="82" rx="14" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.14)"/>
-              <text x="180" y="47" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="11" font-weight="700">127.0.0.1</text>
-              <text x="180" y="65" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9.5">2-Way DLP</text>
-              <text x="180" y="82" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9">+ Secret Vault</text>
-              <rect x="250" y="28" width="96" height="62" rx="12" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1.5" fill="rgba(148,163,184,0.08)"/>
-              <text x="298" y="54" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11" font-weight="600">LLM API</text>
-              <text x="298" y="72" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9">Redacted Only</text>
-              <path d="M110 59H130M228 59H248" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3 3"/>
-              <rect x="34" y="128" width="292" height="54" rx="12" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.3" fill="rgba(15,23,42,0.45)"/>
-              <text x="180" y="150" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">REHYDRATION BOUNDARY · LT-AI-001..008</text>
-              <text x="180" y="168" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="9.5">Zero Cloud Proxy · Zero EDR Conflict · 100% Local RAM</text>
-              <path d="M180 100V126" stroke="#38bdf8" stroke-width="1.5"/>
-            </svg>
+          <div class="guide-featured-visual">
+            <img src="/locktier/assets/locktier-v2-gateway-visual.jpg" width="1376" height="768" alt="LockTier local 2-Way AI DLP gateway filtering secrets and PII before traffic reaches cloud LLMs" loading="eager">
           </div>
           <div class="guide-featured-content">
             <div class="guide-card-badges">
               <span class="guide-cat-pill">AI Agent DLP</span>
-              <span class="guide-featured-tag">Featured Handbook</span>
+              <span class="guide-featured-tag">Featured Playbook</span>
             </div>
             <h2>How to Stop Cursor, Claude Code &amp; Codex from Leaking Secrets and PII (100% Local)</h2>
             <p>Deploy a loopback 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed <code>mcp-wrap</code> schema pinning, and <code>LT-AI-001..008</code> repo auditing — without touching CrowdStrike, Defender, or your VPN.</p>
             <div class="guide-card-footer">
-              <span>Dec 23, 2026 · 6 min read</span>
+              <span>Updated Dec 25, 2026 · 6 min read</span>
               <span class="guide-card-cta">Read guide →</span>
             </div>
           </div>
         </a>
 
         <div class="guides-section-heading">
-          <h2>All Guides</h2>
+          <h2>All Security Guides</h2>
         </div>
 
-        <section class="guides-grid" aria-label="Engineering guides directory">
+        <section class="guides-grid" aria-label="Security guides directory">
           <!-- Card 1 -->
           <a class="guide-card" href="/locktier/guides/cursor-claude-code-local-dlp" data-guide-card data-category="ai-dlp">
-            <div class="guide-card-visual" aria-hidden="true">
-              <svg viewBox="0 0 240 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="16" y="24" width="62" height="64" rx="10" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4" fill="rgba(56,189,248,0.08)"/>
-                <text x="47" y="53" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10" font-weight="600">PROMPT</text>
-                <text x="47" y="69" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8.5">.env / PII</text>
-                <rect x="92" y="18" width="56" height="76" rx="12" stroke="#38bdf8" stroke-width="1.7" fill="rgba(56,189,248,0.14)"/>
-                <text x="120" y="52" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="10" font-weight="700">DLP</text>
-                <text x="120" y="68" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="8.5">VAULT</text>
-                <rect x="162" y="24" width="62" height="64" rx="10" stroke="#94a3b8" stroke-opacity="0.5" stroke-width="1.4" fill="rgba(148,163,184,0.08)"/>
-                <text x="193" y="53" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10" font-weight="600">SAFE</text>
-                <text x="193" y="69" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="8.5">UPSTREAM</text>
-                <path d="M78 56H90M148 56H160" stroke="#38bdf8" stroke-width="1.5"/>
-              </svg>
+            <div class="guide-card-visual">
+              <img src="/locktier/assets/locktier-v2-gateway-visual.jpg" width="1376" height="768" alt="LockTier 2-Way Local PII DLP and Host-Pinned Secret Vault prism illustration" loading="lazy" decoding="async">
             </div>
             <div class="guide-card-body">
               <div class="guide-card-badges">
@@ -163,7 +147,7 @@
               <h3>Local 2-Way PII DLP &amp; Host-Pinned Secret Vault</h3>
               <p>Keep real API keys out of <code>.env</code>, scrub secrets in both directions on <code>127.0.0.1</code>, and audit repos against <code>LT-AI-001..008</code>.</p>
               <div class="guide-card-footer">
-                <span>Dec 23, 2026 · 6 min</span>
+                <span>Dec 25, 2026 · 6 min</span>
                 <span class="guide-card-cta">Read →</span>
               </div>
             </div>
@@ -171,17 +155,8 @@
 
           <!-- Card 2 -->
           <a class="guide-card" href="/locktier/guides/mcp-security-schema-pinning" data-guide-card data-category="mcp">
-            <div class="guide-card-visual" aria-hidden="true">
-              <svg viewBox="0 0 240 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="20" width="84" height="72" rx="10" stroke="#a78bfa" stroke-width="1.6" fill="rgba(167,139,250,0.1)"/>
-                <text x="62" y="49" text-anchor="middle" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="10" font-weight="700">mcp-wrap</text>
-                <text x="62" y="67" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="8.5">SHA-256 PIN</text>
-                <rect x="136" y="20" width="84" height="30" rx="8" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.4" fill="rgba(52,211,153,0.08)"/>
-                <text x="178" y="39" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="9">ECDSA P-256</text>
-                <rect x="136" y="62" width="84" height="30" rx="8" stroke="#f87171" stroke-opacity="0.7" stroke-width="1.4" fill="rgba(248,113,113,0.08)"/>
-                <text x="178" y="81" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="9">RUG-PULL ✕</text>
-                <path d="M104 42L134 35M104 70L134 77" stroke="#a78bfa" stroke-width="1.5"/>
-              </svg>
+            <div class="guide-card-visual">
+              <img src="/locktier/assets/locktier-enterprise-hero.jpg" width="1376" height="768" alt="LockTier cryptographic titanium vault representing SHA-256 MCP schema pinning and ECDSA receipts" loading="lazy" decoding="async">
             </div>
             <div class="guide-card-body">
               <div class="guide-card-badges">
@@ -190,7 +165,7 @@
               <h3>Stopping MCP Tool Rug-Pulls &amp; Shadow MCP Servers</h3>
               <p>Audit IDE and workspace MCP configs with <code>scan-mcp</code>, pin stdio tool schemas with SHA-256, and verify ECDSA-signed receipts.</p>
               <div class="guide-card-footer">
-                <span>Dec 23, 2026 · 5 min</span>
+                <span>Dec 25, 2026 · 5 min</span>
                 <span class="guide-card-cta">Read →</span>
               </div>
             </div>
@@ -198,16 +173,8 @@
 
           <!-- Card 3 -->
           <a class="guide-card" href="/locktier/guides/clickfix-clipboard-os-hardening" data-guide-card data-category="device">
-            <div class="guide-card-visual" aria-hidden="true">
-              <svg viewBox="0 0 240 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="20" y="22" width="86" height="68" rx="10" stroke="#f59e0b" stroke-width="1.6" fill="rgba(245,158,11,0.1)"/>
-                <text x="63" y="50" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10" font-weight="700">LAYER 10</text>
-                <text x="63" y="67" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="8.5">CLIPBOARD</text>
-                <rect x="134" y="22" width="86" height="68" rx="10" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" fill="rgba(56,189,248,0.1)"/>
-                <text x="177" y="50" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="10" font-weight="700">LAYER 12</text>
-                <text x="177" y="67" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="8.5">OS HARDEN</text>
-                <path d="M106 56H132" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
-              </svg>
+            <div class="guide-card-visual">
+              <img src="/locktier/assets/guides/guide-device-guard.jpg" width="1280" height="720" alt="LockTier Device Shield protecting against ClickFix fake-CAPTCHA clipboard lures, crypto-clippers, and weak OS defaults" loading="lazy" decoding="async">
             </div>
             <div class="guide-card-body">
               <div class="guide-card-badges">
@@ -216,7 +183,7 @@
               <h3>Blocking Fake-CAPTCHA (ClickFix), Crypto-Clippers &amp; OS Hardening</h3>
               <p>Defend Windows, macOS, and Linux workstations against Win+R clipboard lures, wallet swaps, and weak OS defaults with safe rollback.</p>
               <div class="guide-card-footer">
-                <span>Dec 23, 2026 · 4 min</span>
+                <span>Dec 25, 2026 · 4 min</span>
                 <span class="guide-card-cta">Read →</span>
               </div>
             </div>
@@ -224,22 +191,14 @@
 
           <!-- Card 4 -->
           <a class="guide-card" href="/locktier/guides/neural-behavioral-ai-onnx" data-guide-card data-category="neural">
-            <div class="guide-card-visual" aria-hidden="true">
-              <svg viewBox="0 0 240 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="18" y="22" width="84" height="68" rx="10" stroke="#38bdf8" stroke-width="1.6" fill="rgba(56,189,248,0.12)"/>
-                <text x="60" y="50" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="10" font-weight="700">LAYER 13</text>
-                <text x="60" y="67" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="8.5">ONNX LOCAL</text>
-                <rect x="136" y="22" width="86" height="68" rx="10" stroke="#34d399" stroke-opacity="0.75" stroke-width="1.6" fill="rgba(52,211,153,0.1)"/>
-                <text x="179" y="50" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace, monospace" font-size="10" font-weight="700">ECDSA P-256</text>
-                <text x="179" y="67" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="8.5">OCSF · 0-PII</text>
-                <path d="M102 56H134" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
-              </svg>
+            <div class="guide-card-visual">
+              <img src="/locktier/assets/guides/guide-neural-layer13.svg" width="1280" height="720" alt="LockTier Layer 13 Local Neural Behavioral AI precision titanium core and optical lattice" loading="lazy" decoding="async">
             </div>
             <div class="guide-card-body">
               <div class="guide-card-badges">
                 <span class="guide-cat-pill">Neural AI (Layer 13)</span>
               </div>
-              <h3>Local ONNX Behavioral AI, Native Pre-Execution &amp; OCSF/CEF SIEM</h3>
+              <h3>Local Neural Behavioral AI, Native Pre-Execution &amp; OCSF/CEF SIEM</h3>
               <p>Plain-English guide to Layer 13: ~2 ms local CPU scoring, Native Pre-Execution across 9 AI harnesses, signed model updates, and Enterprise MDM.</p>
               <div class="guide-card-footer">
                 <span>Dec 25, 2026 · 5 min</span>
@@ -253,7 +212,7 @@
       </div>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">AI DevSecOps</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">AI DevSecOps</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/a-51-50/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier Security · Created by <a href="https://github.com/a-51-50/LockTier" target="_blank" rel="noopener noreferrer">a-51-50</a>. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
   </div>
 </body>
 </html>

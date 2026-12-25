@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="description" content="How LockTier Neural Behavioral AI (Layer 13) runs 100% locally in a Rust ONNX Runtime sidecar (locktier-neurald), verifies ECDSA P-256 signed model bundles, supports user-confirmed Safe Quarantine, and exports secret-free OCSF v1.1 SIEM findings.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LockTier">
@@ -41,11 +42,33 @@
         "headline": "Layer 13: Local ONNX Behavioral AI, ECDSA Model Signing & OCSF SIEM",
         "description": "Architecture guide for LockTier Neural Behavioral AI (locktier-neurald): local CPU ONNX inference, ECDSA P-256 bundle verification, user-confirmed Safe Quarantine, zero-PII Observatory sharing, and Enterprise OCSF v1.1 SIEM.",
         "datePublished": "2026-12-24",
-        "dateModified": "2026-12-24",
-        "author": { "@type": "Organization", "name": "OpenDKG / LockTier" },
+        "dateModified": "2026-12-25",
+        "inLanguage": "en",
+        "keywords": "local ONNX security AI, behavioral AI firewall, AI agent pre-execution guard, prompt injection defense, OCSF SIEM, zero telemetry endpoint security",
+        "author": { "@type": "Organization", "name": "LockTier (a-51-50)", "url": "https://github.com/a-51-50/LockTier" },
         "publisher": { "@type": "Organization", "name": "OpenDKG", "url": "https://opendkg.org/" },
         "mainEntityOfPage": "https://opendkg.org/locktier/guides/neural-behavioral-ai-onnx",
         "image": "https://opendkg.org/locktier/assets/locktier-sovereign-platinum-dashboard.png"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does LockTier's Layer 13 Neural Behavioral AI slow down my PC or games?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The loopback Rust ONNX sidecar runs at ~2 ms local CPU latency and ~59 MB RAM with zero GPU requirement, and LockTier automatically suppresses desktop toast alerts while you are in fullscreen games or Focus Assist." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Layer 13 upload my files, prompts, or browsing history to the cloud?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. 99.9% of scoring stays 100% local on your CPU. Only ~0.1% suspicious sequences optionally verify via an irreversible anonymous numeric signal with zero text, zero paths, zero PII, and zero server storage — and Strict Offline Mode silences all outbound calls completely." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Native Neural Pre-Execution work alongside Umanitek Blackbox and OriginTrail DKG?",
+            "acceptedAnswer": { "@type": "Answer", "text": "LockTier's Native Neural Pre-Execution runs first locally across all 9 AI coding harnesses and mcp-wrap. In Full Install, lightweight Blackbox and OriginTrail DKG thin-relays add secondary community rules and knowledge provenance with zero heavy local servers, and both can be toggled ON or OFF anytime in Agent Dashboard." }
+          }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -105,6 +128,9 @@
           <span>·</span>
           <span>Zero Telemetry · Zero-PII Edge</span>
         </div>
+        <figure class="guide-hero-cover">
+          <img src="/locktier/assets/guides/guide-neural-layer13.svg" width="1280" height="720" alt="LockTier Layer 13 Local Neural Behavioral AI precision titanium core and optical lattice" loading="eager">
+        </figure>
       </section>
 
       <div class="guide-layout">
@@ -163,7 +189,25 @@ locktier total-scan --json</code></pre>
           <p>Enterprise builds emit secret-free <strong>OCSF v1.1 Detection Finding (<code>class_uid: 2004</code>)</strong> and standard <strong>CEF</strong> events to Microsoft Sentinel, Splunk HEC, QRadar, or Datadog without ever exposing raw file paths, command lines, or user PII.</p>
 
           <h2 id="step-5">5. Honest Boundaries</h2>
-          <p>Behavioral ML scoring is probabilistic and runs in user-space. It complements LockTier's deterministic firewall, DNS, DLP, MCP pinning, and OS hardening layers, and does not replace built-in OS antivirus, kernel EDR, or container sandboxes. See the full <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability &amp; Boundary Matrix ↗</a>.</p>
+          <p>Behavioral ML scoring is probabilistic and runs in user-space. It complements LockTier's deterministic firewall, DNS, DLP, MCP pinning, and OS hardening layers, and does not replace built-in OS antivirus, kernel EDR, or container sandboxes. See the full <a href="https://github.com/a-51-50/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability &amp; Boundary Matrix ↗</a>.</p>
+
+          <section class="guide-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <div class="guide-faq-list">
+              <details class="guide-faq-item" open>
+                <summary>Does Layer 13 Neural Behavioral AI slow down my PC or games?</summary>
+                <p>No. The Rust ONNX sidecar runs on CPU in ~2 ms using ~59 MB RAM (no GPU required), and LockTier automatically silences popup toasts during fullscreen games, borderless fullscreen apps, or Enterprise Zero-Popup Managed Mode.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Does Layer 13 upload my source code, prompts, or files to the cloud?</summary>
+                <p>Never. 99.9% of behavioral scoring completes locally on <code>127.0.0.1</code>. Optional Edge Judge verification for ~0.1% suspicious events sends only an irreversible anonymous numeric signal (zero text, zero paths, zero PII, zero server storage) and is disabled completely in Strict Offline Mode.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>How does Native Neural Pre-Execution work with Umanitek Blackbox and OriginTrail DKG?</summary>
+                <p>LockTier's Native Neural Pre-Execution runs first across all 9 AI harnesses and <code>mcp-wrap</code>. In Full Install, lightweight Blackbox and OriginTrail DKG thin-relays provide secondary rules and verifiable threat provenance with zero heavy local servers, toggleable anytime in Agent Dashboard.</p>
+              </details>
+            </div>
+          </section>
         </article>
 
         <aside class="guide-sidebar" aria-label="Guide quick navigation">
