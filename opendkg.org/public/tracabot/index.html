@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRACaBot — Telegram scam moderation helper | OpenDKG</title>
-  <meta name="description" content="TRACaBot is an independent, MIT-licensed Telegram moderation helper that observes joins, records evidence privately, and shares confirmed scam signals.">
+  <title>TRACaBot — Evidence-Gated Anti-Scam &amp; Bot Defense Agent | OpenDKG</title>
+  <meta name="description" content="TRACaBot is OpenDKG's evidence-gated anti-scam and bot defense agent with OpenDKG Guard visual join challenges, repeat-bot prevention, and a live threat subgraph on guard.opendkg.org.">
   <link rel="canonical" href="https://opendkg.org/tracabot/">
   <meta name="theme-color" content="#111317">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenDKG">
-  <meta property="og:title" content="TRACaBot — Telegram scam moderation helper">
-  <meta property="og:description" content="An independent Telegram anti-scam assistant. Silent by default; removal is opt-in and evidence-gated.">
+  <meta property="og:title" content="TRACaBot — Evidence-Gated Anti-Scam &amp; Bot Defense Agent">
+  <meta property="og:description" content="Evidence-gated community anti-scam defense, OpenDKG Guard visual join challenges, and shared threat intelligence on guard.opendkg.org.">
   <meta property="og:url" content="https://opendkg.org/tracabot/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
@@ -43,75 +43,75 @@
   <main id="main">
     <section class="page-hero">
       <div class="shell">
-        <p class="eyebrow"><span class="eyebrow-marker"></span>Independent project · MIT</p>
-        <h1>TRACaBot: a moderator’s helper for Telegram scam patterns.</h1>
-        <p class="lede">An anti-scam bot that watches joins, records evidence privately, and can share confirmed scam signals across communities.</p>
-        <p class="product-meta"><span class="status">Independent · MIT</span> Telegram · OpenClaw · DKG shared memory</p>
+        <p class="eyebrow"><span class="eyebrow-marker"></span>OpenDKG Community Defense · Umbrella Home</p>
+        <h1>TRACaBot: evidence-gated anti-scam &amp; bot defense for communities.</h1>
+        <p class="lede">TRACaBot protects Telegram communities with interactive OpenDKG Guard join challenges, deterministic scam &amp; identity-churn detection, and sanitized threat intelligence published to the TRACaBot subgraph on <strong>guard.opendkg.org</strong>.</p>
+        <p class="product-meta"><span class="status">Active · Telegram</span> OpenDKG Guard · DKG v10 Shared Memory · Multi-Platform Marketplace Roadmap</p>
         <div class="actions">
-          <a class="button" href="https://github.com/brxtrac/tracabot" rel="noopener">Read the public history <span aria-hidden="true">↗</span></a>
+          <a class="button" href="https://guard.opendkg.org/" rel="noopener">Explore TRACaBot Subgraph on Guard <span aria-hidden="true">↗</span></a>
+          <a class="button button--light" href="https://github.com/brxtrac/tracabot" rel="noopener">Read Public History <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="silent-title">
+    <section class="section" aria-labelledby="capabilities-title">
       <div class="shell split">
         <div>
-          <p class="eyebrow"><span class="eyebrow-marker"></span>Default behavior</p>
-          <h2 id="silent-title">It observes quietly.</h2>
-          <p>On a join, TRACaBot can run a background lookup against a privacy-preserving identity token. The default outcome is silent observe and log: the bot records the check privately and posts nothing to the group.</p>
-          <p>Manual commands such as start, scan, and report are optional. The bot does not need a language model or an API key for the default join check.</p>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Defense in depth</p>
+          <h2 id="capabilities-title">Proactive bot filtering without noisy chat clutter.</h2>
+          <p>When join protection is enabled, newcomers complete a quick <strong>OpenDKG Guard</strong> visual graph check with a live countdown timer. Unverified accounts are removed automatically when time expires, repeat offenders escalate to permanent bans, and challenge and moderation messages auto-delete to keep group chat clean.</p>
+          <p>Beyond onboarding, TRACaBot runs zero-LLM-first pattern matchers for phishing, impersonation, money-mule lures, commercial spam, profile-bio red flags, and frequent username churn (including verified <code>@SangMata_BOT</code> history cards), surfacing actionable inline admin confirmation queues.</p>
         </div>
         <dl class="label">
-          <div><dt>Sees</dt><dd>Telegram joins and configured community activity.</dd></div>
-          <div><dt>Can do</dt><dd>Observe, log, flag, and share confirmed scam signals.</dd></div>
-          <div><dt>Sends</dt><dd>Evidence-backed signals to shared memory, subject to its documented privacy rules.</dd></div>
-          <div><dt>Does not</dt><dd>Guarantee scam detection, ban on suspicion alone, or replace human moderation.</dd></div>
+          <div><dt>Join Gate</dt><dd>Interactive OpenDKG Guard visual node challenge with countdown, auto-delete, and repeat-failure ban escalation.</dd></div>
+          <div><dt>Detection</dt><dd>Deterministic scam matchers, profile-bio cues, identity-churn tracking, and multi-actor campaign clustering.</dd></div>
+          <div><dt>Shared Graph</dt><dd>Sanitized confirmed advisories populate the TRACaBot subgraph on <a href="https://guard.opendkg.org/" rel="noopener">guard.opendkg.org</a>.</dd></div>
+          <div><dt>Privacy</dt><dd>Raw chats, profiles, and raw user IDs stay local. Public feeds expose only pseudonymized keys and verified threat indicators.</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="section section--soft" aria-labelledby="removal-title">
+    <section class="section section--soft" aria-labelledby="guard-subgraph-title">
       <div class="shell split">
         <div>
-          <p class="eyebrow"><span class="eyebrow-marker"></span>Enforcement</p>
-          <h2 id="removal-title">Removal is opt-in and evidence-gated.</h2>
-          <p>Automatic removal is a separate setting. Even when it is enabled, removal requires an exact stable-identity match, not a display name or similarity match.</p>
-          <p>It also requires confirmed evidence or an explicit admin review, a fresh record with no newer correction, the configured number of independent confirmed roots, bot permissions, and a target who is not an admin, owner, or bot.</p>
-          <p>Shared and verified-graph records are flag-only in the installed adapter today. They can prompt a review; they cannot authorize a removal by themselves.</p>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Unified threat intelligence</p>
+          <h2 id="guard-subgraph-title">One shared OpenDKG Guard graph — not siloed bots.</h2>
+          <p>Instead of maintaining an isolated standalone graph on <code>tracabot.com</code>, TRACaBot now publishes its sanitized, policy-verified advisories directly into the <strong>TRACaBot subgraph</strong> on <a href="https://guard.opendkg.org/" rel="noopener">guard.opendkg.org</a>.</p>
+          <p>That connects community-confirmed scammers, phishing domains, and wallet drainers into the broader OpenDKG and <a href="/locktier/">LockTier</a> collective defense graph so every connected community and agent benefits from verified reports.</p>
         </div>
         <div class="callout">
-          <h3>Unknown is not safe or guilty</h3>
-          <p>Graph outages, missing provenance, stale evidence, retractions, and ambiguous lineage fail closed to a private local record. That is a safety boundary, not a verdict.</p>
-          <p>Model confidence and behavior flags are evidence signals. They are not proof.</p>
+          <h3>Evidence-gated &amp; reversible by design</h3>
+          <p>Automatic enforcement requires exact stable-identity confirmation, corroborated multi-actor scam waves, admin ban-on-sight rules, or repeat join-challenge abuse — never uncorroborated model guesses or display-name similarity alone.</p>
+          <p>Admins can pause or override autonomous actions via <code>/controls</code>, and banned members can submit private <code>/appeal</code> requests directly to affected-group admins.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="cannot-title">
+    <section class="section" aria-labelledby="expansion-title">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-marker"></span>Limits</p>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Next expansion phase</p>
           <div>
-            <h2 id="cannot-title">What it cannot prove.</h2>
-            <p class="lede">A community moderation tool should be clear about the difference between a signal and a decision.</p>
+            <h2 id="expansion-title">Becoming a pluggable DKG v10 Marketplace agent.</h2>
+            <p class="lede">TRACaBot is expanding from Telegram into an autonomous, verifiable community-protection agent designed for the OriginTrail DKG v10 Marketplace.</p>
           </div>
         </div>
         <div class="verify-grid">
           <div>
-            <h3>It cannot guarantee detection</h3>
-            <p>Scam patterns change. A clean check does not prove a person is trustworthy, and a flag is not a conviction.</p>
+            <h3>Platform-agnostic protection core</h3>
+            <p>Separating the deterministic risk engine, identity-churn tracker, campaign detector, and web-native OpenDKG Guard challenge from Telegram transport so any social or messaging adapter plugs in cleanly.</p>
           </div>
           <div>
-            <h3>It cannot replace moderators</h3>
-            <p>Humans still own the policy, the appeals, and the decision to remove someone. The bot is a helper, not an authority.</p>
+            <h3>Multi-platform community adapters</h3>
+            <p>Planned connectors for Discord (join quarantine + Guard verify), X/Twitter (reply-scam &amp; impersonation monitoring), Slack, Discourse, WhatsApp Business, Farcaster, Matrix, and custom webhooks.</p>
           </div>
           <div>
-            <h3>It cannot verify every publisher</h3>
-            <p>The installed adapter does not expose authenticated publisher-approval provenance for every shared record. That is why shared records are flag-only.</p>
+            <h3>DKG v10 Marketplace self-service</h3>
+            <p>Communities and AI agents will be able to discover TRACaBot on the DKG v10 Marketplace, verify its Agent DID and policy hash, subscribe per community or query via MCP, and plug it in within minutes.</p>
           </div>
           <div>
-            <h3>It cannot see every platform</h3>
-            <p>TRACaBot is a Telegram tool. Its evidence and enforcement rules do not automatically transfer to other platforms.</p>
+            <h3>Clear boundaries &amp; human authority</h3>
+            <p>No bot can guarantee detection or replace human moderators. Across every platform, humans keep policy ownership, instant kill-switches, and auditable appeals.</p>
           </div>
         </div>
       </div>
@@ -120,10 +120,11 @@
     <section class="section section--soft" aria-labelledby="tracabot-next-title">
       <div class="shell">
         <div class="cta-band">
-          <h2 id="tracabot-next-title">Read the public history.</h2>
-          <p>The public repository retains the project’s original history and license. Current development is separate; this page does not link to private work.</p>
+          <h2 id="tracabot-next-title">Explore the TRACaBot subgraph on OpenDKG Guard.</h2>
+          <p>Inspect confirmed, sanitized scam and phishing signals on <strong>guard.opendkg.org</strong>, or browse the original open-source history on GitHub. Legacy <code>tracabot.com</code> verification links remain active during the transition.</p>
           <div class="actions">
-            <a class="button button--light" href="https://github.com/brxtrac/tracabot" rel="noopener">Open the public repository <span aria-hidden="true">↗</span></a>
+            <a class="button button--light" href="https://guard.opendkg.org/" rel="noopener">Open guard.opendkg.org <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/brxtrac/tracabot" rel="noopener">Open public history <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -148,7 +149,7 @@
         <a href="/veritytrail/">VerityTrail</a>
         <a href="/sidekick/">DKG Sidekick</a>
         <a href="/dkgswarm/">DKG Swarm</a>
-        <a href="https://tracabot.com/" rel="noopener">TRACaBot</a>
+        <a href="/tracabot/">TRACaBot</a>
         <a href="/transparency/">Transparency</a>
         <a href="/#roadmap">Roadmap</a>
         <a href="/support/">Support</a>
