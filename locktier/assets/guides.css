@@ -76,6 +76,7 @@
 .guides-hub-body {
   padding: 2.4rem 0 4.8rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.4rem;
 }
 
@@ -98,6 +99,8 @@
 }
 
 .guide-featured-visual {
+  min-width: 0;
+  max-width: 100%;
   background: radial-gradient(circle at 25% 20%, rgba(56, 189, 248, 0.14), transparent 60%),
               linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(9, 13, 22, 0.96));
   border-right: 1px solid rgba(255, 255, 255, 0.08);
@@ -116,6 +119,8 @@
 }
 
 .guide-featured-content {
+  min-width: 0;
+  max-width: 100%;
   padding: 2rem 2.2rem;
   display: flex;
   flex-direction: column;
@@ -320,10 +325,16 @@
   align-items: start;
 }
 
+.guide-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .guide-main h2 {
   font-size: 1.5rem;
   margin: 2.4rem 0 0.85rem;
   scroll-margin-top: 96px;
+  overflow-wrap: anywhere;
 }
 
 .guide-main h2:first-child {
@@ -335,6 +346,15 @@
   font-size: 0.99rem;
   line-height: 1.72;
   color: #cbd5e1;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.guide-main code,
+.guide-hero-lead code,
+.guides-hub-lead code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .guide-main a {
@@ -362,7 +382,9 @@
   font-size: 0.86rem;
   line-height: 1.62;
   color: #e2e8f0;
+  width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -372,9 +394,15 @@
   padding: 0 !important;
   color: inherit !important;
   font-size: inherit;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .guide-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow-x: auto;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
@@ -420,7 +448,10 @@
   position: sticky;
   top: 96px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .guide-side-card {
@@ -545,7 +576,7 @@
 /* --- Responsive --- */
 @media (max-width: 980px) {
   .guide-featured-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .guide-featured-visual {
@@ -559,7 +590,7 @@
   }
 
   .guide-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding: 1.75rem 0 2.6rem;
   }
@@ -571,13 +602,46 @@
 }
 
 @media (max-width: 680px) {
+  .guides-hub-hero {
+    padding: 2rem 0 1.45rem;
+  }
+
+  .guide-hero {
+    padding: 1.75rem 0 1.4rem;
+  }
+
   .guides-grid,
   .guide-related-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .guide-featured-content {
-    padding: 1.45rem;
+    padding: 1.35rem;
+  }
+
+  .guide-card-body,
+  .guide-related-card,
+  .guide-side-card {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .guide-code {
+    padding: 0.85rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  .guide-table {
+    min-width: 440px;
+    font-size: 0.84rem;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .guide-related-head {
+    flex-wrap: wrap;
   }
 }
 
