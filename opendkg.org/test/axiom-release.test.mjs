@@ -40,7 +40,7 @@ test("build output contains expected site files and excludes LockTier housekeepi
     "locktier/audit.html",
     "locktier/enterprise.html",
     "locktier/guard.html",
-    "locktier/assets/locktier-comparison.jpg",
+    "locktier/assets/locktier-comparison.svg",
   ]) {
     assert.ok(existsSync(path.join(publicDir, required)), `missing ${required} in ${publicDir}`);
   }
