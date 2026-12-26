@@ -78,9 +78,9 @@
             <span class="layer-badge">Architecture</span>
           </div>
           <h3>Edge Thin Relay + Local RAM Engine</h3>
-          <p><strong>LockTier Guard Edge</strong> is the open relay, stateless <strong>Edge Neural Judge</strong> (<code>POST /v1/neural/judge</code>, evaluating irreversible anonymous numeric signals in RAM with zero storage; 60 checks/hr Free · 1,000 checks/hr Pro · 5,000 checks/hr Team &amp; Enterprise), lightweight Blackbox/DKG thin-relay endpoints (active in Full Install with zero heavy local servers), and live 8-cluster threat observatory publishing cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code> + signed <code>/v1/neural/*</code> ONNX bundles).</p>
-          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, resolves 99.9% of Bloom &amp; Layer 13 Neural checks locally in RAM/CPU, escalates only ~0.1% suspicious hits with zero PII, renders a built-in offline Desktop Threat Graph, and stays 100% silent in Strict Offline Mode.</p>
-          <div class="layer-meta">TUF / ECDSA P-256 verified · Zero telemetry by default</div>
+          <p><strong>LockTier Guard Edge</strong> is the open relay, opt-in stateless <strong>Edge Neural Judge</strong> (<code>POST /v1/neural/judge</code>, OFF by default; when enabled, verifies events scoring &ge; 0.35 via irreversible numeric signals in RAM with zero storage; 60 checks/hr Free · 1,000 checks/hr Pro · 5,000 checks/hr Team &amp; Enterprise), lightweight Blackbox/DKG thin-relay endpoints, and live 8-cluster threat observatory publishing cryptographically signed snapshots (<code>manifest</code> + <code>bloom.bin</code> + <code>runtime-shields.json</code> + <code>/v1/blackbox/ruleset</code> + signed <code>/v1/neural/*</code> ONNX bundles).</p>
+          <p><strong>LockTier Guard Local</strong> verifies those signatures on-device, runs 100% of Bloom &amp; Layer 13 Neural scoring locally in RAM/CPU by default (Edge Judge OFF by default), renders a built-in offline Desktop Threat Graph, and silences all passive feed/update GETs in Strict Offline Mode.</p>
+          <div class="layer-meta">TUF / ECDSA P-256 verified · Sharing &amp; Edge Judge OFF by default</div>
         </div>
       </section>
 
@@ -98,7 +98,7 @@
               <span class="layer-badge">Step 01 · Sync</span>
             </div>
             <h3>Signed ~368 KB Snapshot &amp; Neural Model Sync</h3>
-            <p>LockTier periodically downloads the compact SHA-256 &amp; ECDSA P-256 signed Bloom filter (<code>307,800+</code> open-license malware, phishing, crypto-scam, npm/PyPI, and AI IOCs), <strong>17 signed Runtime Shields</strong>, and optional signed <strong>Layer 13 Neural ONNX bundles</strong> (<code>AutoSyncModel</code>) from <code>guard.opendkg.org</code> — sending zero node IDs or tool fingerprints.</p>
+            <p>LockTier periodically downloads (read-only HTTPS GET, silenced in Strict Offline Mode) the compact SHA-256 &amp; ECDSA P-256 signed Bloom filter (<code>307,800+</code> open-license malware, phishing, crypto-scam, npm/PyPI, and AI IOCs), <strong>17 signed Runtime Shields</strong>, and signed <strong>Layer 13 Neural ONNX bundles</strong> (<code>AutoSyncModel</code>, on by default unless toggled off) from <code>guard.opendkg.org</code> — sending zero node IDs or tool fingerprints.</p>
             <div class="layer-meta">Pinned ECDSA P-256 key · Tampered bundles rejected fail-closed</div>
           </article>
 
@@ -169,7 +169,7 @@
     <div class="privacy-notice-inner">
       <p class="privacy-notice-copy">
         <span class="privacy-notice-dot" aria-hidden="true"></span>
-        <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics, and LockTier collects no telemetry.</span>
+        <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (zero outbound traffic in Strict Offline).</span>
       </p>
       <div class="privacy-notice-actions">
         <a class="privacy-notice-link" href="https://opendkg.org/privacy/">Privacy Policy</a>
