@@ -51,8 +51,8 @@
     var statusEl = document.getElementById("tb-live-status");
     try {
       var results = await Promise.allSettled([
-        fetch("https://tracabot.com/.well-known/tracabot-agent.json", { mode: "cors", cache: "no-store" }),
-        fetch("https://tracabot.com/api/public/repnet/receipts", { mode: "cors", cache: "no-store" }),
+        fetch("https://tracabot.opendkg.org/.well-known/tracabot-agent.json", { mode: "cors", cache: "no-store" }),
+        fetch("https://tracabot.opendkg.org/api/public/repnet/receipts", { mode: "cors", cache: "no-store" }),
         fetch("https://guard.opendkg.org/v1/tracabot/advisories", { mode: "cors", cache: "no-store" })
       ]);
 
@@ -96,7 +96,7 @@
       }
 
       if (statusEl && updated) {
-        statusEl.textContent = "Live telemetry verified from tracabot.com & guard.opendkg.org (read-only, zero cookies).";
+        statusEl.textContent = "Live telemetry verified from tracabot.opendkg.org & guard.opendkg.org (read-only, zero cookies).";
       }
     } catch (_) {
       // Keep clean static fallback figures on network errors.

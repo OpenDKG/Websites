@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TRACaBot Platform Setup Guides — Telegram, Discord, Slack, WhatsApp, Matrix, Discourse, X &amp; SDK | OpenDKG</title>
-  <meta name="description" content="Step-by-step production setup instructions for connecting TRACaBot v2.2.1 to Telegram, Discord, Slack, WhatsApp Business, Matrix, Discourse, X/Twitter, Web Chat SDK, and Streamable HTTP MCP.">
+  <meta name="description" content="Step-by-step production setup instructions for connecting TRACaBot v2.2.3 to Telegram, Discord, Slack, WhatsApp Business, Matrix, Discourse, X/Twitter, Web Chat SDK, and Streamable HTTP MCP.">
   <link rel="canonical" href="https://opendkg.org/tracabot/setup/">
   <meta name="theme-color" content="#111317">
   <meta property="og:type" content="website">
@@ -45,7 +45,7 @@
   <main id="main">
     <section class="page-hero">
       <div class="shell">
-        <p class="eyebrow"><span class="eyebrow-marker"></span>TRACaBot v2.2.1 · Production Setup Runbook</p>
+        <p class="eyebrow"><span class="eyebrow-marker"></span>TRACaBot v2.2.3 · Production Setup Runbook</p>
         <h1>Set up TRACaBot on any messaging platform.</h1>
         <p class="lede">Every platform connects to the exact same zero-dependency Node.js <code>&gt;= 22.20.0</code> protection engine — with OpenDKG Guard visual verification, Prompt Injection &amp; NFKC Unicode Smuggling Shield, Behavioral Bot &amp; Raid Shield, bidirectional LockTier Guard IOCs, and strict per-tenant isolation.</p>
         <nav class="tb-subnav" aria-label="TRACaBot sections">
@@ -287,7 +287,7 @@ TRACABOT_LOCKTIER_GUARD_LOOKUP=true</pre>
           <p class="eyebrow"><span class="eyebrow-marker"></span>8 · Web Chat, AI Agents, Farcaster, Twitch &amp; Custom Apps</p>
           <div>
             <h2 id="websdk-title">Drop-in JavaScript SDK, Express middleware, or 12-tool HTTP MCP.</h2>
-            <p class="lede">Embed TRACaBot in-process with zero external dependencies, call remote <code>POST /api/v1/protect</code> over HMAC-SHA256, or connect any AI agent directly to read-only <code>POST https://tracabot.com/mcp</code>.</p>
+            <p class="lede">Embed TRACaBot in-process with zero external dependencies, call remote <code>POST /api/v1/protect</code> over HMAC-SHA256, or connect any AI agent directly to read-only <code>POST https://tracabot.opendkg.org/mcp</code>.</p>
           </div>
         </div>
         <div class="tb-code-card">
@@ -299,7 +299,7 @@ TRACABOT_LOCKTIER_GUARD_LOOKUP=true</pre>
 
 const shield = createChatShield({
   platform: 'webchat',
-  verifyBaseUrl: 'https://tracabot.com',
+  verifyBaseUrl: 'https://tracabot.opendkg.org',
   policy: { profile: 'guard', joinChallengeEnabled: true }
 });
 
@@ -325,7 +325,7 @@ const remote = createRemoteChatShield({
 const verdict = await remote.checkMessage({ channel: { id: 'lobby' }, actor: { id: 'u1' }, text });
 
 // Or connect any MCP client (Claude, Cursor, OpenClaw, DKG Swarm) to:
-// POST https://tracabot.com/mcp  (read-only, zero auth required for free tier)</pre>
+// POST https://tracabot.opendkg.org/mcp  (read-only, zero auth required for free tier)</pre>
         </div>
       </div>
     </section>

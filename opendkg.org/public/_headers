@@ -106,7 +106,7 @@
 
 /tracabot/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://tracabot.com https://guard.opendkg.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://tracabot.opendkg.org https://guard.opendkg.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 /tracabot/prompt.txt
   Content-Type: text/plain; charset=utf-8
