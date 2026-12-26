@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRACaBot Security, Privacy &amp; Evidence Audit | OpenDKG</title>
+  <meta name="description" content="TRACaBot security architecture, privacy-by-construction guarantees, fail-closed enforcement rules, and live RepNet v0 signed SLA receipts.">
+  <link rel="canonical" href="https://opendkg.org/tracabot/audit/">
+  <meta name="theme-color" content="#111317">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenDKG">
+  <meta property="og:title" content="TRACaBot Security, Privacy &amp; Evidence Audit">
+  <meta property="og:description" content="How TRACaBot enforces evidence-gated community defense without leaking private chats, raw user IDs, or model-only guesses.">
+  <meta property="og:url" content="https://opendkg.org/tracabot/audit/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/assets/nav-donate.css">
+  <link rel="stylesheet" href="/assets/subpages-dark.css">
+  <link rel="stylesheet" href="/tracabot/tracabot.css">
+  <link rel="stylesheet" href="/assets/privacy-notice.css">
+  <script src="/assets/privacy-notice.js" defer></script>
+  <script src="/tracabot/tracabot.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell nav-bar">
+      <a class="brand" href="/" aria-label="OpenDKG home">
+        <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#projects">Projects</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/#open-source">Open source</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a class="nav-donate" href="/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+        <a class="nav-github" href="https://github.com/OpenDKG" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow"><span class="eyebrow-marker"></span>TRACaBot Assurance · Evidence &amp; Privacy Boundaries</p>
+        <h1>Security, privacy &amp; fail-closed enforcement audit.</h1>
+        <p class="lede">Every TRACaBot protection rule is built around strict epistemic boundaries: zero raw PII in shared feeds, deterministic fail-closed enforcement, instant admin kill-switches, and independently verifiable <code>repnet.evidence/v0</code> SLA receipts.</p>
+        <nav class="tb-subnav" aria-label="TRACaBot sections">
+          <a href="/tracabot/">Overview</a>
+          <a href="/tracabot/marketplace/">Marketplace &amp; Adapters</a>
+          <a href="/tracabot/audit/" aria-current="page">Security &amp; Evidence Audit</a>
+          <a href="/tracabot/prompt.txt">Universal Agent Prompt</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="invariants-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Hard safety invariants</p>
+          <div>
+            <h2 id="invariants-title">What TRACaBot enforces — and what it refuses to do.</h2>
+            <p class="lede">Automated moderation must never become an opaque blacklist. These invariants are enforced in code and covered by automated regression suites.</p>
+          </div>
+        </div>
+        <div class="verify-grid">
+          <div>
+            <h3>Zero raw PII in public feeds</h3>
+            <p>Raw Telegram/Discord user IDs, display names, message text, profile bios, and private appeals stay inside local SQLite WAL storage. Public advisories on <code>guard.opendkg.org</code> emit only HMAC-pseudonymized keys, verified scam hostnames, and sanitized pattern tags.</p>
+          </div>
+          <div>
+            <h3>Model output never bans alone</h3>
+            <p>Optional LLM reasoning and LockTier Guard solo flags are capped below autonomous ban thresholds. Autonomous enforcement requires corroborated concrete indicators, multi-actor scam waves, admin ban-on-sight phrases, or repeat join-challenge abuse.</p>
+          </div>
+          <div>
+            <h3>Fail-closed on ambiguity</h3>
+            <p>Graph outages, expired attestations, retractions, quoted scam warnings, missing bot rights, or failed admin lookups always fail closed to observe/review — never to silent removal. Admins, owners, and bots are structurally exempt.</p>
+          </div>
+          <div>
+            <h3>Human sovereignty &amp; appeals</h3>
+            <p>Group admins can pause or override autonomous enforcement anytime via <code>/controls</code>. Banned members can initiate private <code>/appeal</code> flows routed exclusively to live admins of the affected group.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="repnet-audit-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Cryptographic accountability</p>
+          <h2 id="repnet-audit-title">Verify TRACaBot’s SLA track record offline with RepNet v0.</h2>
+          <p>TRACaBot signs periodic zero-PII protection delivery bundles using RFC 8785 Canonical JSON (JCS) and Ed25519 under the <code>repnet.evidence/v0</code> schema — rejecting weak small-order Ed25519 keys and chaining each <code>delivery-claim</code> to its <code>agreement</code> digest.</p>
+          <p>Anyone can fetch the live receipts and verify confirmed bans vs. admin overturns independently without trusting a central dashboard.</p>
+        </div>
+        <dl class="label">
+          <div><dt>Evidence Schema</dt><dd><code>repnet.evidence/v0</code> (RFC 8785 JCS + Ed25519)</dd></div>
+          <div><dt>Agent Party ID</dt><dd><code id="tb-audit-party">https://tracabot.com/.well-known/tracabot-agent.json</code></dd></div>
+          <div><dt>Policy Hash</dt><dd><code id="tb-audit-policy-hash">Verifiable SHA-256 in live manifest</code></dd></div>
+          <div><dt>Latest SLA Digest</dt><dd><code id="tb-audit-digest">https://tracabot.com/api/public/repnet/receipts</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="surface-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Network &amp; cryptographic surface</p>
+          <div>
+            <h2 id="surface-title">Strict transport and signature boundaries.</h2>
+          </div>
+        </div>
+        <div class="tb-table-wrap">
+          <table class="tb-table">
+            <thead>
+              <tr>
+                <th>Surface</th>
+                <th>Authentication / Proof</th>
+                <th>Rate &amp; Abuse Controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>POST /mcp</code> (Streamable HTTP)</td>
+                <td>Read-only public free tier + optional signed RepNet <code>payment-evidence</code></td>
+                <td>Per-caller hourly quota, 128 KB body limit, zero mutation tools</td>
+              </tr>
+              <tr>
+                <td><code>/api/public/verify/*</code> (Guard Challenge)</td>
+                <td>One-time cryptographic token + elliptical visual hit-test + 2s human dwell</td>
+                <td>Honeypot field rejection, attempt-bounded reshuffle, IP rate limiter</td>
+              </tr>
+              <tr>
+                <td><code>POST /api/v1/adapters/webhook</code></td>
+                <td>Per-tenant HMAC-SHA256 + 300s timestamp replay guard</td>
+                <td>Operator-provisioned tenants, instant <code>paused</code>/<code>revoked</code> kill-switch</td>
+              </tr>
+              <tr>
+                <td><code>POST /api/v1/adapters/discord/interactions</code></td>
+                <td>Native Ed25519 Discord signature verification</td>
+                <td>Tenant-scoped public key pinning, body size cap</td>
+              </tr>
+              <tr>
+                <td><code>/v1/tracabot/advisories</code> → <code>guard.opendkg.org</code></td>
+                <td>HTTPS-only no-redirect push, bearer token redacted from errors/logs</td>
+                <td>Static benign-domain filter, PII redaction, verified IOC prioritization</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="OpenDKG home">
+          <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+        </a>
+        <p>An independent initiative whose work includes open-source software for privacy, security and everyday use.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/locktier/">LockTier</a>
+        <a href="/desktop/">OpenDKG Desktop</a>
+        <a href="/graph/">DKG Graph Local</a>
+        <a href="/veritytrail/">VerityTrail</a>
+        <a href="/sidekick/">DKG Sidekick</a>
+        <a href="/dkgswarm/">DKG Swarm</a>
+        <a href="/tracabot/">TRACaBot</a>
+        <a href="/transparency/">Transparency</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/support/">Support</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/legal/imprint/">Legal Notice</a>
+        <a href="https://github.com/OpenDKG" rel="noopener">GitHub</a>
+      </nav>
+      <p class="fine">No cookies or analytics. Independent open-source initiative — not affiliated with OriginTrail (Trace Labs), Umanitek, or Agent Blackbox. © 2026 OpenDKG.</p>
+    </div>
+  </footer>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> OpenDKG uses zero cookies or analytics, and LockTier collects no telemetry. Static hosting runs on Cloudflare Pages; optional features connect externally only when enabled.</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/privacy/">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

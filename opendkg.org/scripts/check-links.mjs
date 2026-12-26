@@ -145,6 +145,9 @@ function pageBasics(html, rel = "") {
   if (normRel === "donate/index.html" || normRel === "support/index.html") {
     scriptCheckedHtml = scriptCheckedHtml.replace('<script src="/donate/donate.js" defer></script>', '');
   }
+  if (normRel.startsWith("tracabot/")) {
+    scriptCheckedHtml = scriptCheckedHtml.replace('<script src="/tracabot/tracabot.js" defer></script>', '');
+  }
   if (!projectPage && /<script\b/i.test(scriptCheckedHtml)) errors.push("contains a script element");
   if (!projectPage && /\sstyle="/i.test(html)) errors.push("contains an inline style attribute");
   if (/href="#"/i.test(html)) errors.push('contains a dead href="#"');
