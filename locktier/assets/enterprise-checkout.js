@@ -9,7 +9,7 @@
       monthlyUsd: 8,
       annualUsd: 80,
       fixedSeats: 1,
-      subtitle: "1 human seat · unlimited local AI · 1,000/h cloud second-opinion · 2-Way PII DLP & Vault",
+      subtitle: "1 human seat · unlimited local AI · 1,000 cloud checks/hr · 2-Way PII DLP & Vault",
     },
     team: {
       name: "LockTier Team",
