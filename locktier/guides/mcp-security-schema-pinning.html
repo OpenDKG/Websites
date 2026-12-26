@@ -66,7 +66,7 @@
           {
             "@type": "Question",
             "name": "Does locktier mcp-wrap require administrator rights or upload tool calls to the cloud?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. locktier mcp-wrap runs 100% locally in user-space with zero admin privileges and zero cloud telemetry, writing tamper-evident ECDSA P-256 hash-chained action receipts strictly to your machine." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. locktier mcp-wrap runs 100% locally in user-space with zero admin privileges and no analytics telemetry, writing tamper-evident ECDSA P-256 hash-chained action receipts strictly to your machine." }
           }
         ]
       },
@@ -120,13 +120,13 @@
         <h1>How to Stop MCP Tool Rug-Pulls &amp; Shadow MCP Servers Locally</h1>
         <p class="guide-hero-lead">Audit IDE and repository MCP configurations, enforce SHA-256 schema pinning on stdio MCP servers with <code>locktier mcp-wrap</code>, and verify ECDSA-signed local action receipts — with zero cloud dependency.</p>
         <div class="guide-meta-bar">
-          <span>Updated December 25, 2026</span>
+          <span>Updated December 26, 2026</span>
           <span>·</span>
           <span>5 min read</span>
           <span>·</span>
           <span>Claude Code, Cursor, Codex, Windsurf &amp; OpenCode</span>
           <span>·</span>
-          <span>100% Local</span>
+          <span>Local Enforcement</span>
         </div>
         <figure class="guide-hero-cover">
           <img src="/locktier/assets/guides/guide-mcp-pinning.svg" width="1280" height="720" alt="LockTier SHA-256 MCP schema pinning and ECDSA cryptographic receipt chain artwork" loading="eager">
@@ -225,7 +225,7 @@ locktier mcp-wrap --verify-receipts</code></pre>
             <div class="guide-side-facts">
               <div><strong>Privileges:</strong> Zero admin/root required</div>
               <div><strong>Formal Proof:</strong> Lean 4 verified (<code>R58</code>)</div>
-              <div><strong>Telemetry:</strong> 0 bytes uploaded</div>
+              <div><strong>Telemetry:</strong> No analytics (mcp-wrap uploads 0 bytes; optional cloud feeds OFF in Strict Offline)</div>
               <div><strong>Boundaries:</strong> <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability Matrix ↗</a></div>
             </div>
           </div>
@@ -254,7 +254,7 @@ locktier mcp-wrap --verify-receipts</code></pre>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. No analytics telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
   </div>
 </body>
 </html>

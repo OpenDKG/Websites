@@ -61,7 +61,7 @@
           {
             "@type": "Question",
             "name": "Does Layer 13 upload my files, prompts, or browsing history to the cloud?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. 99.9% of scoring stays 100% local on your CPU. Only ~0.1% suspicious sequences optionally verify via an irreversible anonymous numeric signal with zero text, zero paths, zero PII, and zero server storage — and Strict Offline Mode silences all outbound calls completely." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. By default, 100% of Neural scoring stays strictly local on your CPU — Hybrid Edge Neural Judge is OFF by default. If you explicitly opt in, only suspicious sequences scoring >= 0.35 verify via an anonymous numeric embedding with zero raw text, zero paths, zero PII, and zero server storage — and Strict Offline Mode silences all outbound requests including signed model sync." }
           },
           {
             "@type": "Question",
@@ -118,15 +118,15 @@
         <a class="guide-breadcrumb" href="/locktier/guides/">← All Engineering Guides</a>
         <div class="eyebrow"><span class="eyebrow-marker"></span> ARCHITECTURE GUIDE · LAYER 13 (LOCKTIER NEURAL AI)</div>
         <h1>Layer 13: Local Neural Behavioral AI, Native Pre-Execution &amp; OCSF/CEF SIEM</h1>
-        <p class="guide-hero-lead">How LockTier resolves 99.9% of behavioral scoring locally on your CPU via the open-source Rust sidecar <code>locktier-neurald</code> (~2 ms latency, ~59 MB RAM), guards all 11 AI coding harnesses before tool execution, and optionally verifies ~0.1% suspicious events with zero PII on <code>guard.opendkg.org/v1/neural/judge</code>.</p>
+        <p class="guide-hero-lead">How LockTier runs 100% local behavioral scoring by default via the open-source Rust sidecar <code>locktier-neurald</code> (~2 ms latency, ~59 MB RAM), guards all 11 AI coding harnesses before tool execution, and offers an opt-in (OFF by default) Hybrid Edge Neural Judge on <code>guard.opendkg.org/v1/neural/judge</code>.</p>
         <div class="guide-meta-bar">
-          <span>Updated December 25, 2026</span>
+          <span>Updated December 26, 2026</span>
           <span>·</span>
           <span>5 min read</span>
           <span>·</span>
           <span>Windows, macOS &amp; Linux (Full, Partial, Slim &amp; Enterprise)</span>
           <span>·</span>
-          <span>Zero Telemetry · Zero-PII Edge</span>
+          <span>100% Local Default · Opt-In Edge</span>
         </div>
         <figure class="guide-hero-cover">
           <img src="/locktier/assets/guides/guide-neural-layer13.svg" width="1280" height="720" alt="LockTier Layer 13 Local Neural Behavioral AI precision titanium core and optical lattice" loading="eager">
@@ -148,7 +148,7 @@
           <ul>
             <li><strong>Loopback-only IPC:</strong> Binds strictly to <code>127.0.0.1</code> (non-loopback endpoints are rejected fail-closed) with zero background console window flashes.</li>
             <li><strong>Lightweight CPU footprint:</strong> Runs at <strong>~2 ms</strong> local CPU latency and <strong>~59 MB RAM</strong> with zero memory leaks under sustained load, memory-safe model verification, and strict input bounds.</li>
-            <li><strong>Three connected protection surfaces:</strong> Guards <strong>AI Agents &amp; MCP</strong> (Native Pre-Execution across all 11 AI harnesses before optional secondary rules), <strong>Device Shield</strong> (Hybrid ClickFix/FileFix verification for disguised clipboard lures), and <strong>Live Network Flows</strong> — surfacing plain-language explanations in <strong>Neural Dashboard</strong>.</li>
+            <li><strong>Five live protection surfaces:</strong> Scores <strong>AI Agents &amp; MCP tool calls</strong> (<code>mcp_agent_tool</code> across all 11 Python-free harnesses), <strong>MCP tool responses</strong> (<code>gateway_dlp</code>), <strong>Clipboard Shield</strong> (<code>clipboard_event</code> for disguised ClickFix/FileFix lures), <strong>Process Spawns</strong> (<code>process_spawn</code>), and <strong>Live Network Flows</strong> (<code>network_flow</code>) — surfacing plain-language explanations in <strong>Neural Dashboard</strong>. (DNS filtering and the HTTP AI Gateway currently run deterministic rule engines.)</li>
             <li><strong>User-confirmed Safe Quarantine &amp; Direct Critical Alerts:</strong> High-confidence alerts show a clickable toast (silenced in fullscreen gaming or Enterprise Zero-Popup Mode) that jumps directly to the exact finding in the right-hand Inspector, where you can review details and explicitly confirm Safe Quarantine (<code>.quar</code>, never silent auto-delete).</li>
           </ul>
 
@@ -167,17 +167,17 @@ locktier neural sync
 # Run a complete cross-layer Total Scan (OS hardening, extensions, MCP, Neural integrity)
 locktier total-scan --json</code></pre>
 
-          <p>Automatic updates can be toggled anytime via the <strong>Auto-sync signed models</strong> checkbox on the Neural Dashboard, and are completely silenced when <code>LOCKTIER_OFFLINE=1</code> or Enterprise MDM <code>forceStrictOffline</code> is active.</p>
+          <p><strong>Auto-sync signed models</strong> (read-only <code>GET</code> against <code>guard.opendkg.org/v1/neural/*</code>) is enabled by default to keep signed ONNX bundles up to date, can be toggled OFF anytime on the Neural Dashboard, and is completely silenced when <code>LOCKTIER_OFFLINE=1</code> or Enterprise MDM <code>forceStrictOffline</code> is active.</p>
 
-          <h2 id="step-3">3. Hybrid 2-Stage Edge Judge, Open-Core Licensing &amp; Zero-PII Sharing</h2>
-          <p>Just like LockTier Guard's local Bloom filter + <code>/v1/check</code> design, Layer 13 uses a transparent <strong>Hybrid 2-Stage Bridge</strong>: <strong>99.9% of events stay 100% local</strong> inside the air-gapped <code>127.0.0.1</code> sidecar. Only ~0.1% suspicious sequences optionally verify via an <strong>irreversible anonymous numeric signal</strong> (zero text, zero file paths, zero usernames, zero device IDs, zero server storage) on the stateless <strong>LockTier Edge Neural Judge</strong> at <code>POST https://guard.opendkg.org/v1/neural/judge</code> (<strong>60 checks/hr Free · 1,000 checks/hr Pro ($8/mo) · 5,000 checks/hr Team &amp; Enterprise</strong> via offline <code>islic1.</code> keys). You can disable Edge verification in 1 click on the Neural Dashboard, and it is automatically silenced in Strict Offline Mode.</p>
+          <h2 id="step-3">3. Opt-In Hybrid Edge Judge, Open-Core Licensing &amp; Zero-PII Sharing</h2>
+          <p>Layer 13 runs <strong>100% locally by default</strong> inside the air-gapped <code>127.0.0.1</code> sidecar — the optional <strong>Hybrid Edge Neural Judge</strong> is <strong>OFF by default</strong>. If you explicitly opt in on the Neural Dashboard, only suspicious sequences reaching a local risk score <code>&gt;= 0.35</code> verify via an <strong>anonymous numeric embedding</strong> (no raw text, file paths, usernames, device IDs, or server storage) on the stateless <code>POST https://guard.opendkg.org/v1/neural/judge</code> endpoint (<strong>60 checks/hr Free · 1,000 checks/hr Pro ($8/mo) · 5,000 checks/hr Team &amp; Enterprise</strong> via offline signed license keys). Edge verification is automatically silenced in Strict Offline Mode.</p>
 
           <p>LockTier follows a clear <strong>Open-Core</strong> model: the entire client, Desktop UI, CLI, <code>locktier-neurald</code> Rust sidecar, and verification code are open source under <strong>GPL-3.0-or-later</strong> in <a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">OpenDKG/LockTier ↗</a> (created by <a href="https://github.com/a-51-50" target="_blank" rel="noopener noreferrer">a-51-50</a>). Pre-trained signed ONNX weights distributed via <code>guard.opendkg.org/v1/neural/*</code> are free for personal non-commercial use under <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/NEURAL_MODEL_LICENSE.md" target="_blank" rel="noopener noreferrer">NEURAL_MODEL_LICENSE.md ↗</a>, while commercial redistribution, private Edge Judge capacity, and enterprise governance require a commercial license.</p>
 
           <p><strong>Neural Pattern Sharing is OFF by default.</strong> If you explicitly enable sharing on the Neural Dashboard, LockTier transmits only strict allowlisted fixed enums (attack family, confidence bucket, OS class, and model version) — zero file names, zero paths, zero command lines, zero usernames, and zero IP addresses — to the <strong>8th LockTier Guard Observatory cluster</strong> (<a href="https://guard.opendkg.org/?focus=neural" target="_blank" rel="noopener noreferrer">guard.opendkg.org/?focus=neural ↗</a>).</p>
 
           <h2 id="step-4">4. Enterprise MDM Lock &amp; OCSF v1.1 / CEF SIEM Export</h2>
-          <p>With a verified offline Enterprise <code>islic1.</code> license, security teams unlock machine-wide Neural governance under <strong>Enterprise → Policies &amp; Compliance</strong> and <code>managed-policy.json</code>:</p>
+          <p>With a verified offline signed Enterprise license, security teams unlock machine-wide Neural governance under <strong>Enterprise → Policies &amp; Compliance</strong> and <code>managed-policy.json</code>:</p>
 
           <pre class="guide-code"><code>{
   "lockProtectionOn": true,
@@ -200,7 +200,7 @@ locktier total-scan --json</code></pre>
               </details>
               <details class="guide-faq-item">
                 <summary>Does Layer 13 upload my source code, prompts, or files to the cloud?</summary>
-                <p>Never. 99.9% of behavioral scoring completes locally on <code>127.0.0.1</code>. Optional Edge Judge verification for ~0.1% suspicious events sends only an irreversible anonymous numeric signal (zero text, zero paths, zero PII, zero server storage) and is disabled completely in Strict Offline Mode.</p>
+                <p>Never. By default, 100% of behavioral scoring completes locally on <code>127.0.0.1</code> with Hybrid Edge Neural Judge OFF by default. If you opt in, only suspicious events (local score <code>&gt;= 0.35</code>) send an anonymous numeric embedding (no raw text, paths, PII, or server storage), and Strict Offline Mode blocks all outbound traffic.</p>
               </details>
               <details class="guide-faq-item">
                 <summary>How does Native Neural Pre-Execution work with Umanitek Blackbox and OriginTrail DKG?</summary>
@@ -256,7 +256,7 @@ locktier total-scan --json</code></pre>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. No analytics telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
   </div>
 </body>
 </html>

@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Stop Cursor &amp; Claude Code from Leaking Secrets and PII (100% Local)">
-  <meta name="twitter:description" content="Run local 2-Way PII DLP, mcp-wrap schema pinning, and a host-pinned Secret Vault for AI coding agents — zero cloud proxy, zero telemetry.">
+  <meta name="twitter:description" content="Run local 2-Way PII DLP, mcp-wrap schema pinning, and a host-pinned Secret Vault for AI coding agents — no cloud proxy, no analytics telemetry.">
   <meta name="twitter:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
   <link rel="canonical" href="https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp">
   <meta property="og:url" content="https://opendkg.org/locktier/guides/cursor-claude-code-local-dlp">
@@ -120,13 +120,13 @@
         <h1>How to Stop Cursor, Claude Code &amp; Codex from Leaking Secrets and PII (100% Local)</h1>
         <p class="guide-hero-lead">Deploy a 100% local 2-Way PII DLP gateway with Rehydration Boundary, host-pinned Secret Vault, fail-closed <code>mcp-wrap</code> SHA-256 schema pinning, and <code>LT-AI-001..008</code> repo/workstation scanning — without touching CrowdStrike, Defender, or your corporate VPN.</p>
         <div class="guide-meta-bar">
-          <span>Updated December 25, 2026</span>
+          <span>Updated December 26, 2026</span>
           <span>·</span>
           <span>6 min read</span>
           <span>·</span>
           <span>Applies to Windows, macOS &amp; Linux (<code>locktier</code> CLI &amp; Desktop)</span>
           <span>·</span>
-          <span>Zero Cloud Telemetry</span>
+          <span>No Analytics Telemetry</span>
         </div>
         <figure class="guide-hero-cover">
           <img src="/locktier/assets/guides/guide-ai-dlp-vault.svg" width="1280" height="720" alt="LockTier local 2-Way AI DLP gateway and host-pinned Secret Vault illustration" loading="eager">
@@ -161,6 +161,8 @@ curl -fsSL https://raw.githubusercontent.com/OpenDKG/LockTier/main/scripts/insta
   --listen http://127.0.0.1:47180/ \
   --redact --pii-dlp \
   --dlp-rules ./org-codenames.json</code></pre>
+
+          <p><strong>Edition breakdown:</strong> Outbound secret redaction (<code>--redact</code>) and the host-pinned Secret Vault are free in Community (GPL-3.0); 2-Way PII DLP (<code>--pii-dlp</code>) unlocks with <strong>Pro ($8/mo)</strong>; custom organization rules (<code>--dlp-rules</code>) unlock with <strong>Team ($15/seat/mo)</strong> or Enterprise. Note that the HTTP Gateway runs deterministic redaction and vault engines (Layer 13 Neural scoring inspects MCP responses and native agent hooks).</p>
 
           <ul>
             <li><strong>Anti-DNS-Rebinding Protection:</strong> Strictly requires loopback <code>Host</code> headers (<code>127.0.0.1</code> / <code>localhost</code> / <code>[::1]</code>) and blocks browser <code>Origin</code> requests with HTTP <code>403</code> fail-closed.</li>
@@ -254,9 +256,9 @@ locktier mcp-wrap --verify-receipts</code></pre>
             <h3>Quick Facts</h3>
             <div class="guide-side-facts">
               <div><strong>EDR Conflict:</strong> None (<code>--profile ai-only</code>)</div>
-              <div><strong>Telemetry:</strong> 0 bytes uploaded</div>
+              <div><strong>Telemetry:</strong> No analytics (Strict Offline supported; prompts never sent to LockTier)</div>
               <div><strong>Platforms:</strong> Win x64, Linux, macOS ARM/Intel</div>
-              <div><strong>Test Suite:</strong> 4,600+ automated tests (0.00% dev FP)</div>
+              <div><strong>Test Suite:</strong> 4,700+ automated tests (0.00% dev FP)</div>
               <div><strong>Audit:</strong> <a href="/locktier/audit.html">116 rounds &amp; 5 Lean 4 proofs →</a></div>
               <div><strong>Boundaries:</strong> <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener noreferrer">Capability Matrix ↗</a></div>
             </div>
@@ -286,7 +288,7 @@ locktier mcp-wrap --verify-receipts</code></pre>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Zero telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. No analytics telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/audit.html">Audit</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
   </div>
 </body>
 </html>
