@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
   <meta property="og:title" content="LockTier Enterprise — Local AI DLP Gateway, EU AI Act Compliance &amp; Self-Hosted Fleet">
-  <meta property="og:description" content="Zero machine-identity tax: priced per human developer with unlimited AI agents &amp; MCP servers. Pro ($8/mo), AI DevSecOps ($12/dev/mo), Web3 Shield ($19/seat/mo), and EU Sovereign Enterprise.">
+  <meta property="og:description" content="Zero machine-identity tax: priced per human developer with unlimited AI agents &amp; MCP servers. Free ($0), Pro ($8/mo), Team ($15/seat/mo), and Enterprise (Custom SLA).">
   <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-enterprise-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LockTier Enterprise — Local AI DLP Gateway, EU AI Act Compliance &amp; Self-Hosted Fleet">
@@ -27,10 +27,9 @@
     "url": "https://opendkg.org/locktier/enterprise.html",
     "description": "Zero-telemetry commercial AI DevSecOps, Individual Pro, Web3 Team Shield, and EU Sovereign Enterprise security packs featuring per-human pricing (unlimited local AI agents & MCP servers), 2-way PII DLP, host-pinned Agent Secret Vault, Multi-Rail x402/ERC-8183/MPP Payment Guard, EU AI Act/NIS2/DORA signed offline attestations, and a self-hosted Fleet Console.",
     "offers": [
-      { "@type": "Offer", "name": "Community", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Individual Pro", "price": "8", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "AI DevSecOps", "price": "12", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Web3 & Team Shield", "price": "19", "priceCurrency": "USD" }
+      { "@type": "Offer", "name": "Community (Free)", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "LockTier Pro", "price": "8", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "LockTier Team", "price": "15", "priceCurrency": "USD" }
     ],
     "provider": {
       "@type": "Organization",
@@ -55,6 +54,7 @@
   <link rel="stylesheet" href="assets/sovereign-theme.css">
   <script src="assets/site.js" defer></script>
   <script src="assets/privacy-notice.js" defer></script>
+  <script src="assets/enterprise-checkout.js" defer></script>
 </head>
 <body class="home-page" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -111,10 +111,12 @@
           <p>Unlike NHI and secrets vendors that charge <strong>$20+/month per machine identity</strong>, LockTier licenses only human seats — every developer runs unlimited local coding agents and MCP servers at zero extra cost. Commercial invoicing via <strong>M3VC FZE</strong>.</p>
         </div>
 
+        <div id="lt-checkout-banner" class="checkout-banner" role="status" hidden></div>
+
         <div class="ent-plans-grid ent-plans-grid-4">
           <article class="plan-card">
             <div class="plan-tier">
-              <h3>Community</h3>
+              <h3>Free</h3>
               <span class="layer-badge">GPL-3.0</span>
             </div>
             <div class="plan-price">$0<span>/ forever</span></div>
@@ -123,50 +125,49 @@
               <li><span class="plan-check">✓</span><span>Windows, macOS &amp; Linux app + CLI</span></li>
               <li><span class="plan-check">✓</span><span>All 13 local protection layers (incl. Neural AI)</span></li>
               <li><span class="plan-check">✓</span><span>Local AI Gateway, Vault &amp; repo scan</span></li>
-              <li><span class="plan-check">✓</span><span>Public LockTier Guard intelligence</span></li>
+              <li><span class="plan-check">✓</span><span>60/h Hybrid Edge Judge &amp; public Guard feed</span></li>
             </ul>
             <div class="plan-cta-wrap">
               <a class="button" href="https://github.com/OpenDKG/LockTier/releases/latest" target="_blank" rel="noopener noreferrer">Download Free <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             </div>
           </article>
 
-          <article class="plan-card is-featured">
+          <article class="plan-card">
             <div class="plan-tier">
-              <h3>AI DevSecOps</h3>
-              <span class="ent-badge-pill">Zero EDR Conflict</span>
+              <h3>Pro</h3>
+              <span class="layer-badge badge-new">Solo &amp; Power Users</span>
             </div>
-            <div class="plan-price">$12<span>/ human dev / mo</span></div>
-            <p class="plan-desc"><strong>Or $199/mo flat (up to 20 devs).</strong> Unlimited local AI agents &amp; MCP servers without touching OS Firewall or VPN.</p>
+            <div class="plan-price">$8<span>/ mo · or $80/yr</span></div>
+            <p class="plan-desc">For solo developers, AI builders &amp; Web3 operators who want full local DLP and high-speed Edge verification.</p>
             <ul class="plan-list">
-              <li><span class="plan-check">✓</span><span>AI-only CLI &amp; local Gateway profile</span></li>
-              <li><span class="plan-check">✓</span><span>2-Way PII DLP &amp; custom org rules</span></li>
-              <li><span class="plan-check">✓</span><span>Host-pinned Vault &amp; 5,000/h Edge Judge</span></li>
-              <li><span class="plan-check">✓</span><span>Shadow MCP, CI scanner &amp; MPP/x402 guard</span></li>
-              <li><span class="plan-check">✓</span><span>Offline commercial license key</span></li>
+              <li><span class="plan-check">✓</span><span>Everything in Free (13 local layers)</span></li>
+              <li><span class="plan-check">✓</span><span><strong>1,000/h</strong> private Hybrid Edge Neural Judge</span></li>
+              <li><span class="plan-check">✓</span><span>2-Way PII DLP &amp; Host-Pinned Secret Vault</span></li>
+              <li><span class="plan-check">✓</span><span>Commercial signed MCP, ClickFix &amp; drainer feeds</span></li>
+              <li><span class="plan-check">✓</span><span>Instant offline <code>islic1.</code> key via email</span></li>
             </ul>
             <div class="plan-cta-wrap">
-              <a class="button button-primary" href="https://buy.stripe.com/9B63cx92X3Lrh1u9A6cfK0f" target="_blank" rel="noopener noreferrer">Subscribe Online <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-              <a class="text-link" style="display:inline-block;margin-top:0.55rem;font-size:0.84rem" href="mailto:corporate@m3vc.org?subject=LockTier%20AI%20DevSecOps%20Pilot">Or request a 30-day team pilot →</a>
+              <a class="button" href="#checkout" data-select-plan="pro">Configure &amp; Buy Pro <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             </div>
           </article>
 
-          <article class="plan-card">
+          <article class="plan-card is-featured">
             <div class="plan-tier">
-              <h3>Web3 &amp; Team</h3>
-              <span class="layer-badge badge-new">Crypto &amp; Teams</span>
+              <h3>Team</h3>
+              <span class="ent-badge-pill">AI DevSecOps + Web3</span>
             </div>
-            <div class="plan-price">$19<span>/ human seat / mo</span></div>
-            <p class="plan-desc"><strong>Or $2,900/yr (up to 15 seats).</strong> Unlimited local agents &amp; bots — endpoint, wallet &amp; escrow defense for Web3 desks.</p>
+            <div class="plan-price">$15<span>/ human seat / mo</span></div>
+            <p class="plan-desc"><strong>Or $150/seat/yr (2 mo free).</strong> Unlimited local AI agents, bots &amp; MCP servers — zero EDR or VPN conflict.</p>
             <ul class="plan-list">
-              <li><span class="plan-check">✓</span><span>Everything in AI DevSecOps</span></li>
-              <li><span class="plan-check">✓</span><span>Multi-Rail x402 · ERC-8183 · Stripe MPP Guard</span></li>
-              <li><span class="plan-check">✓</span><span>ClickFix, clipper &amp; 12-browser wallet guard</span></li>
-              <li><span class="plan-check">✓</span><span>Self-hosted Fleet Console</span></li>
-              <li><span class="plan-check">✓</span><span>Commercial LockTier Guard scam feed</span></li>
+              <li><span class="plan-check">✓</span><span>Everything in Pro + custom ReDoS-proof org DLP</span></li>
+              <li><span class="plan-check">✓</span><span><strong>5,000/h</strong> Hybrid Edge Judge &amp; Shadow MCP CI scan</span></li>
+              <li><span class="plan-check">✓</span><span>Multi-Rail x402 · ERC-8183 · Stripe MPP &amp; 12-browser guard</span></li>
+              <li><span class="plan-check">✓</span><span>CEF &amp; OCSF v1.1 SIEM + Self-Hosted Fleet Console</span></li>
+              <li><span class="plan-check">✓</span><span>1 multi-seat offline <code>islic1.</code> key for your whole team</span></li>
             </ul>
             <div class="plan-cta-wrap">
-              <a class="button" href="https://buy.stripe.com/3cI5kFdjd4Pv9z24fMcfK0e" target="_blank" rel="noopener noreferrer">Subscribe Online <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-              <a class="text-link" style="display:inline-block;margin-top:0.55rem;font-size:0.84rem" href="mailto:corporate@m3vc.org?subject=LockTier%20Web3%20%26%20Team%20Shield%20Pilot">Or request team invoice / pilot →</a>
+              <a class="button button-primary" href="#checkout" data-select-plan="team">Configure &amp; Buy Team <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a class="text-link" style="display:inline-block;margin-top:0.55rem;font-size:0.84rem" href="mailto:corporate@m3vc.org?subject=LockTier%20Team%2030-Day%20Pilot">Or request a 30-day team pilot →</a>
             </div>
           </article>
 
@@ -176,13 +177,13 @@
               <span class="layer-badge">Custom SLA</span>
             </div>
             <div class="plan-price">Custom<span>/ deployment &amp; SLA</span></div>
-            <p class="plan-desc">For larger organizations needing unattended MDM, custom SIEM pipelines, private LockTier Guard VPC relays, and dedicated SLA.</p>
+            <p class="plan-desc">For regulated SMEs, MSPs &amp; banks needing unattended MDM locks, compliance packs, and private VPC relays.</p>
             <ul class="plan-list">
-              <li><span class="plan-check">✓</span><span>All 13 layers + silent &amp; GUI Enterprise MDM</span></li>
+              <li><span class="plan-check">✓</span><span>Everything in Team + silent &amp; GUI Enterprise MDM</span></li>
               <li><span class="plan-check">✓</span><span>MDM <code>forceNeuralGuardOn</code> &amp; Zero-Popup Mode</span></li>
-              <li><span class="plan-check">✓</span><span>OCSF v1.1 (<code>class_uid 2004</code>) &amp; CEF SIEM</span></li>
-              <li><span class="plan-check">✓</span><span>EU AI Act / NIS2 / DORA / UAE PDPL bundles</span></li>
-              <li><span class="plan-check">✓</span><span>5,000/h Neural Judge, VPC Guard &amp; SLA</span></li>
+              <li><span class="plan-check">✓</span><span>EU AI Act / NIS2 / DORA / UAE PDPL signed bundles</span></li>
+              <li><span class="plan-check">✓</span><span>Private VPC LockTier Guard relay &amp; air-gap mode</span></li>
+              <li><span class="plan-check">✓</span><span>Dedicated SLA, B2B invoicing &amp; security pack</span></li>
             </ul>
             <div class="plan-cta-wrap">
               <a class="button" href="mailto:corporate@m3vc.org?subject=LockTier%20Enterprise%20Custom%20Inquiry">Contact Sales <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
@@ -190,15 +191,83 @@
           </article>
         </div>
 
-        <div class="pilot-callout" style="margin-bottom:1.15rem">
-          <div class="pilot-callout-copy">
-            <span class="ent-badge-pill">Solo Developers &amp; AI / Web3 Operators</span>
-            <h3>LockTier Pro — $8 / mo or $80 / yr (Instant Offline Key Delivery)</h3>
-            <p>Keep 100% local privacy while unlocking <strong>1,000/hour private Hybrid Edge Neural Judge verification</strong> (vs. 60/h Community), commercial signed MCP/ClickFix/drainer threat feeds, 2-Way PII DLP &amp; Vault, and an offline ECDSA-signed <code>islic1.</code> Pro license key emailed automatically right after Stripe checkout.</p>
-          </div>
-          <div class="pilot-callout-actions" style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center">
-            <a class="button button-primary" href="https://buy.stripe.com/5kQeVf6UP5Tz3aEbIecfK0c" target="_blank" rel="noopener noreferrer">Buy Pro — $8 / mo <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-            <a class="button" href="https://buy.stripe.com/dRm14p7YT81H8uY6nUcfK0d" target="_blank" rel="noopener noreferrer">Buy Annual — $80 / yr <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+        <div id="checkout" class="checkout-card" aria-labelledby="cfg-title">
+          <div id="lt-checkout-configurator">
+            <span class="ent-badge-pill">Instant Self-Serve Checkout · Zero Phone-Home Offline Key</span>
+            <h3 id="cfg-title" style="margin:0.55rem 0 0.25rem;font-size:1.25rem">Configure your seats &amp; duration — pay exact total on Stripe</h3>
+            <p class="plan-desc">Choose your plan, number of human seats, and Monthly, Annual (2 months free), or Prepaid one-time months. Your signed offline <code>islic1.</code> key is emailed automatically within 60 seconds.</p>
+
+            <div class="checkout-grid">
+              <div class="checkout-controls">
+                <div class="cfg-group">
+                  <span class="cfg-label">1. Select Plan</span>
+                  <div class="cfg-pills">
+                    <button type="button" class="cfg-pill" data-cfg-plan="pro" aria-pressed="false">Pro · $8 / mo</button>
+                    <button type="button" class="cfg-pill is-active" data-cfg-plan="team" aria-pressed="true">Team · $15 / seat / mo</button>
+                  </div>
+                </div>
+
+                <div class="cfg-group">
+                  <span class="cfg-label">2. Billing Period</span>
+                  <div class="cfg-pills">
+                    <button type="button" class="cfg-pill is-active" data-cfg-billing="monthly" aria-pressed="true">Monthly (Subscription)</button>
+                    <button type="button" class="cfg-pill" data-cfg-billing="annual" aria-pressed="false">Annual (Save 17% · 2 mo free)</button>
+                    <button type="button" class="cfg-pill" data-cfg-billing="prepaid" aria-pressed="false">Prepaid One-Time (1–24 mo)</button>
+                  </div>
+                </div>
+
+                <div class="cfg-group" id="cfg-seats-row">
+                  <label class="cfg-label" for="cfg-seats-input">3. Human Seats (unlimited local AI agents per seat)</label>
+                  <div class="cfg-stepper-row">
+                    <div class="cfg-stepper">
+                      <button type="button" id="cfg-seats-dec" aria-label="Decrease seats">−</button>
+                      <input type="number" id="cfg-seats-input" min="1" max="500" value="5" inputmode="numeric">
+                      <button type="button" id="cfg-seats-inc" aria-label="Increase seats">+</button>
+                    </div>
+                    <div class="cfg-pills">
+                      <button type="button" class="cfg-pill" data-seat-preset="1">1</button>
+                      <button type="button" class="cfg-pill is-active" data-seat-preset="5">5</button>
+                      <button type="button" class="cfg-pill" data-seat-preset="10">10</button>
+                      <button type="button" class="cfg-pill" data-seat-preset="25">25</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cfg-group" id="cfg-months-row" hidden>
+                  <label class="cfg-label" for="cfg-months-input">Prepaid Duration (Months — One-Time, No Auto-Renewal)</label>
+                  <div class="cfg-stepper-row">
+                    <div class="cfg-stepper">
+                      <button type="button" id="cfg-months-dec" aria-label="Decrease months">−</button>
+                      <input type="number" id="cfg-months-input" min="1" max="24" value="6" inputmode="numeric">
+                      <button type="button" id="cfg-months-inc" aria-label="Increase months">+</button>
+                    </div>
+                    <div class="cfg-pills">
+                      <button type="button" class="cfg-pill" data-month-preset="1">1 mo</button>
+                      <button type="button" class="cfg-pill" data-month-preset="3">3 mo</button>
+                      <button type="button" class="cfg-pill is-active" data-month-preset="6">6 mo</button>
+                      <button type="button" class="cfg-pill" data-month-preset="12">12 mo (2 free)</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cfg-group">
+                  <label class="cfg-label" for="cfg-org-input">Organization / Name on License (Optional)</label>
+                  <input type="text" id="cfg-org-input" class="cfg-input" maxlength="120" placeholder="e.g. Acme Engineering GmbH">
+                </div>
+              </div>
+
+              <div class="checkout-summary">
+                <div class="cfg-summary-plan" id="cfg-summary-plan">LockTier Team</div>
+                <div class="cfg-summary-total" id="cfg-summary-total">$75 USD</div>
+                <div class="cfg-summary-period" id="cfg-summary-period">/ month (auto-renews · cancel anytime)</div>
+                <div class="cfg-summary-detail" id="cfg-summary-detail">LockTier Team · 5 human seats · $15/seat/mo</div>
+                <div class="cfg-error" id="cfg-error" role="alert" hidden></div>
+                <button type="button" id="cfg-submit-btn" class="button button-primary">Continue to Stripe Checkout →</button>
+                <div class="cfg-summary-note" id="cfg-summary-note">
+                  Delivers 1 signed offline <code>islic1.</code> key valid for all 5 workstations (unlimited local AI agents). Emailed automatically from <code>licenses@auth.opendkg.org</code>.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
