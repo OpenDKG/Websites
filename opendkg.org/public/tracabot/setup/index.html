@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TRACaBot Platform Setup Guides — Telegram, Discord, Slack, WhatsApp, Matrix, Discourse, X &amp; SDK | OpenDKG</title>
+  <meta name="description" content="Step-by-step production setup instructions for connecting TRACaBot v2.2.1 to Telegram, Discord, Slack, WhatsApp Business, Matrix, Discourse, X/Twitter, Web Chat SDK, and Streamable HTTP MCP.">
+  <link rel="canonical" href="https://opendkg.org/tracabot/setup/">
+  <meta name="theme-color" content="#111317">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenDKG">
+  <meta property="og:title" content="TRACaBot Platform Setup Guides">
+  <meta property="og:description" content="Deploy TRACaBot across Telegram, Discord, Slack, WhatsApp Business, Matrix, Discourse, X/Twitter, Web Chat, and AI agents with zero external npm dependencies.">
+  <meta property="og:url" content="https://opendkg.org/tracabot/setup/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon-opendkg.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/assets/nav-donate.css">
+  <link rel="stylesheet" href="/assets/subpages-dark.css">
+  <link rel="stylesheet" href="/tracabot/tracabot.css">
+  <link rel="stylesheet" href="/assets/privacy-notice.css">
+  <script src="/assets/privacy-notice.js" defer></script>
+  <script src="/tracabot/tracabot.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell nav-bar">
+      <a class="brand" href="/" aria-label="OpenDKG home">
+        <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#projects">Projects</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/#open-source">Open source</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a class="nav-donate" href="/support/"><span class="nav-heart" aria-hidden="true">&#9829;</span>Support</a>
+        <a class="nav-github" href="https://github.com/OpenDKG" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="shell">
+        <p class="eyebrow"><span class="eyebrow-marker"></span>TRACaBot v2.2.1 · Production Setup Runbook</p>
+        <h1>Set up TRACaBot on any messaging platform.</h1>
+        <p class="lede">Every platform connects to the exact same zero-dependency Node.js <code>&gt;= 22.20.0</code> protection engine — with OpenDKG Guard visual verification, Prompt Injection &amp; NFKC Unicode Smuggling Shield, Behavioral Bot &amp; Raid Shield, bidirectional LockTier Guard IOCs, and strict per-tenant isolation.</p>
+        <nav class="tb-subnav" aria-label="TRACaBot sections">
+          <a href="/tracabot/">Overview</a>
+          <a href="/tracabot/setup/" aria-current="page">Setup Guides</a>
+          <a href="/tracabot/marketplace/">Marketplace &amp; Adapters</a>
+          <a href="/tracabot/audit/">Security &amp; Evidence Audit</a>
+          <a href="/tracabot/prompt.txt">Universal Agent Prompt</a>
+        </nav>
+        <nav class="tb-subnav" aria-label="Jump to platform">
+          <a href="#prereqs">0. Base Host &amp; CLI</a>
+          <a href="#telegram">1. Telegram</a>
+          <a href="#discord">2. Discord</a>
+          <a href="#slack">3. Slack</a>
+          <a href="#whatsapp">4. WhatsApp</a>
+          <a href="#matrix">5. Matrix</a>
+          <a href="#discourse">6. Discourse</a>
+          <a href="#x-twitter">7. X / Twitter</a>
+          <a href="#web-sdk">8. Web / AI SDK &amp; MCP</a>
+          <a href="#hardening">9. Security Checklist</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="prereqs" aria-labelledby="prereqs-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-marker"></span>Step 0 · Shared foundation</p>
+          <div>
+            <h2 id="prereqs-title">Host installation &amp; tenant provisioning CLI.</h2>
+            <p class="lede">Clone <code>OpenDKG/tracabot</code> on any Linux host running Node.js <code>&gt;= 22.20.0</code> (zero external npm runtime dependencies). Use the local <code>npm run tenant</code> CLI to provision platform-bound tenants and rotate secrets.</p>
+          </div>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Install &amp; start the HTTPS adapter + OpenDKG Guard web server</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-base">Copy commands</button>
+          </div>
+          <pre id="tb-setup-base">git clone https://github.com/OpenDKG/tracabot.git
+cd tracabot
+cp .env.example .env
+# Generate a strong operator token (keep /api/v1/tenants localhost/VPN-only!)
+openssl rand -hex 32
+# Set TRACABOT_VERIFY_BASE_URL=https://guard.yourdomain.example in .env
+# Start the HTTP adapter + Guard server on 127.0.0.1:8788
+npm run web</pre>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Local Operator CLI · Provision, list, pause, resume, revoke &amp; rotate secrets</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-cli">Copy CLI usage</button>
+          </div>
+          <pre id="tb-setup-cli">npm run tenant -- list
+npm run tenant -- pause --id &lt;tenantId&gt;
+npm run tenant -- resume --id &lt;tenantId&gt;
+npm run tenant -- rotate-secret --id &lt;tenantId&gt; --secret &lt;new_external_secret&gt;
+npm run tenant -- revoke --id &lt;tenantId&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="telegram" aria-labelledby="telegram-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>1 · Telegram (Live)</p>
+          <h2 id="telegram-title">Long polling + OpenDKG Guard join verification.</h2>
+          <p>Create a bot via <strong>@BotFather</strong> (<code>/newbot</code>), disable Group Privacy (<code>/setprivacy</code> → Disable), add the bot as a group administrator with <strong>Delete Messages</strong>, <strong>Restrict Users</strong>, and <strong>Ban Users</strong>, and run <code>npm start</code> alongside <code>npm run web</code> (behind HTTPS for web-native <code>/verify</code> challenges).</p>
+          <p>Admins retain live <code>/controls</code> kill-switches and private <code>/appeal</code> resolution. Auto-delete TTLs keep group chats uncluttered.</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Telegram .env essentials</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-tg">Copy .env</button>
+          </div>
+          <pre id="tb-setup-tg">TELEGRAM_BOT_TOKEN=123456:your_botfather_token
+TRACABOT_BOT_OWNER_IDS=your_numeric_telegram_user_id
+TRACABOT_JOIN_CHALLENGE=true
+TRACABOT_JOIN_CHALLENGE_ACTION=kick
+TRACABOT_JOIN_CHALLENGE_REPEAT_BAN_THRESHOLD=2
+TRACABOT_RAID_SHIELD=true
+TRACABOT_VERIFY_BASE_URL=https://guard.yourdomain.example
+TRACABOT_AUTO_DELETE_BOT_MESSAGES=true
+TRACABOT_LOCKTIER_GUARD_LOOKUP=true</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="discord" aria-labelledby="discord-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>2 · Discord (Ed25519 Native)</p>
+          <h2 id="discord-title">Native Ed25519 Interactions + Snowflake bot scoring.</h2>
+          <p>In the <strong>Discord Developer Portal</strong>, copy your application's 64-hex-character <strong>Public Key</strong>, provision a Discord tenant pinned to that key, and paste the returned Interactions Endpoint URL into Discord. Discord immediately sends a signed <code>PING</code> that TRACaBot verifies natively with Node's Ed25519 crypto.</p>
+          <p>Discord Snowflake IDs are automatically decoded for account-age bot scoring, and members receive web-native OpenDKG Guard verify URLs.</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Provision Discord tenant</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-discord">Copy command</button>
+          </div>
+          <pre id="tb-setup-discord">npm run tenant -- provision \
+  --platform discord \
+  --name "My Discord Server" \
+  --policy guard \
+  --discord-public-key &lt;64_hex_discord_public_key&gt; \
+  --protected @official_admin,@official_support
+
+# Set Discord Interactions Endpoint URL to:
+# https://guard.yourdomain.example/api/v1/adapters/discord/interactions?tenant=&lt;tenantId&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="slack" aria-labelledby="slack-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>3 · Slack (Events API v0 HMAC)</p>
+          <h2 id="slack-title">Verified Slack Events + Block Kit Guard challenges.</h2>
+          <p>In <strong>api.slack.com/apps</strong>, copy your app's <strong>Signing Secret</strong> from <em>Basic Information → App Credentials</em> and provision a Slack tenant pinned directly to that secret. Enable <strong>Event Subscriptions</strong> pointing to the printed Request URL — TRACaBot automatically answers Slack's signed <code>url_verification</code> challenge.</p>
+          <p>Subscribe to <code>member_joined_channel</code>, <code>message.channels</code>, and <code>message.groups</code>.</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Provision Slack tenant with Signing Secret</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-slack">Copy command</button>
+          </div>
+          <pre id="tb-setup-slack">npm run tenant -- provision \
+  --platform slack \
+  --name "My Slack Workspace" \
+  --policy guard \
+  --secret &lt;slack_signing_secret&gt;
+
+# Set Slack Event Subscriptions Request URL to:
+# https://guard.yourdomain.example/api/v1/adapters/slack/events?tenant=&lt;tenantId&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="whatsapp" aria-labelledby="whatsapp-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>4 · WhatsApp Business (Meta Cloud API)</p>
+          <h2 id="whatsapp-title">Signed Cloud API webhook with bounded batch screening.</h2>
+          <p>In the <strong>Meta App Dashboard</strong>, copy your <strong>App Secret</strong> and provision a WhatsApp tenant pinned to that secret. Configure the WhatsApp webhook Callback URL and Verify Token — TRACaBot handles Meta's <code>GET hub.challenge</code> handshake and enforces <code>X-Hub-Signature-256</code> on every inbound <code>POST</code> (capped at 50 messages per webhook delivery).</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Provision WhatsApp tenant with Meta App Secret</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-wa">Copy command</button>
+          </div>
+          <pre id="tb-setup-wa">npm run tenant -- provision \
+  --platform whatsapp \
+  --name "Community Support WA" \
+  --policy guard \
+  --secret &lt;meta_app_secret&gt;
+
+# Set Meta Webhook Callback URL to:
+# https://guard.yourdomain.example/api/v1/adapters/whatsapp/webhook?tenant=&lt;tenantId&gt;
+# Set Verify Token to the same secret (or rotate via npm run tenant -- rotate-secret)</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="matrix" aria-labelledby="matrix-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>5 · Matrix (Appservice / Bot Bridge)</p>
+          <h2 id="matrix-title">Room event screening via <code>Bearer hs_token</code> or HMAC.</h2>
+          <p>Provision a Matrix tenant with your homeserver's <code>hs_token</code> (Synapse / Dendrite / Conduit appservice registration) or a generated HMAC secret. Forward <code>m.room.member</code> and <code>m.room.message</code> event batches to <code>POST /api/v1/adapters/matrix/events</code> — TRACaBot screens MXIDs, messages, scams, and prompt injections up to 50 events per request.</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Provision Matrix tenant &amp; send room events</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-matrix">Copy command</button>
+          </div>
+          <pre id="tb-setup-matrix">npm run tenant -- provision \
+  --platform matrix \
+  --name "OpenDKG Matrix Space" \
+  --policy guard \
+  --secret &lt;matrix_hs_token&gt;
+
+# Endpoint (Authorization: Bearer &lt;matrix_hs_token&gt; or HMAC):
+# POST https://guard.yourdomain.example/api/v1/adapters/matrix/events?tenant=&lt;tenantId&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="discourse" aria-labelledby="discourse-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>6 · Discourse Forums</p>
+          <h2 id="discourse-title">Trust-level-aware forum post &amp; signup screening.</h2>
+          <p>Provision a Discourse tenant and copy its generated secret into <strong>Admin → API → Webhooks → New Webhook</strong> in Discourse. Subscribe to <code>post_created</code>, <code>post_edited</code>, and <code>user_created</code>. TRACaBot verifies <code>X-Discourse-Event-Signature</code> and scores new-user spam, phishing links, and prompt injections.</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Provision Discourse tenant</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-discourse">Copy command</button>
+          </div>
+          <pre id="tb-setup-discourse">npm run tenant -- provision \
+  --platform discourse \
+  --name "Community Forum" \
+  --policy guard
+
+# Paste into Discourse Webhook Payload URL:
+# https://guard.yourdomain.example/api/v1/adapters/discourse/webhook?tenant=&lt;tenantId&gt;
+# Paste the printed webhookSecret into Discourse's Secret field.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="x-twitter" aria-labelledby="x-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-marker"></span>7 · X / Twitter (Review-First Assisted)</p>
+          <h2 id="x-title">Reply impersonation &amp; drainer triage without risky auto-posting.</h2>
+          <p>Provision an <code>x</code> tenant with your brand's <code>--protected</code> handles. Forward reply/mention objects from your X API v2 filtered stream worker to <code>POST /api/v1/adapters/x/evaluate</code> signed with HMAC-SHA256. TRACaBot returns <code>assistedOnly: true</code> with one-click hide-reply recommendations and LockTier Guard IOC matches.</p>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Provision X / Twitter brand monitor tenant</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-x">Copy command</button>
+          </div>
+          <pre id="tb-setup-x">npm run tenant -- provision \
+  --platform x \
+  --name "Official Brand X" \
+  --policy guard \
+  --protected @yourbrand,@yourfounder
+
+# Sign reply payloads with HMAC-SHA256 (X-Tracabot-Signature / X-Tracabot-Timestamp):
+# POST https://guard.yourdomain.example/api/v1/adapters/x/evaluate?tenant=&lt;tenantId&gt;</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="web-sdk" aria-labelledby="websdk-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-marker"></span>8 · Web Chat, AI Agents, Farcaster, Twitch &amp; Custom Apps</p>
+          <div>
+            <h2 id="websdk-title">Drop-in JavaScript SDK, Express middleware, or 12-tool HTTP MCP.</h2>
+            <p class="lede">Embed TRACaBot in-process with zero external dependencies, call remote <code>POST /api/v1/protect</code> over HMAC-SHA256, or connect any AI agent directly to read-only <code>POST https://tracabot.com/mcp</code>.</p>
+          </div>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>In-process Node.js SDK + Express/Connect AI-agent middleware</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-sdk">Copy JS</button>
+          </div>
+          <pre id="tb-setup-sdk">import { createChatShield } from 'tracabot/sdk';
+
+const shield = createChatShield({
+  platform: 'webchat',
+  verifyBaseUrl: 'https://tracabot.com',
+  policy: { profile: 'guard', joinChallengeEnabled: true }
+});
+
+// Express/Connect middleware: blocks scams &amp; prompt injections with 403
+// and attaches req.tracabotVerdict + req.tracabotSafeText before your LLM runs
+app.post('/api/chat', shield.middleware(), async (req, res) =&gt; {
+  const safePrompt = req.tracabotSafeText;
+  res.json({ reply: await runAgent(safePrompt) });
+});</pre>
+        </div>
+        <div class="tb-code-card">
+          <div class="tb-code-head">
+            <span>Remote Protect API client + Streamable HTTP MCP (12 read-only tools)</span>
+            <button type="button" class="tb-copy-btn" data-copy-target="tb-setup-mcp">Copy snippet</button>
+          </div>
+          <pre id="tb-setup-mcp">import { createRemoteChatShield } from 'tracabot/sdk';
+
+const remote = createRemoteChatShield({
+  baseUrl: 'https://guard.yourdomain.example',
+  tenantId: process.env.TRACABOT_TENANT_ID,
+  webhookSecret: process.env.TRACABOT_WEBHOOK_SECRET
+});
+const verdict = await remote.checkMessage({ channel: { id: 'lobby' }, actor: { id: 'u1' }, text });
+
+// Or connect any MCP client (Claude, Cursor, OpenClaw, DKG Swarm) to:
+// POST https://tracabot.com/mcp  (read-only, zero auth required for free tier)</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="hardening" aria-labelledby="hardening-title">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow"><span class="eyebrow-marker"></span>9 · Production Security Checklist</p>
+          <div>
+            <h2 id="hardening-title">Reverse-proxy allowlist &amp; operational hygiene.</h2>
+            <p class="lede">TRACaBot is designed to sit behind TLS termination (Nginx, Caddy, Cloudflare) with a strict path allowlist.</p>
+          </div>
+        </div>
+        <div class="tb-table-wrap">
+          <table class="tb-table">
+            <thead>
+              <tr>
+                <th>Route Group</th>
+                <th>Public Exposure</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/verify</code>, <code>/api/public/verify/*</code>, <code>/.well-known/*</code>, <code>/api/public/repnet/receipts</code>, <code>/v1/tracabot/advisories</code></td>
+                <td><span class="tb-badge">Public HTTPS</span></td>
+                <td>OpenDKG Guard human verification, A2A/agent discovery, RepNet SLA receipts, and sanitized advisories.</td>
+              </tr>
+              <tr>
+                <td><code>POST /mcp</code></td>
+                <td><span class="tb-badge">Public Read-Only</span></td>
+                <td>12 read-only tools, hourly per-caller quota, 128 KB body limit, zero mutation tools.</td>
+              </tr>
+              <tr>
+                <td><code>/api/v1/protect</code> &amp; <code>/api/v1/adapters/*</code></td>
+                <td><span class="tb-badge tb-badge--ready">Signed Webhooks</span></td>
+                <td>Enforces per-tenant platform binding, cryptographic signature/token check, auth-failure rate limit, and per-tenant rate limit.</td>
+              </tr>
+              <tr>
+                <td><code>/api/v1/tenants*</code> &amp; <code>/api/public/evidence</code></td>
+                <td><strong>NEVER PUBLIC</strong></td>
+                <td>Keep strictly on <code>127.0.0.1</code> / private VPN. Manage tenants via <code>npm run tenant</code> over SSH.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://github.com/OpenDKG/tracabot/blob/main/docs/PLATFORM_SETUP.md" rel="noopener">Full Markdown Runbook on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button--light" href="/tracabot/audit/">Read Security &amp; Audit Report</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="OpenDKG home">
+          <img class="brand-logo" src="/assets/opendkg-logo.png" alt="" width="89" height="60">
+        </a>
+        <p>An independent initiative whose work includes open-source software for privacy, security and everyday use.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps</a>
+        <a href="/services/">Services</a>
+        <a href="/locktier/">LockTier</a>
+        <a href="/desktop/">OpenDKG Desktop</a>
+        <a href="/graph/">DKG Graph Local</a>
+        <a href="/veritytrail/">VerityTrail</a>
+        <a href="/sidekick/">DKG Sidekick</a>
+        <a href="/dkgswarm/">DKG Swarm</a>
+        <a href="/tracabot/">TRACaBot</a>
+        <a href="/transparency/">Transparency</a>
+        <a href="/#roadmap">Roadmap</a>
+        <a href="/support/">Support</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/legal/imprint/">Legal Notice</a>
+        <a href="https://github.com/OpenDKG" rel="noopener">GitHub</a>
+      </nav>
+      <p class="fine">No cookies or analytics. Independent open-source initiative — not affiliated with OriginTrail (Trace Labs), Umanitek, or Agent Blackbox. © 2026 OpenDKG.</p>
+    </div>
+  </footer>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> OpenDKG uses zero cookies or analytics, and LockTier collects no telemetry. Static hosting runs on Cloudflare Pages; optional features connect externally only when enabled.</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/privacy/">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

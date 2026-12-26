@@ -50,6 +50,7 @@
         <p class="lede">Every TRACaBot protection rule is built around strict epistemic boundaries: zero raw PII in shared feeds, deterministic fail-closed enforcement, instant admin kill-switches, and independently verifiable <code>repnet.evidence/v0</code> SLA receipts.</p>
         <nav class="tb-subnav" aria-label="TRACaBot sections">
           <a href="/tracabot/">Overview</a>
+          <a href="/tracabot/setup/">Setup Guides</a>
           <a href="/tracabot/marketplace/">Marketplace &amp; Adapters</a>
           <a href="/tracabot/audit/" aria-current="page">Security &amp; Evidence Audit</a>
           <a href="/tracabot/prompt.txt">Universal Agent Prompt</a>
@@ -80,12 +81,12 @@
             <p>Graph outages, expired attestations, retractions, quoted scam warnings, missing bot rights, or failed admin lookups always fail closed to observe/review — never to silent removal. Admins, owners, and bots are structurally exempt.</p>
           </div>
           <div>
-            <h3>Prompt injection &amp; bot defense</h3>
-            <p>Deterministic scanning catches instruction overrides, role-delimiter spoofing, secret/tool exfiltration, invisible Unicode Tag-block smuggling (<code>U+E0000–U+E007F</code>), Base64 injections, and behavioral bot bursts — returning <code>safeForAgent</code> and sanitized text before any downstream LLM sees untrusted chat input.</p>
+            <h3>Prompt injection &amp; bot defense (v2.2.1 hardened)</h3>
+            <p>Deterministic scanning applies NFKC Unicode normalization and soft-hyphen (<code>U+00AD</code>) stripping to catch fullwidth, math-styled, and hyphenated instruction overrides, role-delimiter spoofing, secret/tool exfiltration, invisible Unicode Tag-block smuggling (<code>U+E0000–U+E007F</code>), Base64 payloads, and markdown exfil images — returning <code>safeForAgent</code> and redacted text before any downstream LLM sees untrusted chat input.</p>
           </div>
           <div>
-            <h3>Human sovereignty &amp; appeals</h3>
-            <p>Group admins can pause or override autonomous enforcement anytime via <code>/controls</code>. Banned members can initiate private <code>/appeal</code> flows routed exclusively to live admins of the affected group.</p>
+            <h3>Strict tenant isolation &amp; human sovereignty</h3>
+            <p>Multi-platform bot/raid detectors and OpenDKG Guard challenges are strictly namespaced by <code>tenantId</code>, and every adapter route enforces platform binding (a <code>webchat</code> tenant cannot hit Slack, WhatsApp, Matrix, Discourse, Discord, or X routes). Group admins retain instant <code>/controls</code> kill-switches and private <code>/appeal</code> resolution.</p>
           </div>
         </div>
       </div>
@@ -142,9 +143,9 @@
                 <td>Operator-provisioned tenants, instant <code>paused</code>/<code>revoked</code> kill-switch</td>
               </tr>
               <tr>
-                <td><code>POST /api/v1/adapters/{discord,slack,whatsapp,discourse}</code></td>
-                <td>Native Ed25519 (Discord), <code>v0:</code> HMAC (Slack), <code>X-Hub-Signature-256</code> (WhatsApp), <code>X-Discourse-Event-Signature</code></td>
-                <td>Tenant-scoped key/secret pinning, auth-failure rate limiting, body size cap</td>
+                <td><code>POST /api/v1/adapters/{discord,slack,whatsapp,discourse,matrix,x}</code></td>
+                <td>Native Ed25519 (Discord), <code>v0:</code> HMAC (Slack), <code>X-Hub-Signature-256</code> (WhatsApp), <code>X-Discourse-Event-Signature</code>, <code>Bearer hs_token</code>/HMAC (Matrix), HMAC-SHA256 (X)</td>
+                <td>Strict per-tenant platform binding, explicit external secret pinning &amp; rotation, bounded batch caps (50 items), per-tenant adapter rate limiter, auth-failure rate limiter across all routes</td>
               </tr>
               <tr>
                 <td><code>/v1/tracabot/advisories</code> → <code>guard.opendkg.org</code></td>

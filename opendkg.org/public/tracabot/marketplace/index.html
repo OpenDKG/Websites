@@ -50,6 +50,7 @@
         <p class="lede">TRACaBot v2.2 is fully social &amp; messaging app agnostic — fusing deterministic scam/fraud detection, prompt-injection &amp; Unicode-smuggling defense, behavioral bot/raid detection, LockTier Guard IOCs, and web-native OpenDKG Guard verification behind native adapters, a unified <code>POST /api/v1/protect</code> API, and a zero-dependency JavaScript SDK.</p>
         <nav class="tb-subnav" aria-label="TRACaBot sections">
           <a href="/tracabot/">Overview</a>
+          <a href="/tracabot/setup/">Setup Guides</a>
           <a href="/tracabot/marketplace/" aria-current="page">Marketplace &amp; Adapters</a>
           <a href="/tracabot/audit/">Security &amp; Evidence Audit</a>
           <a href="/tracabot/prompt.txt">Universal Agent Prompt</a>
@@ -99,17 +100,17 @@
               <tr>
                 <td><strong>Matrix &amp; Discourse</strong></td>
                 <td><span class="tb-badge tb-badge--ready">Native Ready</span></td>
-                <td>Matrix room event adapter (<code>m.room.member</code> / <code>m.room.message</code> + MXID parsing) and Discourse <code>X-Discourse-Event-Signature</code> webhook adapter (<code>/api/v1/adapters/discourse/webhook</code>).</td>
+                <td>Matrix Appservice HTTP ingress (<code>/api/v1/adapters/matrix/events</code>, <code>Bearer hs_token</code> or HMAC, bounded 50-event batches) and Discourse <code>X-Discourse-Event-Signature</code> webhook adapter (<code>/api/v1/adapters/discourse/webhook</code>).</td>
               </tr>
               <tr>
                 <td><strong>X / Twitter</strong></td>
                 <td><span class="tb-badge tb-badge--ready">Assisted Ready</span></td>
-                <td>Review-first reply &amp; mention triage under official project accounts; correlates fake-support &amp; drainer URLs with LockTier Guard and produces one-click hide-reply candidates (no unsafe auto-posting).</td>
+                <td>Review-first reply &amp; mention triage over HMAC-signed <code>POST /api/v1/adapters/x/evaluate</code>; correlates fake-support &amp; drainer URLs with LockTier Guard and produces one-click hide-reply candidates (no unsafe auto-posting).</td>
               </tr>
               <tr>
                 <td><strong>Web Chat, AI Bots, Farcaster, Twitch &amp; Custom Apps</strong></td>
                 <td><span class="tb-badge tb-badge--ready">SDK + Protect API</span></td>
-                <td>Drop-in zero-dependency SDK (<code>createChatShield()</code>, Express/Connect <code>middleware()</code>, <code>createRemoteChatShield()</code>) plus HMAC-SHA256 <code>POST /api/v1/protect</code> and read-only <code>GET /api/public/verify/status</code>.</td>
+                <td>Drop-in zero-dependency SDK (<code>createChatShield()</code>, Express/Connect <code>middleware()</code> with <code>req.tracabotSafeText</code>, <code>createRemoteChatShield()</code>), local <code>npm run tenant</code> CLI, HMAC-SHA256 <code>POST /api/v1/protect</code>, and read-only <code>GET /api/public/verify/status</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -161,6 +162,7 @@
           </div>
           <pre id="tb-endpoints-json">{
   "umbrella_home": "https://opendkg.org/tracabot/",
+  "platform_setup_guides": "https://opendkg.org/tracabot/setup/",
   "marketplace_manifest": "https://tracabot.com/.well-known/tracabot-agent.json",
   "a2a_agent_card": "https://tracabot.com/.well-known/agent.json",
   "mcp_streamable_http": "https://tracabot.com/mcp",
