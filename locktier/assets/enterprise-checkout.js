@@ -32,7 +32,7 @@
       if (checkoutState === "success") {
         banner.classList.add("is-success");
         banner.innerHTML =
-          "<strong>Payment received!</strong> Your signed offline <code>islic1.</code> license key is on its way to your checkout email from <code>licenses@auth.opendkg.org</code> (usually under 60 seconds). Paste it into <strong>LockTier → License &amp; Fleet → Activate License</strong>. Need help? <a href=\"mailto:corporate@m3vc.org\">corporate@m3vc.org</a>.";
+          "<strong>Payment received!</strong> Your signed offline license key is on its way to your checkout email from <code>licenses@auth.opendkg.org</code> (usually under 60 seconds). Paste it into <strong>LockTier → License &amp; Fleet → Activate License</strong>. Need help? <a href=\"mailto:corporate@m3vc.org\">corporate@m3vc.org</a>.";
       } else {
         banner.classList.add("is-cancelled");
         banner.innerHTML =
@@ -91,8 +91,8 @@
           detail: `${spec.name} · ${seats} ${seats === 1 ? "human seat" : "human seats"} · $${spec.monthlyUsd}/seat/mo`,
           note:
             seats > 1
-              ? `Delivers 1 signed offline islic1. key valid for all ${seats} workstations (unlimited local AI agents). Auto-renews monthly with a fresh key emailed each cycle.`
-              : "Delivers 1 signed offline islic1. key emailed instantly after Stripe checkout. Cancel anytime from your Stripe receipt.",
+              ? `Delivers 1 signed offline license key valid for all ${seats} workstations (unlimited local AI agents). Auto-renews monthly with a fresh key emailed each cycle.`
+              : "Delivers 1 signed offline license key emailed instantly after Stripe checkout. Cancel anytime from your Stripe receipt.",
         };
       }
       if (state.billing === "annual") {
@@ -105,7 +105,7 @@
           totalUsd,
           periodLabel: `/ year (save $${saved} — 2 months free)`,
           detail: `${spec.name} · ${seats} ${seats === 1 ? "human seat" : "human seats"} · $${spec.annualUsd}/seat/yr`,
-          note: `Delivers 1 signed offline islic1. key valid for 1 full year across ${seats} ${seats === 1 ? "workstation" : "workstations"} (unlimited local AI agents).`,
+          note: `Delivers 1 signed offline license key valid for 1 full year across ${seats} ${seats === 1 ? "workstation" : "workstations"} (unlimited local AI agents).`,
         };
       }
       const months = clampInt(state.months, 1, 24, 6);
@@ -124,7 +124,7 @@
             ? `one-time for ${months} ${months === 1 ? "month" : "months"} (save $${saved}, no auto-renewal)`
             : `one-time for ${months} ${months === 1 ? "month" : "months"} (no auto-renewal)`,
         detail: `${spec.name} · ${seats} ${seats === 1 ? "human seat" : "human seats"} × ${months} ${months === 1 ? "month" : "months"} prepaid`,
-        note: `One-time payment — zero recurring charges. Delivers 1 signed offline islic1. key valid for ${months} ${months === 1 ? "month" : "months"} across ${seats} ${seats === 1 ? "workstation" : "workstations"}.`,
+        note: `One-time payment — zero recurring charges. Delivers 1 signed offline license key valid for ${months} ${months === 1 ? "month" : "months"} across ${seats} ${seats === 1 ? "workstation" : "workstations"}.`,
       };
     }
 
