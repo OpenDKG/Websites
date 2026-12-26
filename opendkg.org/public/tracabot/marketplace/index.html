@@ -46,8 +46,8 @@
     <section class="page-hero">
       <div class="shell">
         <p class="eyebrow"><span class="eyebrow-marker"></span>DKG v10 Marketplace · Multi-Platform Community Agent</p>
-        <h1>One protection engine. Any community surface.</h1>
-        <p class="lede">TRACaBot v2.1 decouples its deterministic scam engine, Raid Shield, LockTier Guard IOC loop, and web-native OpenDKG Guard verification from Telegram so communities and DKG v10 Marketplace buyers can plug it into any messaging or social platform.</p>
+        <h1>One protection engine. Plug into any chat.</h1>
+        <p class="lede">TRACaBot v2.2 is fully social &amp; messaging app agnostic — fusing deterministic scam/fraud detection, prompt-injection &amp; Unicode-smuggling defense, behavioral bot/raid detection, LockTier Guard IOCs, and web-native OpenDKG Guard verification behind native adapters, a unified <code>POST /api/v1/protect</code> API, and a zero-dependency JavaScript SDK.</p>
         <nav class="tb-subnav" aria-label="TRACaBot sections">
           <a href="/tracabot/">Overview</a>
           <a href="/tracabot/marketplace/" aria-current="page">Marketplace &amp; Adapters</a>
@@ -83,8 +83,23 @@
               </tr>
               <tr>
                 <td><strong>Discord</strong></td>
-                <td><span class="tb-badge tb-badge--ready">Adapter Ready</span></td>
-                <td>Native Ed25519 interaction signature verification, guild join quarantine + OpenDKG Guard web verify URL, slash commands (<code>/tracabot scan</code>, <code>status</code>, <code>appeal</code>), interactive review embeds.</td>
+                <td><span class="tb-badge tb-badge--ready">Native Ready</span></td>
+                <td>Native Ed25519 signature verification, automatic Snowflake account-age bot scoring, guild join quarantine + OpenDKG Guard web verify URL, slash commands (<code>/tracabot scan</code>, <code>status</code>, <code>appeal</code>), and interactive review embeds.</td>
+              </tr>
+              <tr>
+                <td><strong>Slack</strong></td>
+                <td><span class="tb-badge tb-badge--ready">Native Ready</span></td>
+                <td>Native Slack Events API <code>v0:</code> HMAC-SHA256 verification (<code>/api/v1/adapters/slack/events</code>), <code>url_verification</code> handshake, Block Kit OpenDKG Guard join challenges, and message/prompt-injection screening.</td>
+              </tr>
+              <tr>
+                <td><strong>WhatsApp Business</strong></td>
+                <td><span class="tb-badge tb-badge--ready">Native Ready</span></td>
+                <td>Meta Cloud API <code>X-Hub-Signature-256</code> verification + <code>hub.challenge</code> handshake (<code>/api/v1/adapters/whatsapp/webhook</code>) screening inbound text and media captions for scams, drainers, and prompt injections.</td>
+              </tr>
+              <tr>
+                <td><strong>Matrix &amp; Discourse</strong></td>
+                <td><span class="tb-badge tb-badge--ready">Native Ready</span></td>
+                <td>Matrix room event adapter (<code>m.room.member</code> / <code>m.room.message</code> + MXID parsing) and Discourse <code>X-Discourse-Event-Signature</code> webhook adapter (<code>/api/v1/adapters/discourse/webhook</code>).</td>
               </tr>
               <tr>
                 <td><strong>X / Twitter</strong></td>
@@ -92,9 +107,9 @@
                 <td>Review-first reply &amp; mention triage under official project accounts; correlates fake-support &amp; drainer URLs with LockTier Guard and produces one-click hide-reply candidates (no unsafe auto-posting).</td>
               </tr>
               <tr>
-                <td><strong>Slack, Discourse, Matrix, WhatsApp, Farcaster</strong></td>
-                <td><span class="tb-badge tb-badge--ready">Webhook Ready</span></td>
-                <td>Universal HMAC-SHA256 replay-protected webhook adapter accepting normalized <code>join</code> and <code>message</code> events and returning deterministic <code>EnforcementIntent</code> verdicts + OpenDKG Guard verify links.</td>
+                <td><strong>Web Chat, AI Bots, Farcaster, Twitch &amp; Custom Apps</strong></td>
+                <td><span class="tb-badge tb-badge--ready">SDK + Protect API</span></td>
+                <td>Drop-in zero-dependency SDK (<code>createChatShield()</code>, Express/Connect <code>middleware()</code>, <code>createRemoteChatShield()</code>) plus HMAC-SHA256 <code>POST /api/v1/protect</code> and read-only <code>GET /api/public/verify/status</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -149,6 +164,7 @@
   "marketplace_manifest": "https://tracabot.com/.well-known/tracabot-agent.json",
   "a2a_agent_card": "https://tracabot.com/.well-known/agent.json",
   "mcp_streamable_http": "https://tracabot.com/mcp",
+  "verify_status_api": "https://tracabot.com/api/public/verify/status",
   "repnet_sla_receipts": "https://tracabot.com/api/public/repnet/receipts",
   "guard_subgraph": "https://guard.opendkg.org/",
   "sanitized_advisories": "https://tracabot.com/v1/tracabot/advisories"

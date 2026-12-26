@@ -80,6 +80,10 @@
             <p>Graph outages, expired attestations, retractions, quoted scam warnings, missing bot rights, or failed admin lookups always fail closed to observe/review — never to silent removal. Admins, owners, and bots are structurally exempt.</p>
           </div>
           <div>
+            <h3>Prompt injection &amp; bot defense</h3>
+            <p>Deterministic scanning catches instruction overrides, role-delimiter spoofing, secret/tool exfiltration, invisible Unicode Tag-block smuggling (<code>U+E0000–U+E007F</code>), Base64 injections, and behavioral bot bursts — returning <code>safeForAgent</code> and sanitized text before any downstream LLM sees untrusted chat input.</p>
+          </div>
+          <div>
             <h3>Human sovereignty &amp; appeals</h3>
             <p>Group admins can pause or override autonomous enforcement anytime via <code>/controls</code>. Banned members can initiate private <code>/appeal</code> flows routed exclusively to live admins of the affected group.</p>
           </div>
@@ -123,24 +127,24 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>POST /mcp</code> (Streamable HTTP)</td>
+                <td><code>POST /mcp</code> (12 tools, Streamable HTTP)</td>
                 <td>Read-only public free tier + optional signed RepNet <code>payment-evidence</code></td>
                 <td>Per-caller hourly quota, 128 KB body limit, zero mutation tools</td>
               </tr>
               <tr>
-                <td><code>/api/public/verify/*</code> (Guard Challenge)</td>
+                <td><code>/api/public/verify/*</code> &amp; <code>/status</code></td>
                 <td>One-time cryptographic token + elliptical visual hit-test + 2s human dwell</td>
                 <td>Honeypot field rejection, attempt-bounded reshuffle, IP rate limiter</td>
               </tr>
               <tr>
-                <td><code>POST /api/v1/adapters/webhook</code></td>
+                <td><code>POST /api/v1/protect</code> &amp; <code>/adapters/webhook</code></td>
                 <td>Per-tenant HMAC-SHA256 + 300s timestamp replay guard</td>
                 <td>Operator-provisioned tenants, instant <code>paused</code>/<code>revoked</code> kill-switch</td>
               </tr>
               <tr>
-                <td><code>POST /api/v1/adapters/discord/interactions</code></td>
-                <td>Native Ed25519 Discord signature verification</td>
-                <td>Tenant-scoped public key pinning, body size cap</td>
+                <td><code>POST /api/v1/adapters/{discord,slack,whatsapp,discourse}</code></td>
+                <td>Native Ed25519 (Discord), <code>v0:</code> HMAC (Slack), <code>X-Hub-Signature-256</code> (WhatsApp), <code>X-Discourse-Event-Signature</code></td>
+                <td>Tenant-scoped key/secret pinning, auth-failure rate limiting, body size cap</td>
               </tr>
               <tr>
                 <td><code>/v1/tracabot/advisories</code> → <code>guard.opendkg.org</code></td>
