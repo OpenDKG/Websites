@@ -56,7 +56,12 @@
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
       <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
-        <a href="/locktier/#layers">13 Layers</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a href="/locktier/#layers">13 Layers</a>
+        <a href="/locktier/enterprise.html">Pricing</a>
+        <a href="/locktier/web3.html">Web3 Shield</a>
+        <a href="/locktier/guides/">Guides</a>
+        <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a class="mobile-nav-cta" href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer">Open Live Observatory ↗</a>
       </nav>
     </header>
 
@@ -72,7 +77,7 @@
           </div>
           <div class="platform-line"><span class="platform-dash"></span> <strong>328k+</strong> Bloom IOCs<span class="dot">·</span><strong>~394 KB</strong> signed sync<span class="dot">·</span><strong>0</strong> device IDs<span class="dot">·</span><strong>Strict Offline</strong> ready</div>
         </div>
-        <div class="layer-card" style="align-self:center;">
+        <div class="layer-card guard-arch-card">
           <div class="layer-card-top">
             <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
             <span class="layer-badge">Architecture</span>
@@ -138,7 +143,7 @@
               <h3>Interactive 8-Cluster Threat Observatory</h3>
               <p>Read-only public view of verified open-license indicators and zero-PII Neural behavioral families feeding LockTier's local shields.</p>
             </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <div class="obs-head-actions">
               <a class="button button-primary" href="https://guard.opendkg.org/graph" target="_blank" rel="noopener noreferrer">Open Live Observatory <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
               <a class="button" href="https://guard.opendkg.org/?focus=neural" target="_blank" rel="noopener noreferrer">Focus Neural Cluster →</a>
             </div>
@@ -147,12 +152,12 @@
             <img src="assets/threatbridge-observatory-graph.png" width="1600" height="780" alt="Live LockTier Guard Observatory multi-cluster threat graph showing LockTier Guard Core, Active 0-Day CVEs, Live Detections, Connected Ecosystem, TRACaBot Anti-Scam, and LockTier Neural AI" loading="eager">
           </a>
           <figcaption class="observatory-legend">
-            <span><i class="obs-dot" style="background:#bfa582"></i>Center: LockTier Guard Core (328k+ IOCs)</span>
-            <span><i class="obs-dot" style="background:#9c4a52"></i>Active 0-Day &amp; CVEs (CISA KEV + OSV)</span>
-            <span><i class="obs-dot" style="background:#868279"></i>Live Community Detections</span>
-            <span><i class="obs-dot" style="background:#b8b4aa"></i>Ecosystem &amp; Open Sources</span>
-            <span><i class="obs-dot" style="background:#1f7a56"></i>TRACaBot Anti-Scam</span>
-            <span><i class="obs-dot" style="background:#38bdf8"></i>8th Cluster: LockTier Neural AI (7 Behavioral Families)</span>
+            <span><i class="obs-dot obs-dot-core"></i>Center: LockTier Guard Core (328k+ IOCs)</span>
+            <span><i class="obs-dot obs-dot-cve"></i>Active 0-Day &amp; CVEs (CISA KEV + OSV)</span>
+            <span><i class="obs-dot obs-dot-live"></i>Live Community Detections</span>
+            <span><i class="obs-dot obs-dot-eco"></i>Ecosystem &amp; Open Sources</span>
+            <span><i class="obs-dot obs-dot-scam"></i>TRACaBot Anti-Scam</span>
+            <span><i class="obs-dot obs-dot-neural"></i>8th Cluster: LockTier Neural AI (7 Behavioral Families)</span>
           </figcaption>
         </figure>
 
@@ -162,7 +167,7 @@
       </section>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Shared knowledge by choice.</p></div><div class="footer-links"><a href="/locktier/#layers">13 Layers</a><a href="/locktier/#gateway">CLI &amp; Gateway</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Enterprise</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Open-source project.</span><span>Independent project · Third-party integrations are optional and do not imply endorsement.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Shared knowledge by choice.</p></div><div class="footer-links"><a href="/locktier/#layers">13 Layers</a><a href="/locktier/#gateway">CLI &amp; Gateway</a><a href="/locktier/guard.html" aria-current="page">LockTier Guard</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Open-source project.</span><span>Independent project · Third-party integrations are optional and do not imply endorsement.</span></div></footer>
   </div>
 
   <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
@@ -172,7 +177,7 @@
         <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (zero outbound traffic in Strict Offline).</span>
       </p>
       <div class="privacy-notice-actions">
-        <a class="privacy-notice-link" href="https://opendkg.org/privacy/">Privacy Policy</a>
+        <a class="privacy-notice-link" href="/locktier/privacy.html">Privacy Policy</a>
         <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
       </div>
     </div>

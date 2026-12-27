@@ -1490,15 +1490,23 @@ html[data-theme="light"] .lab-summary-head span {
 html[data-theme="light"] .lab-note a,
 html[data-theme="light"] .text-link,
 html[data-theme="light"] .guide-main a,
+html[data-theme="light"] .guide-body a,
 html[data-theme="light"] .guide-toc a,
 html[data-theme="light"] .ent-badge-pill,
 html[data-theme="light"] .lab-table a {
-  color: #0369a1 !important;
+  color: #6e5130 !important;
+}
+html[data-theme="light"] .text-link:hover,
+html[data-theme="light"] .guide-main a:hover,
+html[data-theme="light"] .guide-body a:hover,
+html[data-theme="light"] .guide-toc a:hover,
+html[data-theme="light"] .lab-table a:hover {
+  color: #1c1a17 !important;
 }
 html[data-theme="light"] .eyebrow,
 html[data-theme="light"] .lab-summary-label,
 html[data-theme="light"] .lab-note-kicker {
-  color: #334155 !important;
+  color: #6e5130 !important;
 }
 /* Sovereign Light audit cards, nav, footer & mobile polish */
 html[data-theme="light"] .lab-method-card,
@@ -1519,7 +1527,7 @@ html[data-theme="light"] .lab-method-card p {
   color: #374151 !important;
 }
 html[data-theme="light"] .lab-method-card a {
-  color: #0369a1 !important;
+  color: #6e5130 !important;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1576,4 +1584,749 @@ html[data-theme="light"] .lab-breadcrumb a:hover {
   left: 0;
   right: 0;
   bottom: -9px;
+}
+
+/* ==========================================================================
+   Sovereign Platinum & Light — Precision Polish Pass
+   (5-item Trust Strip, Checkout & Pilot Harmony, OS Install Tabs,
+    13-Layer Stepper, Editorial Micro-Details & WCAG AAA Focus Rings)
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--sovereign-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Crisp bronze active navigation underline (replaces legacy grey text-decoration) */
+.desktop-nav a {
+  position: relative;
+  padding-block: 4px;
+  transition: color 0.18s ease;
+}
+
+.desktop-nav a[aria-current="page"] {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.desktop-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--sovereign-accent);
+  border-radius: 1px;
+}
+
+.mobile-nav a[aria-current="page"] {
+  color: var(--sovereign-accent);
+  font-weight: 600;
+}
+
+.mobile-nav .mobile-nav-cta {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--sovereign-accent);
+  border-radius: 3px;
+  text-align: center;
+  color: var(--white);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+/* Fix 5-item Trust Strip (previously hardcoded to 4 cols, orphaning item #5) */
+.trust-strip .strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 0;
+  min-height: 62px;
+  padding-block: 14px;
+}
+
+.trust-strip .strip-inner span {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 2px 16px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--soft);
+  border-left: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.trust-strip .strip-inner span:first-child {
+  padding-left: 0;
+  border-left: 0;
+  text-align: left;
+}
+
+.trust-strip .strip-inner span:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+@media (max-width: 1120px) {
+  .trust-strip .strip-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px 16px;
+  }
+  .trust-strip .strip-inner span,
+  .trust-strip .strip-inner span:first-child,
+  .trust-strip .strip-inner span:last-child {
+    border-left: 0;
+    padding: 4px 0;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+/* Subtle luxury polish on Hero Screenshot & Video Cards */
+.dashboard-frame {
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.dashboard-frame:hover {
+  border-color: rgba(191, 165, 130, 0.45);
+}
+
+.video-card {
+  transition: border-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.video-card:hover {
+  border-color: var(--sovereign-accent);
+  transform: translateY(-2px);
+}
+
+.video-preview img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.video-card:hover .video-preview img {
+  transform: scale(1.03);
+}
+
+.video-play {
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.video-launch:hover .video-play {
+  transform: scale(1.08);
+  border-color: var(--sovereign-accent);
+}
+
+/* 13-Layer Explorer: smooth spotlight fade + Prev/Next stepper bar */
+@keyframes ltLayerFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#layers-grid.is-single .layer-card:not([hidden]) {
+  animation: ltLayerFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.layers-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.layers-stepper[hidden] {
+  display: none !important;
+}
+
+.layers-stepper-status {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.layers-stepper-status strong {
+  color: var(--sovereign-accent);
+}
+
+.layers-stepper-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.layers-step-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.layers-step-btn:hover {
+  border-color: var(--sovereign-accent);
+  color: var(--white);
+}
+
+/* Flagship Download Section: Platform Strip & Interactive OS Install Tabs */
+.download-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.download-plat-pill {
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.download-plat-pill strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.download-plat-pill span {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.install-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-theme="light"] .install-tabs {
+  background: #ede7dc;
+}
+
+.install-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 8px 12px 9px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.install-tab:hover {
+  color: var(--white);
+}
+
+.install-tab.is-active {
+  color: var(--white);
+  border-bottom-color: var(--sovereign-accent);
+}
+
+.install-panel[hidden] {
+  display: none !important;
+}
+
+.download-verify-note {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.download-verify-note strong {
+  color: var(--soft);
+}
+
+.download-star-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compare-frame {
+  margin-top: 18px;
+}
+
+.compare-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.compare-trust-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.community-section {
+  padding-block: 40px 48px;
+}
+
+.community-section .community-main {
+  gap: 28px;
+  align-items: center;
+}
+
+.community-section h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.community-section .community-copy-text {
+  font-size: 13.5px;
+  max-width: 600px;
+  margin-top: 10px;
+}
+
+.community-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.community-brand-card {
+  padding: 20px 24px;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.community-brand-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.community-brand-sublink {
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.footer-gh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Harmonize Enterprise Checkout Configurator & Pilot Callouts
+   (Eliminate stray neon sky-blue / Tailwind slate from enterprise.css)
+   ========================================================================== */
+.pilot-callout,
+.checkout-card,
+.checkout-banner {
+  background: var(--paper);
+  background-image: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--soft);
+}
+
+.pilot-callout {
+  border-left: 2px solid var(--sovereign-accent);
+}
+
+.pilot-callout + .pilot-callout {
+  margin-top: 1.15rem;
+}
+
+.pilot-callout-copy h3,
+.checkout-card h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+  font-weight: 600;
+  color: var(--white);
+}
+
+.pilot-callout-copy p {
+  color: var(--soft);
+}
+
+.checkout-card {
+  border-color: rgba(191, 165, 130, 0.36);
+  border-top: 2px solid var(--sovereign-accent);
+}
+
+.checkout-card .cfg-heading {
+  margin: 0.6rem 0 0.3rem;
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+}
+
+.checkout-banner.is-success {
+  border-color: rgba(31, 122, 86, 0.55);
+  border-left: 3px solid var(--sovereign-emerald);
+  background: var(--paper);
+  color: var(--white);
+}
+
+.checkout-banner.is-cancelled {
+  border-color: rgba(191, 165, 130, 0.55);
+  border-left: 3px solid var(--sovereign-accent);
+  background: var(--paper);
+  color: var(--white);
+}
+
+.cfg-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.cfg-pill {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.cfg-pill:hover:not(:disabled) {
+  border-color: var(--sovereign-accent);
+  color: var(--white);
+}
+
+.cfg-pill.is-active {
+  background: rgba(191, 165, 130, 0.16);
+  border-color: var(--sovereign-accent);
+  color: var(--white);
+}
+
+.cfg-stepper,
+.cfg-input {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--white);
+}
+
+.cfg-stepper button {
+  color: var(--white);
+}
+
+.cfg-stepper button:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--sovereign-accent);
+}
+
+.cfg-stepper input {
+  border-left-color: var(--border);
+  border-right-color: var(--border);
+  color: var(--white);
+}
+
+.cfg-input:focus {
+  outline: none;
+  border-color: var(--sovereign-accent);
+}
+
+.checkout-summary {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.cfg-summary-plan {
+  color: var(--sovereign-accent);
+  letter-spacing: 0.12em;
+}
+
+.cfg-summary-total {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.1rem, 2.8vw, 2.65rem);
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+
+.cfg-summary-period {
+  color: var(--sovereign-accent);
+  font-weight: 500;
+}
+
+.cfg-summary-detail {
+  color: var(--soft);
+}
+
+.cfg-summary-note {
+  color: var(--muted);
+  border-top-color: var(--border);
+}
+
+.cfg-terms-consent {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--soft);
+}
+
+.cfg-terms-consent input[type="checkbox"] {
+  accent-color: var(--sovereign-accent);
+}
+
+.cfg-terms-consent a {
+  color: var(--sovereign-accent);
+}
+
+.plan-pilot-link {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+}
+
+/* Sovereign Light Overrides for Enterprise Checkout & Pilot Callouts */
+html[data-theme="light"] .pilot-callout,
+html[data-theme="light"] .checkout-card,
+html[data-theme="light"] .checkout-banner {
+  background: #faf7f1;
+  background-image: none;
+  border-color: rgba(28, 26, 23, 0.16);
+  box-shadow: 0 10px 28px rgba(28, 26, 23, 0.06);
+  color: #4a463f;
+}
+
+html[data-theme="light"] .pilot-callout {
+  border-left: 2px solid #8c6e4b;
+}
+
+html[data-theme="light"] .checkout-card {
+  border-color: rgba(140, 110, 75, 0.38);
+  border-top: 2px solid #8c6e4b;
+}
+
+html[data-theme="light"] .checkout-summary {
+  background: #f3efe7;
+  border-color: rgba(28, 26, 23, 0.15);
+}
+
+html[data-theme="light"] .plan-card {
+  background: #faf7f1;
+  background-image: none;
+  border-color: rgba(28, 26, 23, 0.14);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .plan-card.is-featured {
+  background: #faf7f1;
+  background-image: none;
+  border-color: #8c6e4b;
+  border-top-width: 2px;
+}
+
+html[data-theme="light"] .license-note {
+  background: #faf7f1;
+  background-image: none;
+  border-color: rgba(28, 26, 23, 0.15);
+  border-left: 2px solid #8c6e4b;
+  color: #4a463f;
+}
+
+html[data-theme="light"] .license-note strong {
+  color: #1c1a17;
+}
+
+html[data-theme="light"] .cfg-pill {
+  background: #f3efe7;
+  border-color: rgba(28, 26, 23, 0.18);
+  color: #4a463f;
+}
+
+html[data-theme="light"] .cfg-pill:hover:not(:disabled) {
+  border-color: #8c6e4b;
+  color: #1c1a17;
+}
+
+html[data-theme="light"] .cfg-pill.is-active {
+  background: rgba(140, 110, 75, 0.16);
+  border-color: #8c6e4b;
+  color: #1c1a17;
+}
+
+html[data-theme="light"] .cfg-stepper,
+html[data-theme="light"] .cfg-input,
+html[data-theme="light"] .cfg-terms-consent {
+  background: #faf7f1;
+  border-color: rgba(28, 26, 23, 0.18);
+  color: #1c1a17;
+}
+
+html[data-theme="light"] .cfg-summary-plan,
+html[data-theme="light"] .cfg-summary-period,
+html[data-theme="light"] .cfg-terms-consent a {
+  color: #6e5130;
+}
+
+html[data-theme="light"] .cfg-summary-total {
+  color: #1c1a17;
+}
+
+html[data-theme="light"] .ent-badge-pill {
+  background: #ede7dc;
+  border-color: rgba(140, 110, 75, 0.34);
+  color: #6e5130 !important;
+}
+
+/* Enterprise Procurement FAQ Accordion (shared Sovereign styling) */
+.ent-faq-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+
+.ent-faq-item {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--paper);
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.ent-faq-item[open] {
+  border-color: var(--sovereign-accent);
+}
+
+.ent-faq-item summary {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--white);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ent-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.ent-faq-item summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--sovereign-accent);
+  flex-shrink: 0;
+}
+
+.ent-faq-item[open] summary::after {
+  content: "−";
+}
+
+.ent-faq-item p {
+  padding: 0 1.25rem 1.1rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+/* Audit Page: clean pass badge & subtle row hover */
+.lab-status-pass {
+  color: #34d399;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme="light"] .lab-status-pass {
+  color: #156243;
+}
+
+.lab-page .lab-table tbody tr {
+  transition: background-color 0.14s ease;
+}
+
+.lab-page .lab-table tbody tr:hover {
+  background: rgba(191, 165, 130, 0.045);
+}
+
+/* Guard Observatory semantic legend dots & button group */
+.guard-arch-card {
+  align-self: center;
+}
+
+.obs-head-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.obs-dot-core { background: #bfa582; }
+.obs-dot-cve { background: #b45660; }
+.obs-dot-live { background: #868279; }
+.obs-dot-eco { background: #b8b4aa; }
+.obs-dot-scam { background: #268a62; }
+.obs-dot-neural { background: #5ea8d6; }
+
+/* Privacy notice Sovereign Light alignment */
+html[data-theme="light"] .privacy-notice {
+  background: rgba(250, 247, 241, 0.96);
+  color: #4a463f;
+  border-color: rgba(28, 26, 23, 0.18);
+  box-shadow: 0 16px 36px rgba(28, 26, 23, 0.12);
+}
+
+html[data-theme="light"] .privacy-notice-link {
+  color: #6e5130;
+}
+
+html[data-theme="light"] .privacy-notice-btn {
+  background: #8c6e4b;
+  color: #faf7f1;
+  border-color: #8c6e4b;
+}
+
+html[data-theme="light"] .privacy-notice-btn:hover {
+  background: #755a3b;
+}
+
+@media (max-width: 720px) {
+  .download-platforms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layers-stepper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

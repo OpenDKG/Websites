@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111214">
+  <meta name="theme-color" content="#0a0b0e">
   <meta name="description" content="LockTier Security Assurance &amp; Audit Report: 116 internal adversarial red-team, fuzzing, Neural AI, Lean 4 formal proofs, ECDSA-signed releases, and live Win11 VM zero-mock wire-level privacy verification (v1.3.3).">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
@@ -54,7 +54,12 @@
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
       <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
-        <a href="/locktier/#layers">13 Layers</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a class="nav-pentesting" href="/locktier/audit.html" aria-current="page">Audit</a>
+        <a href="/locktier/#layers">13 Layers</a>
+        <a href="/locktier/enterprise.html">Pricing</a>
+        <a href="/locktier/web3.html">Web3 Shield</a>
+        <a href="/locktier/guides/">Guides</a>
+        <a class="nav-pentesting" href="/locktier/audit.html" aria-current="page">Audit</a>
+        <a class="mobile-nav-cta" href="index.html#download">Get LockTier Free</a>
       </nav>
     </header>
 
@@ -77,7 +82,7 @@
             <div class="lab-summary-head">
               <div>
                 <div class="lab-summary-number">116 / 116</div>
-                <span>rounds closed · 290+ findings remediated · 5 Lean 4 proofs</span>
+                <span>rounds closed · 325+ findings remediated · 5 Lean 4 proofs</span>
               </div>
               <img class="lab-summary-mark" src="assets/locktier-silver-shield.webp" width="640" height="702" alt="" aria-hidden="true">
             </div>
@@ -100,6 +105,7 @@
       <nav class="lab-nav" aria-label="Audit page sections">
         <div class="shell">
           <a href="#phases">Audit Phases</a>
+          <a href="#release-gate">Ecosystem &amp; Release Gate</a>
           <a href="#domains">Security Domains</a>
           <a href="#downloads">Report &amp; Downloads</a>
           <a href="#scope">Scope &amp; Honesty</a>
@@ -113,8 +119,19 @@
           <p>Each round targets a real attack surface, reproduces issues on shipped binaries, locks the fix behind automated regression tests, and re-verifies before release.</p>
         </div>
         <div class="lab-chart-card">
+          <div class="lab-chart-toolbar">
+            <div>
+              <h3>Hardening &amp; Verification Log</h3>
+              <p id="phases-visible-count">Showing 4 of 15 hardening phases</p>
+            </div>
+            <div class="lab-tabs" role="group" aria-label="Filter audit phases" data-phase-tabs>
+              <button type="button" data-phase-filter="recent" aria-pressed="true">Recent (v1.3.x)</button>
+              <button type="button" data-phase-filter="proofs" aria-pressed="false">Formal Proofs &amp; VM E2E</button>
+              <button type="button" data-phase-filter="all" aria-pressed="false">All 15 Phases</button>
+            </div>
+          </div>
           <div class="lab-table-wrap">
-            <table class="lab-table">
+            <table class="lab-table" id="phases-table">
               <thead>
                 <tr>
                   <th scope="col">Phase</th>
@@ -124,99 +141,124 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr data-phase-group="proofs">
                   <th scope="row">1 · VM Harness Baseline</th>
                   <td>Isolated Windows 11 VM · 11 AI agent harnesses</td>
                   <td>3,999 explicit hook decisions (3,189 blocks, 810 allows) across credential, exfiltration, persistence, and prompt-injection probes.</td>
-                  <td><strong>PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">2 · Endpoint &amp; Network</th>
                   <td>Live workstation (378,337 flows) + network boundary</td>
                   <td>OS firewall enforcement, VPN-safe DoH DNS, Strict Offline zero-egress proof, and 64,670-file MCP scan benchmark (0.00% prod FP).</td>
-                  <td><strong>PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">3 · IPC, Gateway &amp; Supply Chain</th>
                   <td>Protocol fuzzing, encoding evasion &amp; feed trust</td>
                   <td>Authenticated local IPC, Unicode/URL/compressed DLP inspection, fail-closed MCP SHA-256 pinning, and ECDSA P-256 TUF feed verification.</td>
-                  <td><strong>PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">4 · False-Positive &amp; Policy Hardening</th>
                   <td>Developer workflows &amp; fresh-PC testing (Win/Linux/macOS)</td>
                   <td>Eliminated docs/placeholder &amp; Microsoft 365 SSO false positives; added zero-Python native guard, shell deobfuscator, and low-RAM optimization.</td>
-                  <td><strong>PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">5 · Live Enterprise Verification</th>
                   <td>Shipped Win + Linux binaries with signed Enterprise key (Rounds 23–25)</td>
                   <td>Verified offline ECDSA licensing, MDM <code>managed-policy.json</code> fail-closed enforcement, 1,024-event buffered SIEM export, upstream token stripping, and strict <code>--dlp-rules</code> validation.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">6 · Adversarial DLP, URL &amp; AI-Config</th>
                   <td>Encoding evasion, URL parsers &amp; multi-agent repos (Rounds 26–28 · <code>v1.1.0</code>)</td>
                   <td>Closed fixed-point DLP normalization (nested Base64/URL/HTML/Hex, MIME folding, UTF-16LE/NUL, C-style hex), hardened inbound URL &amp; <code>3xx Location</code> inspection, Gateway Anti-DNS-Rebinding &amp; Rehydration Boundary, <code>mcp-wrap</code> SHA-256 Schema Pinning + ECDSA-signed action receipts, IDE Extension Guard, and <code>LT-AI-001..008</code> (hooks, <code>settings.local.json</code> secrets, MemoryTrap, Skill Rotsquatting, Chrome CDP <code>9222</code>, Git RCE/bare repos, <code>devcontainer.json</code>, GhostAction workflows).</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">7 · Deep Parser, IPC &amp; Offline Swarm</th>
                   <td>44 verified PoCs + Enterprise Part 29 (<code>K150</code>–<code>K151</code>), Payment Guard &amp; ARTEX/AOF Guard</td>
                   <td>Unified <code>StrictOfflineGate</code> zero-egress across all network clients &amp; CLI scanners, per-SID named-pipe slot cap &amp; trusted-owner legacy migration, mandatory signed TUF Bloom verification (zero unsigned fallback), NTFS ADS / hardlink / symlink escape prevention, multi-vendor SSE semantic DLP (OpenAI Responses, Gemini, Cohere, Ollama, Bedrock, TGI, llama.cpp), 512 KiB SSE / 4 MiB body bounds, expanded Vault safe-context &amp; malformed-JSON fail-closed boundaries, MCP JSON-RPC batch/escape/extra-field pinning, raw IDN/Unicode host canonicalization + general-TLD Punycode/DGA blocking (<code>K150</code>–<code>K151</code>), Non-Custodial Agent Payment &amp; <code>x402</code> Guard (12 adversarial tests), and ARTEX / AOF Webshell &amp; Server-Child-Shell Guard (21 regression tests).</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">8 · v1.2.1 Payment, MCP, Installer &amp; ARTEX Marathon</th>
                   <td>45 verified PoCs (<code>LT-01..LT-30</code> + 15 ARTEX/PAY/OS/INS/GW/TUF findings · Round 30)</td>
                   <td>Embedded-only setup manifest &amp; allowlisted <code>e_sqlite3.dll</code> service copy, absolute-path OS remediation with 10s process-tree timeout, SSE split-chunk &amp; non-text Vault scrubbing, dynamic runtime Strict Offline &amp; UI mandatory TUF manifest verification, 2 MiB bounded relay reads, deep Non-Custodial Payment/<code>x402</code> hardening (read-only calldata bypass, array/alias/recipient shadowing, unknown selectors, duplicate JSON keys, cross-process ledger lock, SSE <code>402</code>, Unicode homoglyphs, zero-value eviction flood), bounded MCP stdio readers &amp; duplicate tool-name blocking, <code>.git/config [include]</code> &amp; devcontainer <code>capAdd</code> scanning, junction ancestor staging resolution, and expanded ARTEX/AOF webshell &amp; deobfuscation rules.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="proofs">
                   <th scope="row">9 · Waves 1–8 Red-Team, Decepticon &amp; Lean 4 Formal Proofs (R31–R65)</th>
                   <td>62 verified findings across 35 rounds + 5 Lean 4 (<code>code-proof</code>) formal proofs (<code>R56–R60</code>)</td>
                   <td>Service DLL/pipe image-swap hardening (<code>R31</code>, <code>R33</code>), Runtime Shields rollback &amp; dead-rule fixes, DNS hex tunneling &amp; temp masquerade, IDE/browser extension supply-chain guard (<code>R42</code>), cross-chain decimal &amp; IDN punycode payment hardening, Lean 4 formal verification of <code>AgentPaymentGuardEngine</code>, <code>AgentSecretVault</code> (2 counterexamples found &amp; fixed in <code>R57</code>), <code>mcp-wrap</code> pinning, DLP/StrictOffline, and IPC/OS audit, Linux <code>systemd</code> / macOS <code>launchd</code> symlink-escape &amp; Keychain/<code>secret-tool</code> hardening (<code>R63</code>), and Windows Codex PowerShell injection fix (<code>R65</code>).</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">10 · v1.2.2 Waves 9–15 Deep Fuzzing, Parity &amp; Stress Marathon (R66–R100)</th>
                   <td>86 verified findings across 35 rounds (31 atomic commits · Dual-Edition verified)</td>
                   <td>Fail-closed <code>EnterpriseManagedPolicy</code> (Community &amp; Enterprise overlay), Compliance Evidence Pack &amp; Approved MCP Allowlist hardening, AI agent hook self-defense (<code>settings.json</code>/<code>disableAllHooks</code>, ANSI-C/brace/8.3/ADS/multilingual/homoglyph), cross-harness policy parity, SSE per-field split-secret DLP, embedded Setup SHA-256 payload manifest &amp; PATH-free PowerShell resolution, crash-resilient SQLite/pin/policy stores, <strong>0.00% FP developer corpus (<code>R91</code>)</strong>, <strong>10k-iteration leak torture (+0 handles, <code>R92</code>)</strong>, <strong>110 regex patterns &lt;5 ms (<code>R93</code>)</strong>, headless 20-page/10-theme UI stress (<code>R94</code>), Strict Offline verification (<code>R95</code>), and honest <code>CAPABILITY_MATRIX.md</code> (<code>R98</code>).</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="baseline">
                   <th scope="row">11 · v1.2.3–v1.2.4 Ergonomics, Fleet Hardening &amp; Re-Audit (R101–R108)</th>
                   <td>13 new verified findings (<code>R101-03</code> + <code>R103-01..07</code> + <code>R104-01</code> + <code>R105-01</code> + <code>R106-01</code> + <code>R107-01</code> + <code>R108-01</code>: <code>7H / 4M / 2L</code>; <code>R102</code> excluded as 7/7 overlap with prior fixes)</td>
                   <td>Shipped in <code>v1.2.3</code>: Layer 10 HTTPS remote-pipe tiering &amp; atomic settings, CSV formula neutralization (<code>R101-03</code>), split Fleet Admin/Ingest tokens with CSRF/CSP/rate-limit, MDM <code>license.key</code> &amp; <code>LockProtectionOn</code> enforcement, loopback-only MCP DKG URL, installer <code>PATH</code>/<code>umask 077</code>. Shipped in <code>v1.2.4</code> (<code>R103–R108</code>): 10 Clipboard remote-pipe ClickFix variants + wrapper-option/chained-wrapper evasion, single-use <code>Allow Once</code> restore, shared-hosting DGA/tunnel heuristic, system-first prereq <code>PATH</code>, Enterprise SIEM IPv6/metadata/DNS SSRF defense, scoped &amp; flood-resilient fail-closed Fleet rate limiter, Unicode/BOM/zero-width CSV neutralization, unified MDM <code>ForceStrictOffline</code> enforcement across VirusTotal &amp; all <code>StrictOfflineGate</code> outbound clients, UNC/SMB/ADS/device/reparse pre-I/O rejection + bounded iterative scan in Integrations Drag &amp; Drop, runtime MDM <code>EnforceApprovedMcpOnly</code> in <code>mcp-wrap</code>, and linear-time <code>NonBacktracking</code> semantic prompt guard.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="recent">
                   <th scope="row">12 · v1.3.0 Layer 13 Neural Sidecar &amp; 6-Swarm Hardening (R109–R110)</th>
                   <td>Layer 10–12 QA probe (<code>R109</code>, 28/28 PASS) + 32 new verified findings (<code>R110</code>: <code>8H / 24M</code>) + long-run Neural sidecar stability</td>
                   <td><code>R110</code> across Community, Enterprise, &amp; Rust <code>locktier-neurald</code>: Enterprise <code>FailClosed</code> MDM <code>ForceNeuralGuardOn</code>, OCSF/DLP PEM+IBAN redaction, URL normalization &amp; NAT64/6to4 IPv6 SIEM SSRF; <code>locktier-neurald</code> TOCTOU-free memory model verification, active-threat protected eviction, bounded <code>/score</code> inputs, RFC 3339 expiry, <code>NeuralModelVerifier</code> anti-rollback floor &amp; PGP/PEM redaction; Setup custom install-dir &amp; reparse-point blocking; Total Scan / alert-storm / Safe Quarantine hardening; and sustained zero-leak ~59 MB RSS sidecar endurance testing.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="recent proofs">
                   <th scope="row">13 · Native Neural Pre-Execution, Hybrid ClickFix &amp; SME/Bank Readiness (R111–R116)</th>
                   <td>Offline ECDSA compliance attestation (<code>R111</code>), 22-finding Neural Pre-Exec &amp; Hybrid ClickFix audit (<code>R112</code>), blind OOD stress (<code>R113</code>), overnight soak &amp; 11-harness hook hardening (<code>R114</code>), 18-finding SME/Bank/StrictOffline/CEF audit (<code>R115</code>), and final blind 5k 2026-attack + 18k SME/Bank zero-FP gate (<code>R116</code>)</td>
                   <td>Closed <code>R111</code> pinned-key offline compliance bundle verification; closed 22 findings in <code>R112</code> covering synchronous Pre-Execution / Post-ToolOutput scoring, persistent session taint, Unicode/homoglyph/LOLBin ClickFix deobfuscation (0.00% benign grey FP, 0 blind spots), and sidecar DACL/schema hardening; verified 0.00% deterministic false positives across 38,000+ benign SME/Bank/dev/gaming sessions &amp; 66,000+ MCP calls; hardened all 11 AI coding harnesses against Unicode/junction bypasses; accelerated <code>McpAuditLog</code> by 25.6× to eliminate disk thrash; closed 18 SME/Bank/StrictOffline/CEF/Compliance/shared-hosting findings in <code>R115</code> (including DNS, ThreatShare, relay, update, and Enterprise SIEM offline fail-closed); and verified 0.00% neural FP on 18,000 SME/Bank/Dev/Gaming sessions (incl. 3,000 blind OOD) plus 100.0% detection (99.3% family accuracy) on 2,000 blind 2026 attacks in <code>R116</code>.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="recent proofs">
                   <th scope="row">14 · v1.3.2 Zero-Mock VM E2E &amp; Wire-Level Privacy Audit</th>
                   <td>Clean Windows 11 VM (<code>Win11-E2E</code>) · Shipped <code>LockTier-Setup.exe</code>, live <code>locktier-neurald.exe</code> (ONNX <code>v1.3.4</code>), native hooks, Clipboard Shield &amp; raw HTTP/TCP/DNS wire capture vs. live <code>guard.opendkg.org</code></td>
                   <td>Verified live Python-free native hooks against real <code>locktier-neurald.exe</code>: <strong>0 / 12 benign FP</strong>, <strong>6 / 6 real attacks blocked</strong>, native <code>UserPromptSubmit</code> prompt-injection quarantine, and live <code>Block / Audit / Off</code> + <code>agent-guard-paths.json</code> sync. Benchmarked live ONNX <code>v1.3.4</code> brain across <strong>28 complex developer commands (0 / 28 FP; all 0.0%–0.2% benign)</strong> and <strong>20 benign vs. 6 malicious Clipboard Shield torture samples (0 / 20 FP incl. multi-paragraph audit reports; 6 / 6 attacks caught)</strong>. Captured raw wire bytes, TCP sockets, and DNS cache across 4 modes: <strong>Default mode = 0 POST requests, 0 <code>X-Client-*</code> headers, 0 external sockets from <code>locktier-neurald</code></strong>; <strong>Strict Offline = 0 external TCP sockets &amp; 0 LockTier DNS queries</strong>; <strong>Opt-In Sharing ON→OFF</strong> verified header toggling on the wire with <strong>0 PII leaks</strong>; hardened live <code>guard.opendkg.org</code> Worker to drop passive <code>User-Agent</code> presence tracking, enforce strict 4-key allowlist (<code>HTTP 400</code>) on <code>POST /v1/neural/judge</code> &amp; 5-key allowlist (<code>HTTP 400</code>) on <code>POST /v1/neural/telemetry</code>, sanitize <code>/v1/submit</code> evidence, and remove background DNS blocklist auto-POST.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
-                <tr>
+                <tr data-phase-group="recent proofs">
                   <th scope="row">15 · v1.3.3 Deep 13-Layer Hardening &amp; ECDSA-Signed Updates</th>
                   <td>Full cross-platform security audit across Windows, Linux, macOS, Rust <code>locktier-neurald</code>, AI Gateway, Secret Vault, Payment Guard, Native Hooks &amp; CI/CD</td>
                   <td>Hardened <code>LocalDataProtectionGuard</code> placeholder filtering against suffix/query-string DLP bypasses; closed three <code>AgentPaymentGuardEngine</code> bypasses (non-bypassable EVM calldata/allowlist checks, authoritative <code>toAddress</code> contract binding, independent <code>msg.value</code> &amp; volatile asset tracking); defaulted unpinned <code>AgentSecretVault</code> secrets to HTTP header-only rehydration and hardened SSE framing + <code>Content-*</code> header redaction; enforced OS-scoped <code>DATA_ROOT</code> and MDM locks across all 11 Python-free native hooks; disabled .NET startup hooks globally (<code>StartupHookSupport=false</code>); enforced fail-closed Unix/Windows IPC client pinning and Rust <code>locktier-neurald</code> executable-dir ORT &amp; worker bounds; enforced mandatory fail-closed ECDSA P-256 <code>SHA256SUMS.txt.sig</code> + signed <code># locktier-release:</code> tag binding on official releases; and consolidated shared path-safety, desktop host, and ViewModel modules across Windows, Linux, and macOS.</td>
-                  <td><strong style="color:#10b981">PASSED</strong></td>
+                  <td><strong class="lab-status-pass">PASSED</strong></td>
                 </tr>
               </tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <section class="lab-section shell" id="release-gate" aria-labelledby="release-gate-title">
+        <div class="section-label">CONTINUOUS PRE-RELEASE &amp; ECOSYSTEM VERIFICATION</div>
+        <div class="section-head">
+          <h2 id="release-gate-title">Everyday usability tested.<br><span>Every release gated before tagging.</span></h2>
+          <p>Beyond synthetic red-team probes, every release candidate runs through multi-ecosystem false-positive sweeps, cross-runtime hook parity tests, and cross-platform OS CI gates before public publication.</p>
+        </div>
+        <div class="lab-method-grid">
+          <article class="lab-method-card">
+            <span>ECOSYSTEM FALSE-POSITIVE SWEEPS</span>
+            <h3>Real-world workstation workloads.</h3>
+            <p>Benign regression suites continuously exercise everyday workflows across Web3 wallets &amp; read-only RPCs, messaging &amp; VoIP apps, creative &amp; media suites, P2P clients, corporate VPN/split-DNS setups, and local developer tooling — ensuring zero disruption to clean work without weakening deterministic threat blocks.</p>
+          </article>
+          <article class="lab-method-card">
+            <span>MULTI-RUNTIME HOOK PARITY</span>
+            <h3>Python, Node.js, PowerShell &amp; POSIX.</h3>
+            <p>Pre-release harnesses execute live adversarial and benign test matrices across every native hook runtime, Payment Guard rail, MCP stdio wrapper, and AI Gateway redaction boundary — locking every closed edge case behind automated regression tests.</p>
+          </article>
+          <article class="lab-method-card">
+            <span>SUPPLY-CHAIN &amp; CI GATING</span>
+            <h3>Signed releases &amp; multi-OS CI.</h3>
+            <p>Official builds require green Windows, Linux, and macOS test suites, pinned CI workflow SHAs, ECDSA P-256 signed <code>SHA256SUMS.txt.sig</code> checksums bound to the release tag, GitHub SLSA Build Provenance, and a CycloneDX SBOM before publication.</p>
+          </article>
         </div>
       </section>
 
@@ -303,7 +345,7 @@
               <div>
                 <h3>Honest Capability &amp; Boundary Matrix (v1.3.3)</h3>
                 <p>Transparent three-tier table detailing what LockTier deterministically blocks, what it warns/audits on, and what inherently requires an OS, container, or kernel sandbox.</p>
-                <div class="lab-doc-bottom"><span>GitHub · 116 Rounds · 290+ Fixes</span><span>Open ↗</span></div>
+                <div class="lab-doc-bottom"><span>GitHub · 116 Rounds · 325+ Fixes</span><span>Open ↗</span></div>
               </div>
             </a>
             <a class="lab-doc" href="https://github.com/OpenDKG/LockTier/blob/main/docs/AUDIT.md" target="_blank" rel="noopener">
@@ -374,7 +416,7 @@
         <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (passive read-only update &amp; signed feed GETs stop in Strict Offline mode).</span>
       </p>
       <div class="privacy-notice-actions">
-        <a class="privacy-notice-link" href="https://opendkg.org/privacy/">Privacy Policy</a>
+        <a class="privacy-notice-link" href="/locktier/privacy.html">Privacy Policy</a>
         <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
       </div>
     </div>

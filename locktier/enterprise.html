@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111317">
+  <meta name="theme-color" content="#0a0b0e">
   <meta name="description" content="LockTier Enterprise — Priced per human developer with unlimited local AI agents &amp; MCP servers. Offline ECDSA P-256 licensing, 13 local layers incl. MDM-locked Neural AI, EU AI Act / NIS2 / DORA signed offline compliance attestations, Multi-Rail x402/ERC-8183/MPP guard, and Self-Hosted Fleet.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LockTier">
@@ -79,7 +79,12 @@
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
       <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
-        <a href="/locktier/#layers">13 Layers</a><a href="/locktier/enterprise.html" aria-current="page">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a href="/locktier/#layers">13 Layers</a>
+        <a href="/locktier/enterprise.html" aria-current="page">Pricing</a>
+        <a href="/locktier/web3.html">Web3 Shield</a>
+        <a href="/locktier/guides/">Guides</a>
+        <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a class="mobile-nav-cta" href="mailto:corporate@m3vc.org?subject=LockTier%20Enterprise%20Inquiry">Request License</a>
       </nav>
     </header>
 
@@ -167,7 +172,7 @@
             </ul>
             <div class="plan-cta-wrap">
               <a class="button button-primary" href="#checkout" data-select-plan="team">Configure &amp; Buy Team <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
-              <a class="text-link" style="display:inline-block;margin-top:0.55rem;font-size:0.84rem" href="mailto:corporate@m3vc.org?subject=LockTier%20Team%2030-Day%20Pilot">Or request a 30-day team pilot →</a>
+              <a class="text-link plan-pilot-link" href="mailto:corporate@m3vc.org?subject=LockTier%20Team%2030-Day%20Pilot">Or request a 30-day team pilot →</a>
             </div>
           </article>
 
@@ -194,7 +199,7 @@
         <div id="checkout" class="checkout-card" aria-labelledby="cfg-title">
           <div id="lt-checkout-configurator">
             <span class="ent-badge-pill">Instant Self-Serve Checkout · Zero Phone-Home Offline Key</span>
-            <h3 id="cfg-title" style="margin:0.55rem 0 0.25rem;font-size:1.25rem">Configure your seats &amp; duration — pay exact total on Stripe</h3>
+            <h3 id="cfg-title" class="cfg-heading">Configure your seats &amp; duration — pay exact total on Stripe</h3>
             <p class="plan-desc">Choose your plan, number of human seats, and Monthly, Annual (2 months free), or Prepaid one-time months. Your signed offline license key is emailed automatically within 60 seconds.</p>
 
             <div class="checkout-grid">
@@ -286,7 +291,7 @@
           </div>
         </div>
 
-        <div class="pilot-callout" style="margin-top:1.15rem">
+        <div class="pilot-callout">
           <div class="pilot-callout-copy">
             <span class="ent-badge-pill">Local-First Privacy · SMEs (10–250 Seats), MSPs &amp; Regulated Teams</span>
             <h3>Zero Cloud Prompt Storage · Air-Gap Ready</h3>
@@ -364,9 +369,35 @@
           </article>
         </div>
       </section>
+
+      <section class="section shell" id="enterprise-faq" aria-labelledby="ent-faq-title">
+        <div class="section-label">PROCUREMENT &amp; DEPLOYMENT FAQ</div>
+        <div class="section-head">
+          <h2 id="ent-faq-title">Common buyer questions.<br><span>Clear answers before procurement.</span></h2>
+          <p>Everything security, legal, and IT teams ask before running a 15-minute risk check or deploying across developer workstations.</p>
+        </div>
+        <div class="ent-faq-list">
+          <details class="ent-faq-item" open>
+            <summary>How does per-human licensing work when developers run multiple AI agents and MCP servers?</summary>
+            <p>You pay strictly per human seat (<strong>$8/mo Pro</strong> for 1 user, <strong>$15/human seat/mo Team</strong>). Every licensed developer can run unlimited local coding harnesses (Cursor, Claude Code, Codex, Windsurf, OpenCode, Cline, Copilot, Gemini CLI) and unlimited wrapped MCP servers at zero additional machine-identity cost.</p>
+          </details>
+          <details class="ent-faq-item">
+            <summary>Will LockTier conflict with CrowdStrike, Microsoft Defender, or our corporate VPN?</summary>
+            <p>No. LockTier installs zero third-party kernel drivers. For pure AI DevSecOps teams, <code>--profile ai-only</code> runs strictly in user-space without modifying OS firewall or DNS settings. Even in Full Desktop mode, Privacy Shield automatically defers to 11 major corporate and personal VPN clients (Cisco AnyConnect, GlobalProtect, FortiClient, Zscaler, Tailscale, Cloudflare WARP, NordLayer, WireGuard, OpenVPN, Proton, Mullvad).</p>
+          </details>
+          <details class="ent-faq-item">
+            <summary>How do offline ECDSA license keys work in air-gapped or Strict Offline environments?</summary>
+            <p>Every Pro, Team, and Enterprise license is a compact ECDSA P-256 signed key verified strictly locally against an embedded public key — zero phone-home validation is ever performed. Combine with MDM <code>managed-policy.json</code> (<code>forceStrictOffline: true</code>) for zero-egress operation.</p>
+          </details>
+          <details class="ent-faq-item">
+            <summary>Who handles B2B invoicing, custom MSAs, and 30-day pilots?</summary>
+            <p>Commercial subscriptions and B2B invoices are issued by <strong>M3VC FZE</strong> (United Arab Emirates, License <code>4430970</code>). Self-serve Stripe checkout delivers a signed multi-seat key automatically within 60 seconds; for purchase orders, 30-day team pilots, or custom Enterprise MSAs, email <a href="mailto:corporate@m3vc.org">corporate@m3vc.org</a>.</p>
+          </details>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Sovereign local-first enterprise governance.</p></div><div class="footer-links"><a href="/locktier/#layers">13 Layers</a><a href="/locktier/#gateway">CLI &amp; Gateway</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Enterprise</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier Security. Community core (GPL-3.0) · Commercial licensing via M3VC FZE.</span><span>Standalone endpoint &amp; AI-agent security product · Open-source source hosted under OpenDKG.</span></div></footer>
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="/locktier/assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. Sovereign local-first enterprise governance.</p></div><div class="footer-links"><a href="/locktier/#layers">13 Layers</a><a href="/locktier/#gateway">CLI &amp; Gateway</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html" aria-current="page">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12 12 4M6 4h6v6"/></svg></a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier Security. Community core (GPL-3.0) · Commercial licensing via M3VC FZE.</span><span>Standalone endpoint &amp; AI-agent security product · Open-source source hosted under OpenDKG.</span></div></footer>
   </div>
 
   <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
@@ -376,7 +407,7 @@
         <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (zero outbound traffic in Strict Offline).</span>
       </p>
       <div class="privacy-notice-actions">
-        <a class="privacy-notice-link" href="https://opendkg.org/privacy/">Privacy Policy</a>
+        <a class="privacy-notice-link" href="/locktier/privacy.html">Privacy Policy</a>
         <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
       </div>
     </div>

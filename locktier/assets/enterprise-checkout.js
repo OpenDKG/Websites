@@ -170,7 +170,15 @@
       if (sumDetail) sumDetail.textContent = q.detail;
       if (sumTotal) sumTotal.textContent = `$${q.totalUsd.toLocaleString("en-US")} USD`;
       if (sumPeriod) sumPeriod.textContent = q.periodLabel;
-      if (sumNote) sumNote.textContent = q.note;
+      if (sumNote) {
+        sumNote.textContent = "";
+        sumNote.append(
+          document.createTextNode(q.note + " Emailed automatically from "),
+        );
+        const addr = document.createElement("code");
+        addr.textContent = "licenses@auth.opendkg.org";
+        sumNote.append(addr, document.createTextNode("."));
+      }
     }
 
     planBtns.forEach((btn) => {
