@@ -71,6 +71,7 @@
     const sumPeriod = document.getElementById("cfg-summary-period");
     const sumNote = document.getElementById("cfg-summary-note");
     const errEl = document.getElementById("cfg-error");
+    const termsCheckbox = document.getElementById("cfg-terms-checkbox");
     const submitBtn = document.getElementById("cfg-submit-btn");
 
     function clampInt(val, min, max, fallback) {
@@ -266,11 +267,29 @@
       });
     });
 
+    if (termsCheckbox) {
+      termsCheckbox.addEventListener("change", () => {
+        if (termsCheckbox.checked && errEl) {
+          errEl.hidden = true;
+          errEl.textContent = "";
+        }
+      });
+    }
+
     if (submitBtn) {
       submitBtn.addEventListener("click", async () => {
         if (errEl) {
           errEl.hidden = true;
           errEl.textContent = "";
+        }
+        if (termsCheckbox && !termsCheckbox.checked) {
+          if (errEl) {
+            errEl.hidden = false;
+            errEl.textContent =
+              "Please review and accept the Terms of Service & Commercial EULA and Privacy Policy before continuing to checkout.";
+          }
+          termsCheckbox.focus();
+          return;
         }
         const originalText = submitBtn.textContent;
         submitBtn.disabled = true;
@@ -285,6 +304,8 @@
               seats: state.plan === "pro" ? 1 : state.seats,
               months: state.billing === "prepaid" ? state.months : undefined,
               org: orgInput ? orgInput.value.trim() : "",
+              termsAccepted: true,
+              termsVersion: "2026-12-27",
             }),
           });
           const data = await res.json();
