@@ -1,4 +1,137 @@
 /* TRACaBot flagship subpage styles (external CSS only; Graphite & Titanium dark theme) */
+
+/* Visually hidden helper for captions and other non-visual labels. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared privacy notice styles for TRACaBot pages (local copy; solid status dot, no glow). */
+.privacy-notice[hidden] {
+  display: none !important;
+}
+
+.privacy-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(800px, calc(100% - 28px));
+  z-index: 900;
+  background: rgba(17, 20, 26, 0.94);
+  color: #e6ebf2;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.privacy-notice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.privacy-notice-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+}
+
+.privacy-notice-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+  flex: 0 0 auto;
+  margin-top: 6px;
+}
+
+.privacy-notice-copy strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.privacy-notice-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.privacy-notice-link {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.privacy-notice-link:hover {
+  color: #dbeafe;
+}
+
+.privacy-notice-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #ffffff;
+  color: #0d1117;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.privacy-notice-btn:hover {
+  background: #e5e9f0;
+}
+
+@media (max-width: 640px) {
+  .privacy-notice {
+    bottom: 10px;
+    width: calc(100% - 20px);
+    padding: 12px 14px;
+  }
+
+  .privacy-notice-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .privacy-notice-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Keep shared definition labels at or above the 12px UI text floor. */
+.label dt {
+  font-size: 0.75rem;
+}
+
+.product-meta .status {
+  font-size: 0.75rem;
+}
+
 .tb-subnav {
   display: flex;
   flex-wrap: wrap;
@@ -28,43 +161,63 @@
   color: #fef3c7;
 }
 
-.tb-kpi-grid {
+/* Live telemetry status bar */
+.tb-telemetry {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  margin-top: 1.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
 }
 
-.tb-kpi {
-  padding: 1.15rem 1.25rem;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  background: rgba(15, 23, 42, 0.55);
+.tb-telemetry-item {
+  padding: 0.9rem 1.05rem;
+  background: #141820;
 }
 
-.tb-kpi-label {
+.tb-telemetry-label {
   display: block;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #94a3b8;
   margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #9aa6b8;
 }
 
-.tb-kpi-value {
-  display: block;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: #f8fafc;
-  letter-spacing: -0.02em;
+.tb-telemetry-value {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  overflow-wrap: anywhere;
 }
 
-.tb-kpi-sub {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.82rem;
+.tb-telemetry-value::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.tb-telemetry-value[data-state="live"]::before {
+  background: #34d399;
+}
+
+.tb-telemetry-value[data-state="unavailable"]::before {
+  background: #f59e0b;
+}
+
+.tb-status-line {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
   color: #94a3b8;
-  word-break: break-all;
 }
 
 .tb-pillars {
@@ -76,7 +229,7 @@
 
 .tb-pillar {
   padding: 1.25rem 1.35rem;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid rgba(148, 163, 184, 0.18);
   background: rgba(15, 23, 42, 0.48);
 }
@@ -86,38 +239,21 @@
   background: rgba(245, 158, 11, 0.07);
 }
 
-.tb-pillar-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  color: #cbd5e1;
-  margin-bottom: 0.65rem;
-}
-
-.tb-pillar--highlight .tb-pillar-tag {
-  border-color: rgba(245, 158, 11, 0.55);
-  color: #fcd34d;
-}
-
 .tb-pillar h3 {
   margin: 0 0 0.5rem;
   font-size: 1.08rem;
 }
 
 .tb-pillar p {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-size: 0.92rem;
+  line-height: 1.65;
   color: #cbd5e1;
 }
 
 .tb-code-card {
   margin-top: 1.25rem;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid rgba(148, 163, 184, 0.22);
   background: #0b0f19;
   overflow: hidden;
@@ -125,24 +261,35 @@
 
 .tb-code-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-  background: rgba(255, 255, 255, 0.02);
+  gap: 0.5rem 0.75rem;
+  padding: 0.85rem 1rem 0;
   font-size: 0.82rem;
+  line-height: 1.45;
   color: #cbd5e1;
 }
 
+.tb-code-head > span {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .tb-copy-btn {
-  padding: 0.35rem 0.75rem;
+  flex: 0 0 auto;
+  min-height: 2.25rem;
+  margin-left: auto;
+  padding: 0.4rem 0.85rem;
   border-radius: 8px;
   border: 1px solid rgba(245, 158, 11, 0.45);
   background: rgba(245, 158, 11, 0.12);
   color: #fde68a;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -150,9 +297,14 @@
   background: rgba(245, 158, 11, 0.22);
 }
 
+.tb-copy-btn:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
 .tb-code-card pre {
   margin: 0;
-  padding: 1rem 1.15rem;
+  padding: 0.75rem 1rem 1rem;
   overflow-x: auto;
   font-size: 0.84rem;
   line-height: 1.55;
@@ -164,8 +316,15 @@
 .tb-table-wrap {
   overflow-x: auto;
   margin-top: 1.25rem;
-  border-radius: 14px;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.4);
+}
+
+.tb-table-wrap:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
 }
 
 .tb-table {
@@ -174,18 +333,24 @@
   font-size: 0.9rem;
 }
 
+.tb-table caption {
+  text-align: left;
+}
+
 .tb-table th,
 .tb-table td {
   text-align: left;
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  vertical-align: top;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .tb-table th {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: #a8b3c2;
   background: rgba(15, 23, 42, 0.55);
 }
 
@@ -195,10 +360,11 @@
 
 .tb-badge {
   display: inline-block;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.4;
   border: 1px solid rgba(52, 211, 153, 0.45);
   color: #6ee7b7;
   background: rgba(16, 185, 129, 0.12);
@@ -210,8 +376,16 @@
   background: rgba(14, 165, 233, 0.12);
 }
 
-.tb-status-line {
-  margin-top: 0.75rem;
-  font-size: 0.84rem;
-  color: #94a3b8;
+@media (max-width: 620px) {
+  .tb-code-head {
+    padding: 0.8rem 0.9rem 0;
+  }
+
+  .tb-code-card pre {
+    padding: 0.7rem 0.9rem 0.9rem;
+  }
+
+  .tb-table-wrap {
+    padding: 10px 12px;
+  }
 }

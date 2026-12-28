@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="/assets/nav-donate.css">
   <link rel="stylesheet" href="/assets/subpages-dark.css">
   <link rel="stylesheet" href="/tracabot/tracabot.css">
-  <link rel="stylesheet" href="/assets/privacy-notice.css">
   <script src="/assets/privacy-notice.js" defer></script>
   <script src="/tracabot/tracabot.js" defer></script>
 </head>
@@ -45,9 +44,8 @@
   <main id="main">
     <section class="page-hero">
       <div class="shell">
-        <p class="eyebrow"><span class="eyebrow-marker"></span>TRACaBot Assurance · Evidence &amp; Privacy Boundaries</p>
         <h1>Security, privacy &amp; fail-closed enforcement audit.</h1>
-        <p class="lede">Every TRACaBot protection rule is built around strict epistemic boundaries: zero raw PII in shared feeds, deterministic fail-closed enforcement, instant admin kill-switches, and independently verifiable <code>repnet.evidence/v0</code> SLA receipts.</p>
+        <p class="lede">TRACaBot v2.3.0 is built around strict boundaries: zero raw PII in shared feeds, deterministic fail-closed enforcement, instant admin kill-switches, and independently verifiable <code>repnet.evidence/v0</code> SLA receipts. Hosted endpoints run on Cloudflare Workers with Durable Objects on <code>tracabot.opendkg.org</code> and <code>guard.opendkg.org</code>.</p>
         <nav class="tb-subnav" aria-label="TRACaBot sections">
           <a href="/tracabot/">Overview</a>
           <a href="/tracabot/setup/">Setup Guides</a>
@@ -61,9 +59,8 @@
     <section class="section" aria-labelledby="invariants-title">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-marker"></span>Hard safety invariants</p>
           <div>
-            <h2 id="invariants-title">What TRACaBot enforces — and what it refuses to do.</h2>
+            <h2 id="invariants-title">What TRACaBot enforces, and what it refuses to do.</h2>
             <p class="lede">Automated moderation must never become an opaque blacklist. These invariants are enforced in code and covered by automated regression suites.</p>
           </div>
         </div>
@@ -78,11 +75,11 @@
           </div>
           <div>
             <h3>Fail-closed on ambiguity</h3>
-            <p>Graph outages, expired attestations, retractions, quoted scam warnings, missing bot rights, or failed admin lookups always fail closed to observe/review — never to silent removal. Admins, owners, and bots are structurally exempt.</p>
+            <p>Graph outages, expired attestations, retractions, quoted scam warnings, missing bot rights, or failed admin lookups always fail closed to observe/review, never to silent removal. Admins, owners, and bots are structurally exempt.</p>
           </div>
           <div>
-            <h3>Prompt injection &amp; bot defense (v2.2.1 hardened)</h3>
-            <p>Deterministic scanning applies NFKC Unicode normalization and soft-hyphen (<code>U+00AD</code>) stripping to catch fullwidth, math-styled, and hyphenated instruction overrides, role-delimiter spoofing, secret/tool exfiltration, invisible Unicode Tag-block smuggling (<code>U+E0000–U+E007F</code>), Base64 payloads, and markdown exfil images — returning <code>safeForAgent</code> and redacted text before any downstream LLM sees untrusted chat input.</p>
+            <h3>Prompt injection &amp; bot defense (v2.3.0 hardened)</h3>
+            <p>Deterministic scanning applies NFKC Unicode normalization and soft-hyphen (<code>U+00AD</code>) stripping to catch fullwidth, math-styled, and hyphenated instruction overrides, role-delimiter spoofing, secret/tool exfiltration, invisible Unicode Tag-block smuggling (<code>U+E0000–U+E007F</code>), Base64 payloads, and markdown exfil images, returning <code>safeForAgent</code> and redacted text before any downstream LLM sees untrusted chat input.</p>
           </div>
           <div>
             <h3>Strict tenant isolation &amp; human sovereignty</h3>
@@ -95,16 +92,15 @@
     <section class="section section--soft" aria-labelledby="repnet-audit-title">
       <div class="shell split">
         <div>
-          <p class="eyebrow"><span class="eyebrow-marker"></span>Cryptographic accountability</p>
           <h2 id="repnet-audit-title">Verify TRACaBot’s SLA track record offline with RepNet v0.</h2>
-          <p>TRACaBot signs periodic zero-PII protection delivery bundles using RFC 8785 Canonical JSON (JCS) and Ed25519 under the <code>repnet.evidence/v0</code> schema — rejecting weak small-order Ed25519 keys and chaining each <code>delivery-claim</code> to its <code>agreement</code> digest.</p>
+          <p>TRACaBot signs periodic zero-PII protection delivery bundles using RFC 8785 Canonical JSON (JCS) and Ed25519 under the <code>repnet.evidence/v0</code> schema, rejecting weak small-order Ed25519 keys and chaining each <code>delivery-claim</code> to its <code>agreement</code> digest.</p>
           <p>Anyone can fetch the live receipts and verify confirmed bans vs. admin overturns independently without trusting a central dashboard.</p>
         </div>
         <dl class="label">
           <div><dt>Evidence Schema</dt><dd><code>repnet.evidence/v0</code> (RFC 8785 JCS + Ed25519)</dd></div>
-          <div><dt>Agent Party ID</dt><dd><code id="tb-audit-party">https://tracabot.opendkg.org/.well-known/tracabot-agent.json</code></dd></div>
-          <div><dt>Policy Hash</dt><dd><code id="tb-audit-policy-hash">Verifiable SHA-256 in live manifest</code></dd></div>
-          <div><dt>Latest SLA Digest</dt><dd><code id="tb-audit-digest">https://tracabot.opendkg.org/api/public/repnet/receipts</code></dd></div>
+          <div><dt>Agent Party ID</dt><dd><code id="tb-audit-party">Checking live manifest…</code></dd></div>
+          <div><dt>Policy Hash</dt><dd><code id="tb-audit-policy-hash">Checking live manifest…</code></dd></div>
+          <div><dt>Latest SLA Digest</dt><dd><code id="tb-audit-digest">Checking live receipts…</code></dd></div>
         </dl>
       </div>
     </section>
@@ -112,18 +108,18 @@
     <section class="section" aria-labelledby="surface-title">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow"><span class="eyebrow-marker"></span>Network &amp; cryptographic surface</p>
           <div>
             <h2 id="surface-title">Strict transport and signature boundaries.</h2>
           </div>
         </div>
-        <div class="tb-table-wrap">
+        <div class="tb-table-wrap" role="region" aria-label="Network and cryptographic surface table" tabindex="0">
           <table class="tb-table">
+            <caption class="sr-only">TRACaBot network surfaces, authentication methods, and abuse controls</caption>
             <thead>
               <tr>
-                <th>Surface</th>
-                <th>Authentication / Proof</th>
-                <th>Rate &amp; Abuse Controls</th>
+                <th scope="col">Surface</th>
+                <th scope="col">Authentication / Proof</th>
+                <th scope="col">Rate &amp; Abuse Controls</th>
               </tr>
             </thead>
             <tbody>
@@ -186,7 +182,7 @@
         <a href="/legal/imprint/">Legal Notice</a>
         <a href="https://github.com/OpenDKG" rel="noopener">GitHub</a>
       </nav>
-      <p class="fine">No cookies or analytics. Independent open-source initiative — not affiliated with OriginTrail (Trace Labs), Umanitek, or Agent Blackbox. © 2026 OpenDKG.</p>
+      <p class="fine">Independent open-source initiative, not affiliated with OriginTrail (Trace Labs), Umanitek, or Agent Blackbox. © 2026 OpenDKG.</p>
     </div>
   </footer>
 
