@@ -82,8 +82,8 @@ test("support and video additions are preserved", async () => {
   const locktier = await read(PAGES.locktier);
   assert.ok(locktier.includes('href="https://opendkg.org/support/"'), "locktier lost the support link");
   assert.ok(locktier.includes('id="videos"'), "locktier lost the videos section");
-  assert.ok(locktier.includes("youtu.be/uDLEmMsGQYI"), "locktier lost the community video");
-  assert.ok(locktier.includes("youtu.be/heKQo3v17Sg"), "locktier lost the enterprise video");
+  assert.ok(locktier.includes("youtu.be/7EFqlKGHXPQ"), "locktier lost the community video");
+  assert.ok(locktier.includes("youtu.be/SmCR3WybBN4"), "locktier lost the enterprise video");
 });
 
 test("LockTier release and platform coverage are clearly stated", async () => {
