@@ -24,7 +24,7 @@
     "name": "LockTier",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "1.3.4",
+    "softwareVersion": "1.5.0",
     "url": "https://opendkg.org/locktier/",
     "downloadUrl": "https://github.com/OpenDKG/LockTier/releases/latest",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
@@ -289,9 +289,9 @@
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
               <span class="layer-badge">Layer 08 · AI Agents, MCP &amp; Extensions</span>
             </div>
-            <h3>AI Coding Agents, Native Pre-Execution &amp; Fail-Closed <code>mcp-wrap</code></h3>
-            <p>Real-time hooks with <strong>Native Neural Pre-Execution</strong> across 11 AI coding harnesses (Claude Code, Cursor, OpenAI Codex, OpenCode, Windsurf, Copilot, Gemini CLI, Cline, Antigravity, ZCode &amp; DeepSeek DSH); fail-closed stdio <code>locktier mcp-wrap</code> with SHA-256 Schema Pinning (blocks tool rug pulls) &amp; ECDSA-signed action receipts; plus audits of 12 browsers and VS Code / Cursor / Windsurf extensions.</p>
-            <div class="layer-meta">11 AI harnesses · Native Pre-Exec · mcp-wrap · 12 browsers</div>
+            <h3>AI Coding Agents, Native Pre-Execution, OS Sandbox &amp; MCP Guard</h3>
+            <p>Real-time hooks with <strong>Native Neural Pre-Execution</strong> across 12 AI coding harnesses (Claude Code, Cursor, OpenAI Codex App &amp; CLI, OpenCode, Windsurf, Copilot, Gemini CLI, Cline, Antigravity, Kiro, Zed &amp; T3 Code); fail-closed Tier 1 OS-native sandbox (<code>locktier run</code> via Linux <code>bwrap</code>, macOS Seatbelt &amp; Windows AppContainer); stdio <code>locktier mcp-wrap</code> + unified Streamable HTTP <code>locktier gateway --mcp-http</code> with SHA-256 Schema Pinning &amp; OWASP Agentic/MCP Top 10 auditing; plus audits of 12 browsers and VS Code / Cursor / Windsurf extensions.</p>
+            <div class="layer-meta">12 AI harnesses · locktier run sandbox · MCP HTTP &amp; stdio · OWASP Top 10</div>
           </article>
 
           <article class="layer-card" data-group="l09" hidden>
@@ -339,9 +339,9 @@
               <span class="layer-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
               <span class="layer-badge badge-new">Layer 13 · LockTier Neural Behavioral AI</span>
             </div>
-            <h3>Hybrid Local ONNX + Zero-PII Edge Behavioral AI (<code>locktier-neurald</code>)</h3>
-            <p>Lightweight Rust ONNX Runtime sidecar runs <strong>100% of behavioral scoring locally on your CPU by default</strong> (~2 ms local inference) across AI Agents &amp; MCP responses, Device Clipboard, Process Spawn, and Live Network Flows (DNS queries and HTTP AI Gateway use deterministic Privacy Shield, Bloom &amp; DLP engines). The stateless <strong>LockTier Edge Neural Judge</strong> (<code>guard.opendkg.org/v1/neural/judge</code>) is <strong>OFF by default</strong> — if you explicitly opt in, events scoring &ge; 0.35 verify via irreversible numeric signals with zero server storage (60 checks/hr Free · 1,000 checks/hr Pro · 5,000 checks/hr Team &amp; Enterprise; silenced in Strict Offline). Includes ECDSA P-256 signed bundles, user-confirmed Safe Quarantine, direct click-to-finding alerts, opt-in 8th Observatory cluster sharing, and Enterprise MDM + OCSF v1.1 / CEF SIEM. <a href="/locktier/guides/neural-behavioral-ai-onnx">Read plain-English guide →</a></p>
-            <div class="layer-meta">100% local by default · Opt-in Edge Judge (OFF by default) · ECDSA signed</div>
+            <h3>Dual-Specialist Local ONNX Behavioral AI &amp; Deep Scanner (<code>locktier-neurald</code>)</h3>
+            <p>Lightweight single-process Rust ONNX Runtime sidecar runs <strong>100% of behavioral scoring locally on your CPU by default</strong> (~2–3 ms local inference) using <strong>Dual-Specialist <code>v2.1</code></strong> models (<code>text_agent</code> + <code>endpoint_net</code>) across AI Agents &amp; MCP responses, Device Clipboard, Process Spawn, and Live Network Flows, plus built-in <strong>Zero-Key Deep Scanning</strong> (<code>YARA-X</code>, lazy-loaded ECDSA-verified <code>EMBER2024</code> ONNX at 0 MB idle RAM, <code>CIRCL NSRL</code>, <code>OSV.dev</code> &amp; OS AV corroboration). The stateless <strong>LockTier Edge Neural Judge</strong> (<code>guard.opendkg.org/v1/neural/judge</code>) is <strong>OFF by default</strong> — if you explicitly opt in, events scoring &ge; 0.35 verify via irreversible numeric signals with zero server storage (60 checks/hr Free · 1,000 checks/hr Pro · 5,000 checks/hr Team &amp; Enterprise; silenced in Strict Offline). Includes ECDSA P-256 signed bundles, user-confirmed Safe Quarantine, direct click-to-finding alerts, opt-in 8th Observatory cluster sharing, and Enterprise MDM + OCSF v1.1 / CEF SIEM. <a href="/locktier/guides/neural-behavioral-ai-onnx">Read plain-English guide →</a></p>
+            <div class="layer-meta">Dual-Specialist v2.1 · YARA-X + EMBER2024 · Opt-in Edge Judge (OFF by default)</div>
           </article>
         </div>
         <div class="layers-stepper" id="layers-stepper">
@@ -418,7 +418,7 @@
         <div class="section-label">HOW EVERYTHING CONNECTS · LOCAL-FIRST ENGINE + SIGNED EDGE</div>
         <div class="section-head">
           <h2 id="intelligence-title">Local-first at the core.<br><span>Signed intelligence feeding every layer.</span></h2>
-          <p><strong>LockTier's 13-layer local engine</strong> runs directly on your CPU and RAM — enforcing Python-free Native Neural Pre-Execution across 11 AI harnesses, Hybrid ClickFix defense, 2-Way DLP, and OS firewall rules locally. <strong>LockTier Guard Edge</strong> supplies signed Bloom IOCs, 17 Runtime Shields, signed Neural ONNX bundles, and an opt-in Edge Neural Judge (OFF by default) — while optional <strong>Blackbox</strong> and <strong>OriginTrail DKG</strong> integrations are never auto-installed and remain strictly opt-in.</p>
+          <p><strong>LockTier's 13-layer local engine</strong> runs directly on your CPU and RAM — enforcing Python-free Native Neural Pre-Execution across 12 AI harnesses, 24/7 service-hosted Layers 5–8 runtime guards, Tier 1 OS-native sandboxing (<code>locktier run</code>), Zero-Key Deep Scanning (<code>YARA-X</code> + lazy <code>EMBER2024</code>), Hybrid ClickFix/ConsentFix defense, 2-Way DLP, and OS firewall rules locally. <strong>LockTier Guard Edge</strong> supplies signed Bloom IOCs, 17 Runtime Shields, signed Dual-Specialist Neural ONNX bundles, and an opt-in Edge Neural Judge (OFF by default) — while optional <strong>Blackbox</strong> and <strong>OriginTrail DKG</strong> integrations are never auto-installed and remain strictly opt-in.</p>
         </div>
         <figure id="intelligence-map" class="intelligence-map" aria-labelledby="intelligence-map-title" aria-describedby="intelligence-map-note">
           <div class="intelligence-map-heading">
@@ -453,13 +453,13 @@
               <span class="map-flow-pill">Signed Intel &amp; ONNX</span>
               <svg viewBox="0 0 84 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h78"/><path d="m73 4 7 5-7 5"/></svg>
             </div>
-            <div class="map-locktier"><span class="map-node-label">DESKTOP + SERVER CLI</span><img src="assets/locktier-silver-shield.webp" width="640" height="704" alt="LockTier shield" loading="lazy"><strong>LockTier</strong><span class="map-core-tag">13 LAYERS · NATIVE NEURAL AI</span><p>Local ONNX Pre-Exec (11 AI Harnesses), Hybrid ClickFix, 2-Way DLP, Firewall &amp; Vault.</p><div class="map-return-label">100% local by default · Opt-in Edge</div></div>
+            <div class="map-locktier"><span class="map-node-label">DESKTOP + SERVER CLI</span><img src="assets/locktier-silver-shield.webp" width="640" height="704" alt="LockTier shield" loading="lazy"><strong>LockTier</strong><span class="map-core-tag">13 LAYERS · DUAL-SPECIALIST NEURAL AI</span><p>Local ONNX Pre-Exec (12 AI Harnesses), OS Sandbox, Deep Scanner, 2-Way DLP, Firewall &amp; Vault.</p><div class="map-return-label">100% local by default · Opt-in Edge</div></div>
             <div class="map-connector map-connector-out" aria-hidden="true">
               <span class="map-flow-pill">Defense Out</span>
               <svg viewBox="0 0 84 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h78"/><path d="m73 4 7 5-7 5"/></svg>
             </div>
             <div class="map-outcomes">
-              <article class="map-outcome"><span class="map-outcome-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Endpoint &amp; AI Agent Defense</h4><p>OS firewall, Native Neural Pre-Exec across 11 AI harnesses, Hybrid ClickFix, Vault &amp; AI Gateway.</p></div></article>
+              <article class="map-outcome"><span class="map-outcome-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h4>Endpoint &amp; AI Agent Defense</h4><p>OS firewall, 24/7 service guards, Native Neural Pre-Exec across 12 AI harnesses, OS sandbox, Deep Scanner &amp; AI Gateway.</p></div></article>
               <article class="map-outcome"><span class="map-outcome-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m9 10 2 2 4-4"/></svg></span><div><h4>Enterprise MDM, SIEM &amp; Compliance</h4><p>Zero-Popup MDM, secret-free OCSF v1.1 &amp; CEF SIEM, offline ECDSA compliance bundles &amp; Fleet Console.</p></div></article>
               <article class="map-outcome"><span class="map-outcome-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></svg></span><div><h4>Opt-In Zero-PII Community Intel</h4><p>Strict opt-in (OFF by default): sanitized indicators &amp; enums feed Observatory, Blackbox &amp; DKG.</p></div></article>
             </div>
@@ -479,10 +479,10 @@
         </div>
         <figure class="gateway-visual-frame compare-frame">
           <a href="assets/locktier-comparison.svg" target="_blank" rel="noopener" title="Open full-resolution LockTier competitive comparison matrix">
-            <img src="assets/locktier-comparison.svg" width="1600" height="940" alt="LockTier v1.3 competitive comparison matrix comparing LockTier against OS Firewalls, Cloud AI Agent Guardrails, and Enterprise EDR across local execution, AI agent and MCP protection, zero-telemetry privacy, and EDR coexistence" loading="lazy" decoding="async">
+            <img src="assets/locktier-comparison.svg" width="1600" height="940" alt="LockTier v1.5 competitive comparison matrix comparing LockTier against OS Firewalls, Cloud AI Agent Guardrails, and Enterprise EDR across local execution, AI agent and MCP protection, zero-telemetry privacy, and EDR coexistence" loading="lazy" decoding="async">
           </a>
           <figcaption class="gateway-visual-caption">
-            <span>LOCKTIER v1.3 VS. OS FIREWALLS, CLOUD AI GUARDRAILS &amp; ENTERPRISE EDR</span>
+            <span>LOCKTIER v1.5 VS. OS FIREWALLS, CLOUD AI GUARDRAILS &amp; ENTERPRISE EDR</span>
             <span><a href="https://github.com/OpenDKG/LockTier/blob/main/docs/TRUST_PACK.md" target="_blank" rel="noopener noreferrer" class="compare-trust-link">Read 2-Page Security &amp; Privacy Trust Pack ↗</a></span>
           </figcaption>
         </figure>
@@ -493,25 +493,25 @@
           <div>
             <div class="eyebrow"><span class="eyebrow-marker"></span> LockTier · DESKTOP, CLI &amp; FLEET</div>
             <h2 id="download-title">Security you can see.<br><span>Controls you can inspect.</span></h2>
-            <p>Full cross-platform <strong>Desktop App</strong> with <strong>4 setup profiles (<code>Full</code>, <code>Partial</code>, <code>Slim</code>, <code>Custom</code>) + <code>Enterprise</code> tab</strong>, bundled <strong>Layer 13 Neural AI (<code>locktier-neurald</code>)</strong>, top-bar <strong>Total Scan</strong>, 10 themes (incl. <strong>Sovereign Platinum</strong> &amp; <strong>Sovereign Light</strong>), single-file <strong>CLI &amp; AI Gateway</strong> (<code>gateway</code>, <code>mcp-wrap</code>, <code>scan-org</code>, <code>neural</code>, <code>total-scan</code>), and self-hosted <strong>Fleet Console</strong>.</p>
+            <p>Full cross-platform <strong>Desktop App (v1.5.0 · 40–55% smaller shared .NET 10 runtime)</strong> with <strong>5 setup profiles (<code>Full</code>, <code>Partial</code>, <code>Slim</code>, <code>ai-only</code>, <code>Custom</code>) + <code>Enterprise</code> tab</strong>, bundled <strong>Dual-Specialist Layer 13 Neural AI + YARA-X / EMBER2024 Deep Scanner (<code>locktier-neurald</code>)</strong>, 4 UI modes (<code>Nano</code>, <code>Mini</code>, <code>Simple</code>, <code>Advanced</code>), 10 themes, single-file <strong>CLI &amp; AI/MCP Gateway</strong> (<code>run</code>, <code>gateway --mcp-http</code>, <code>mcp-wrap</code>, <code>scan-file</code>, <code>scan-deps</code>, <code>scan-org</code>, <code>verify</code>, <code>attest</code>, <code>neural</code>), signed <strong>APT / Homebrew / Scoop</strong> channels, and self-hosted <strong>Fleet Console</strong>.</p>
             <div class="download-platforms" aria-label="Supported platforms">
               <div class="download-plat-pill">
                 <strong>Windows 10 / 11 (x64)</strong>
-                <span><code>LockTier-Setup.exe</code> &amp; portable <code>.zip</code> · WFP firewall + 11 AI hooks</span>
+                <span><code>LockTier-Setup.exe</code> &amp; portable <code>.zip</code> · WFP + ETW Recon + 12 AI hooks · Scoop</span>
               </div>
               <div class="download-plat-pill">
                 <strong>macOS (Apple Silicon &amp; Intel)</strong>
-                <span><code>arm64</code> &amp; <code>x64</code> Desktop <code>.zip</code> + standalone CLI · ad-hoc signed</span>
+                <span><code>arm64</code> &amp; <code>x64</code> Desktop <code>.zip</code> + standalone CLI · ad-hoc signed · Homebrew</span>
               </div>
               <div class="download-plat-pill">
                 <strong>Linux (x64)</strong>
-                <span>Ubuntu/Debian <code>.deb</code> + tarball + CLI · nftables / eBPF + systemd</span>
+                <span>Ubuntu/Debian <code>.deb</code> + signed APT repo + CLI · nftables / bwrap + systemd</span>
               </div>
             </div>
             <div class="gateway-terminal compare-frame" data-install-tabs>
               <div class="gateway-terminal-bar">
                 <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span>One-Shot Install · Supports <code>--profile full|partial|slim|custom|enterprise</code></span>
+                <span>One-Shot Install · Supports <code>--profile full|partial|slim|ai-only|custom|enterprise</code></span>
               </div>
               <div class="install-tabs" role="tablist" aria-label="Choose install platform">
                 <button type="button" class="install-tab is-active" role="tab" aria-selected="true" data-os-tab="windows">Windows PowerShell</button>
