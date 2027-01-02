@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2027-01-01",
+  "product": {
+    "name": "LockTier",
+    "disambiguation": "LockTier by OpenDKG",
+    "version": "v1.5.7",
+    "releaseUrl": "https://github.com/OpenDKG/LockTier/releases/latest",
+    "siteUrl": "https://opendkg.org/locktier/",
+    "auditUrl": "https://opendkg.org/locktier/audit.html",
+    "observatoryUrl": "https://guard.opendkg.org/graph",
+    "licenseCore": "GPL-3.0-or-later",
+    "licenseNeuralWeights": "Commercial-use rights for signed Neural AI weights and feeds are included with Pro/Team/Enterprise plans; community core is GPL-3.0-or-later.",
+    "layerCount": 13,
+    "platforms": ["Windows", "macOS", "Linux"],
+    "cliLeadMagnet": "locktier scan-org ."
+  },
+  "verifiedMetrics": {
+    "observatoryTrackedThreats": "581,000+",
+    "bloomIndicators": "328,900+",
+    "bloomSize": "~394 KB",
+    "bloomLookupLatency": "~0.01 ms",
+    "bloomSignature": "ECDSA P-256",
+    "signedRuntimeShields": 17,
+    "hardeningPhases": 22,
+    "internalRedTeamRounds": "118+",
+    "lean4FormalProofs": 5,
+    "automatedTests": "4,700+",
+    "criticalFindings": 0,
+    "aiHarnessesSupported": 15,
+    "dnsRules": "972,000+",
+    "neuralSidecarRam": "~59 MB",
+    "neuralModelSize": "~6.2 MB",
+    "neuralLatencyP50": "~2-3 ms",
+    "edgeJudgeDefault": "off",
+    "communitySharingDefault": "off"
+  },
+  "pricing": {
+    "free": "$0 (GPL-3.0-or-later Community Edition, personal use)",
+    "pro": "$8/mo or $80/yr (solo developers and power users)",
+    "team": "$15/human seat/mo or $150/seat/yr (2 months free; unlimited local AI agents and MCP servers)",
+    "enterprise": "Custom deployment and SLA",
+    "auditWedge": "Free 15-minute local risk check; 48-Hour MCP & Agentic Endpoint Hardening Audit ($4,500, up to 25 workstations, 100% credited toward an annual Enterprise license; first 5 pilot teams 50% off year one)"
+  },
+  "honestBoundaries": {
+    "testing": "Project-led internal red-teaming only; independent third-party audit planned.",
+    "zeroMitm": "Zero-MITM architecture does not inspect HTTPS payloads.",
+    "defenseInDepth": "Complements rather than replaces Microsoft Defender/EDR or OS/container/VM sandboxes.",
+    "affiliation": "Independent OpenDKG project, unaffiliated with OriginTrail/Trace Labs, Umanitek, locktier.co, or pry0cc/locktier."
+  }
+}

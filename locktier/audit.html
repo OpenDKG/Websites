@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0b0e">
-  <meta name="description" content="LockTier Security Assurance &amp; Audit Report: 22 hardening phases (118+ internal adversarial red-team, fuzzing, Neural AI, Lean 4 formal proofs, OS-native sandbox, 24/7 service guards, purple-team self-verification, SARIF/garak attestation, Phase 20–22 cross-OS, installer, anti-bypass &amp; Human Tamper Lock hardening, and live Win11 VM zero-mock wire-level privacy verification — v1.5.7).">
+  <meta name="description" content="LockTier by OpenDKG (v1.5.7) audit: local AI agent security report — 22 phases, 118+ rounds, 5 Lean 4 proofs, 4,700+ tests; third-party audit planned.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="LockTier">
-  <meta property="og:title" content="LockTier — 22-Phase Security Assurance &amp; Wire-Level Privacy Report (v1.5.7)">
-  <meta property="og:description" content="22 consecutive hardening phases (118+ internal adversarial red-team &amp; fuzzing rounds + Phase 20–22 static audit, installer, anti-bypass &amp; Human Tamper Lock hardening), 5 Lean 4 formal proofs, 4,700+ automated regression tests, native purple-team self-verification, and live Windows 11 VM zero-mock E2E &amp; wire-level privacy verification across Community and Enterprise.">
+  <meta property="og:site_name" content="LockTier by OpenDKG">
+  <meta property="og:title" content="LockTier by OpenDKG — Security Audit &amp; Wire-Level Privacy (v1.5.7)">
+  <meta property="og:description" content="22 consecutive internal hardening phases (118+ adversarial red-team &amp; fuzzing rounds + Phase 20–22 static audit, installer, anti-bypass &amp; Human Tamper Lock hardening), 5 Lean 4 formal proofs, 4,700+ automated regression tests, native purple-team self-verification, and live Windows 11 VM zero-mock E2E &amp; wire-level privacy verification across Community and Enterprise.">
   <meta property="og:image" content="https://opendkg.org/locktier/assets/pentesting/threat-graph-and-findings.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="LockTier — 22-Phase Security Assurance &amp; Wire-Level Privacy Report (v1.5.7)">
-  <meta name="twitter:description" content="22 hardening phases (118+ red-team rounds + Phase 20–22 static audit, installer &amp; anti-bypass hardening), 5 Lean 4 formal proofs, live Win11 VM zero-mock E2E &amp; wire-level privacy verification across Windows, Linux, macOS, CLI, and AI/MCP Gateway.">
+  <meta name="twitter:title" content="LockTier by OpenDKG — Security Audit &amp; Wire-Level Privacy (v1.5.7)">
+  <meta name="twitter:description" content="22 internal hardening phases (118+ red-team rounds + Phase 20–22 static audit, installer &amp; anti-bypass hardening), 5 Lean 4 formal proofs, live Win11 VM zero-mock E2E &amp; wire-level privacy verification across Windows, Linux, macOS, CLI, and AI/MCP Gateway.">
   <meta name="twitter:image" content="https://opendkg.org/locktier/assets/pentesting/threat-graph-and-findings.png">
   <link rel="canonical" href="https://opendkg.org/locktier/audit.html">
   <meta property="og:url" content="https://opendkg.org/locktier/audit.html">
-  <title>LockTier — 22-Phase Security Assurance &amp; Wire-Level Privacy Report (v1.5.7)</title>
+  <title>LockTier by OpenDKG — Security Audit &amp; Wire-Level Privacy (v1.5.7)</title>
   <link rel="icon" type="image/png" href="assets/locktier-silver-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/locktier-silver-180.png">
   <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
@@ -75,6 +75,10 @@
               <a class="button button-primary" href="https://github.com/OpenDKG/LockTier/blob/main/docs/TRUST_PACK.md" target="_blank" rel="noopener">Read 2-Page Trust Pack ↗</a>
               <a class="text-link" href="https://github.com/OpenDKG/LockTier/blob/main/docs/CAPABILITY_MATRIX.md" target="_blank" rel="noopener">Capability &amp; Boundary Matrix <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
             </div>
+            <div class="lab-canary" role="note" aria-label="Audit independence disclosure">
+              <p class="lab-kicker">AUDIT INDEPENDENCE DISCLOSURE</p>
+              <p><strong>Project-Led Internal Red-Teaming · Independent Third-Party Audit Planned.</strong> The 22 phases, 118+ rounds, 5 Lean 4 proofs, and 4,700+ automated tests are internal verification performed by the project team — not a third-party audit or certification. Independent external audit is planned.</p>
+            </div>
             <p class="lab-context">Updated January 1, 2027 · Community &amp; Enterprise (<code>v1.5.7</code>) · Created by <a href="https://github.com/a-51-50" target="_blank" rel="noopener">a-51-50</a> · Project-led adversarial red-teaming, live VM wire audits &amp; Lean 4 proofs (independent third-party audit planned)</p>
           </div>
           <aside class="lab-summary" aria-label="Security audit summary">
@@ -95,7 +99,7 @@
           </aside>
         </div>
         <div class="lab-stats" aria-label="Key audit metrics">
-          <div class="lab-stat"><strong>20 Phases · 116+ Rounds</strong><span>350+ v1.2.x–v1.3.4 fixes + Phase 20 52-finding remediation · 0 Critical</span></div>
+          <div class="lab-stat"><strong>22 Phases · 118+ Rounds</strong><span>350+ v1.2.x–v1.3.4 fixes + Phase 20–22 static audit, cross-OS/installer, anti-bypass &amp; Human Tamper Lock · 0 Critical</span></div>
           <div class="lab-stat"><strong>5 Lean 4 Proofs</strong><span>Formal verification (R56–R60) · 2 vault counterexamples fixed</span></div>
           <div class="lab-stat"><strong>Zero-FP Verified</strong><span>0.00% deterministic FP across 40k+ dev, SME &amp; gaming flows</span></div>
           <div class="lab-stat"><strong>4,700+ Tests</strong><span>Community, Enterprise &amp; Rust CI · 0 warnings · &lt;5 ms regex</span></div>
@@ -122,12 +126,12 @@
           <div class="lab-chart-toolbar">
             <div>
               <h3>Hardening &amp; Verification Log</h3>
-              <p id="phases-visible-count">Showing 10 of 22 hardening phases</p>
+              <p id="phases-visible-count">Showing 11 of 22 hardening phases</p>
             </div>
             <div class="lab-tabs" role="group" aria-label="Filter audit phases" data-phase-tabs>
               <button type="button" data-phase-filter="recent" aria-pressed="true">Recent (v1.3–v1.5)</button>
               <button type="button" data-phase-filter="proofs" aria-pressed="false">Formal Proofs &amp; VM E2E</button>
-              <button type="button" data-phase-filter="all" aria-pressed="false">All 20 Phases</button>
+              <button type="button" data-phase-filter="all" aria-pressed="false">All 22 Phases</button>
             </div>
           </div>
           <div class="lab-table-wrap">
@@ -394,7 +398,7 @@
               <span class="lab-doc-icon" aria-hidden="true">GH</span>
               <div>
                 <h3>Public Audit &amp; Lean 4 Verification</h3>
-                <p>Live 116-round assurance snapshot (<code>R1–R116</code>), 5 Lean 4 formal proofs (<code>R56–R60</code>), deterministic zero-FP verification, and release integrity links.</p>
+                <p>Live 118+-round assurance snapshot (<code>R1–R116</code> plus Phase 20–22 static-audit, installer &amp; anti-bypass hardening), 5 Lean 4 formal proofs (<code>R56–R60</code>), deterministic zero-FP verification, and release integrity links.</p>
                 <div class="lab-doc-bottom"><span>GitHub · OpenDKG/LockTier</span><span>Open ↗</span></div>
               </div>
             </a>
@@ -411,7 +415,7 @@
           <article class="lab-method-card">
             <span>INTERNAL ADVERSARIAL TESTING</span>
             <h3>Not yet third-party certified.</h3>
-            <p>All 116 internal red-team, fuzzing, Neural AI, and Lean 4 formal verification rounds were conducted by the project team using isolated harnesses, synthetic payloads, and live workstations. Independent third-party security audits are planned; full technical dossiers are available to commercial evaluators under NDA.</p>
+            <p>All 118+ internal red-team, fuzzing, Neural AI, and Lean 4 formal verification rounds were conducted by the project team using isolated harnesses, synthetic payloads, and live workstations. Independent third-party security audits are planned; full technical dossiers are available to commercial evaluators under NDA.</p>
           </article>
           <article class="lab-method-card">
             <span>DEFENSE-IN-DEPTH ROLE</span>
