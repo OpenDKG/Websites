@@ -20,3 +20,13 @@
 /DKGSwarm/* /dkgswarm/ 301
 /dkgswarm/join https://dkg-swarm-workspace.dkgswarm.workers.dev/join 302
 /dkgswarm/join/ https://dkg-swarm-workspace.dkgswarm.workers.dev/join 302
+
+# LockTier campaign attribution redirects
+/go/locktier /locktier/ 302
+/go/locktier/ /locktier/ 302
+/go/x-bio /locktier/ 302
+/go/x-bio/ /locktier/ 302
+/go/x-pin /locktier/ 302
+/go/x-pin/ /locktier/ 302
+/go/release https://github.com/OpenDKG/LockTier/releases/latest 302
+/go/release/ https://github.com/OpenDKG/LockTier/releases/latest 302
