@@ -6,7 +6,7 @@
   <url><loc>https://opendkg.org/support/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://opendkg.org/locktier/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://opendkg.org/locktier/enterprise</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://opendkg.org/locktier/web3</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://opendkg.org/locktier/web3</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://opendkg.org/locktier/guard</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://opendkg.org/locktier/audit</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://opendkg.org/locktier/privacy</loc><lastmod>2026-12-27</lastmod></url>
@@ -16,6 +16,11 @@
   <url><loc>https://opendkg.org/locktier/guides/mcp-security-schema-pinning</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://opendkg.org/locktier/guides/clickfix-clipboard-os-hardening</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://opendkg.org/locktier/guides/neural-behavioral-ai-onnx</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://opendkg.org/locktier/blog/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://opendkg.org/locktier/blog/ai-coding-agents-dns-telemetry-methodology</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://opendkg.org/locktier/blog/rust-cpu-onnx-zero-gpu-agent-guard</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://opendkg.org/locktier/blog/hybrid-pqc-mldsa65-eu-ai-act</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://opendkg.org/locktier/shields</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://opendkg.org/desktop/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://opendkg.org/graph/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://opendkg.org/veritytrail/</loc><lastmod>2026-11-25</lastmod></url>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="description" content="Preparing offline security infrastructure for NIST FIPS 204 ML-DSA-65 hybrid TUF manifests alongside ECDSA P-256, what Chrome's March 15, 2027 P-256 CA cutoff really changes, and LockTier's zero-telemetry EU CRA Art. 24 steward posture.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LockTier">
+  <meta property="og:title" content="Preparing Offline Security Infrastructure for Post-Quantum Signing (ML-DSA-65) &amp; EU CRA / AI Act Readiness">
+  <meta property="og:description" content="Separate Chrome's March 15, 2027 P-256 CA chain hygiene from post-quantum authentication, and see how hybrid ECDSA P-256 + ML-DSA-65 TUF manifests fit offline security infrastructure.">
+  <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preparing Offline Security Infrastructure for ML-DSA-65 &amp; EU CRA / AI Act Readiness">
+  <meta name="twitter:description" content="Hybrid ECDSA P-256 + FIPS 204 ML-DSA-65 signing roadmap, Chrome's 2027 P-256 CA cutoff, zero-telemetry non-sub-processor architecture, and CRA Art. 24 stewardship.">
+  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/locktier-v2-gateway-visual.jpg">
+  <link rel="canonical" href="https://opendkg.org/locktier/blog/hybrid-pqc-mldsa65-eu-ai-act">
+  <meta property="og:url" content="https://opendkg.org/locktier/blog/hybrid-pqc-mldsa65-eu-ai-act">
+  <title>Preparing Offline Security Infrastructure for Post-Quantum Signing (ML-DSA-65) — LockTier</title>
+  <link rel="icon" type="image/png" href="../assets/locktier-silver-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/locktier-silver-180.png">
+  <link rel="preload" href="../assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/titanium.css">
+  <link rel="stylesheet" href="../assets/refinements.css">
+  <link rel="stylesheet" href="../assets/silver-home.css">
+  <link rel="stylesheet" href="../assets/silver-effects.css">
+  <link rel="stylesheet" href="../assets/nav-donate.css">
+  <link rel="stylesheet" href="../assets/privacy-notice.css">
+  <link rel="stylesheet" href="../assets/sovereign-theme.css">
+  <link rel="stylesheet" href="../assets/carbon.css">
+  <link rel="stylesheet" href="../assets/guides.css">
+  <link rel="stylesheet" href="../assets/blog.css">
+  <link rel="stylesheet" href="../assets/domain-mode.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/privacy-notice.js" defer></script>
+  <script src="../assets/guides.js" defer></script>
+  <script src="../assets/domain-mode.js"></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link" href="/locktier/" aria-label="LockTier — Home"><img src="../assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/locktier/#layers">13 Layers</a>
+          <a href="/locktier/enterprise.html">Pricing</a>
+          <a href="/locktier/web3.html">Web3 Shield</a>
+          <a href="/locktier/guides/">Guides</a>
+          <a href="/locktier/blog/" aria-current="page">Research</a>
+          <a href="/locktier/shields.html">Shields</a>
+          <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="nav-cta" href="/locktier/#download">Get LockTier</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="/locktier/#layers">13 Layers</a>
+        <a href="/locktier/enterprise.html">Pricing</a>
+        <a href="/locktier/web3.html">Web3 Shield</a>
+        <a href="/locktier/guides/">Guides</a>
+        <a href="/locktier/blog/" aria-current="page">Research</a>
+        <a href="/locktier/shields.html">Shields</a>
+        <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a class="mobile-nav-cta" href="/locktier/#download">Get LockTier Free</a>
+      </nav>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="guide-hero">
+        <a class="guide-breadcrumb" href="/locktier/blog/">← All LockTier Engineering Research</a>
+        <div class="eyebrow"><span class="eyebrow-marker"></span> ARTICLE 03 · POST-QUANTUM CRYPTO-AGILITY · EU CRA &amp; AI ACT READINESS</div>
+        <h1>Preparing Offline Security Infrastructure for Post-Quantum Signing (ML-DSA-65) &amp; EU CRA / AI Act Readiness</h1>
+        <p class="guide-hero-lead">Offline security tools live or die by their signing chain. This article separates two clocks that are often confused — Chrome's March 15, 2027 P-256 CA cutoff for public TLS chains, and the longer roadmap toward post-quantum authentication using NIST FIPS 204 ML-DSA-65 — then maps LockTier v1.5.7's current signing, planning, zero-telemetry architecture, and EU CRA Article 24 steward posture.</p>
+        <div class="blog-status-banner" role="note">
+          <span class="blog-status-dot" aria-hidden="true"></span>
+          <span><strong>Roadmap status:</strong> hybrid ECDSA P-256 + ML-DSA-65 signatures for offline licenses, TUF manifests, signed model bundles, and compliance attestations are planned / in progress for the 2027 roadmap — <strong>not shipped in v1.5.7</strong>.</span>
+        </div>
+        <div class="guide-meta-bar">
+          <span>Published January 1, 2027</span>
+          <span>·</span>
+          <span>10 min read</span>
+          <span>·</span>
+          <span>LockTier v1.5.7 · GPL-3.0-or-later community edition</span>
+          <span>·</span>
+          <span>EU CRA Art. 24 steward: OpenDKG</span>
+        </div>
+      </section>
+
+      <div class="guide-layout">
+        <article class="guide-main">
+          <div class="guide-plain-english">
+            <span class="guide-plain-english-label">In plain English — two different signing problems</span>
+            <p>When a browser stops trusting a particular certificate authority key, that affects how websites prove their TLS identity to your browser. It is not the same as how your offline security tool signs its own updates, licenses, and model bundles. Both need a migration plan, but conflating them causes wasted panic — and hiding the difference causes bad procurement decisions. Here is the split, with honest status labels.</p>
+          </div>
+
+          <h2 id="chrome-cutoff">1. Chrome's March 15, 2027 P-256 CA cutoff: what changes and what does not</h2>
+          <p>On December 3, 2026, Chrome's Root Program announced that starting at <strong>00:00 UTC on March 15, 2027</strong>, Chrome plans to stop trusting TLS server-authentication certificates whose chain to a root included in the <strong>Chrome Root Store</strong> contains an <strong>ECDSA P-256 (secp256r1)</strong> CA key. The change targets CA certificates — roots, subordinates, and cross-certificates — not subscriber leaf keys, and it applies regardless of when a certificate was issued or when it expires.</p>
+          <ul>
+            <li><strong>What breaks:</strong> sites whose TLS chain relies on a P-256 CA key trusted by the Chrome Root Store will show a full-page certificate interstitial in Chrome (expected enforcement in Chrome 164 and higher).</li>
+            <li><strong>What is not affected:</strong> subscriber/leaf certificates with P-256 keys remain valid as long as no CA certificate in the chain uses P-256; locally trusted private PKI roots are not blocked by this Chrome Root Store change.</li>
+            <li><strong>Replacement guidance:</strong> Chrome recommends migrating to a CA whose chain contains no P-256 CA key — ideally CNSA 1.0 aligned, such as P-384 or RSA with a modulus of at least 3072 bits.</li>
+            <li><strong>This is classical chain hygiene, not post-quantum authentication.</strong> P-384 and RSA-3072 do not resist quantum computers. Chrome's longer-term plan for quantum-resistant web authentication is Merkle Tree Certificates (MTCs); ML-DSA is supported in private PKI hierarchies (beginning in Chrome 150), not as a drop-in public TLS X.509 chain on the web today.</li>
+          </ul>
+          <p><strong>Why it matters to LockTier:</strong> LockTier's offline signatures (TUF manifests, signed ONNX bundles, Runtime Shields, licenses, compliance bundles) are application-level artifacts verified locally, not public TLS certificates. The March 2027 Chrome cutoff does not directly invalidate those signatures. It is, however, a useful forcing function: it proves that trust stores and signing algorithms can be retired on a fixed schedule, so offline security infrastructure should be built with crypto-agility from the start.</p>
+
+          <h2 id="current-signing">2. What LockTier v1.5.7 signs today</h2>
+          <p>The current v1.5.7 release relies on <strong>ECDSA P-256</strong> signatures verified locally, with strict anti-rollback and fail-closed behavior across the offline trust surface:</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th scope="col">Artifact</th>
+                  <th scope="col">Current v1.5.7 verification</th>
+                  <th scope="col">Offline behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TUF update manifest &amp; Bloom filter</td>
+                  <td>ECDSA P-256 signed TUF manifest with expiry and monotonic anti-rollback sequence checks; signed <code>~394 KB</code> Bloom filter carrying <code>328,900+</code> verified indicators distilled from <code>581k+</code> tracked Observatory threats</td>
+                  <td>Fail-closed on invalid signature, hash mismatch, expiry, or rollback; cached local copy works in Strict Offline Mode</td>
+                </tr>
+                <tr>
+                  <td>Layer 13 ONNX model bundles</td>
+                  <td>ECDSA P-256 + SHA-256 manifest verification against a pinned public key before loading or updating the <code>~6.2 MB</code> INT8 CPU model bundle</td>
+                  <td>Fail-closed on tampered, unsigned, or path-traversal artifacts; model sync disabled cleanly in Strict Offline Mode</td>
+                </tr>
+                <tr>
+                  <td>Runtime Shields manifest</td>
+                  <td>Signed manifest (<code>locktierguard.runtime_shields.v1</code>, CC0-1.0 data) verified before loading deterministic shield rules</td>
+                  <td>Embedded baseline works offline; refresh disabled in Strict Offline Mode</td>
+                </tr>
+                <tr>
+                  <td>Offline licenses &amp; compliance bundles</td>
+                  <td>Offline ECDSA P-256 <code>islic1.</code> license verification and local compliance-bundle attestation (<code>locktier.compliance.bundle.v3</code>)</td>
+                  <td>Zero phone-home; local signature verification only</td>
+                </tr>
+                <tr>
+                  <td>Release artifacts &amp; MCP receipts</td>
+                  <td>Tag-bound <code>SHA256SUMS.txt.sig</code>, GPG-signed APT metadata, CycloneDX SBOMs, SLSA Build Provenance; hash-chained ECDSA P-256 MCP action receipts</td>
+                  <td>Verified locally / via public transparency artifacts; no account required</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Honest boundary:</strong> ECDSA P-256 is a classical elliptic-curve signature scheme. It is appropriate for today's offline signing, but a future cryptographically relevant quantum computer would threaten it. That is why the roadmap explicitly plans a hybrid transition rather than waiting for a single-algorithm cutover.</p>
+
+          <h2 id="hybrid-mldsa">3. Roadmap: hybrid ECDSA P-256 + ML-DSA-65 TUF manifests</h2>
+          <p>LockTier's 2027 roadmap lists <strong>Post-Quantum Crypto-Agility: Hybrid ECDSA P-256 + NIST FIPS 204 ML-DSA-65 signatures for offline licenses, TUF manifests, signed model bundles, and compliance attestations</strong>. The word <em>hybrid</em> is doing the important work:</p>
+          <ul>
+            <li><strong>Dual signatures during migration:</strong> a hybrid artifact carries both the existing ECDSA P-256 signature and an ML-DSA-65 signature over the same payload. Verifiers accept the artifact only if both required signatures validate according to policy; during staged rollout, policy can require classical only, hybrid, or PQ-required for high-assurance fleets.</li>
+            <li><strong>Backward compatibility:</strong> existing v1.5.7 clients and pinned ECDSA P-256 keys continue to verify the classical path; new clients learn the hybrid manifest format and ML-DSA-65 public keys before classical-only signing is ever deprecated.</li>
+            <li><strong>Deterministic offline verification:</strong> ML-DSA-65 verification is pure local computation. No online revocation check, OCSP call, or cloud key service is required, which preserves Strict Offline Mode and air-gapped deployments.</li>
+            <li><strong>TUF anti-rollback unchanged:</strong> hybrid signatures extend the manifest envelope; they do not weaken the existing expiry, sequence/anti-rollback, digest-bound, and fail-closed rules.</li>
+            <li><strong>Roadmap, not shipped:</strong> as of v1.5.7 the shipped signing path is ECDSA P-256. Hybrid ML-DSA-65 is planned / in progress for the 2027 roadmap and will be documented with versioned test-vector receipts when released.</li>
+          </ul>
+          <p>NIST FIPS 204 standardizes ML-DSA (Module-Lattice-Based Digital Signature Algorithm). ML-DSA-65 is one of its parameter sets; its larger signatures and keys relative to ECDSA P-256 are a real engineering constraint for manifest size, installer verification, and legacy storage — which is exactly why a hybrid rollout needs explicit versioning and test vectors rather than a silent swap.</p>
+
+          <h2 id="zero-telemetry">4. Zero-telemetry, non-sub-processor architecture</h2>
+          <p>Cryptographic agility is only half of the compliance story. The other half is data flow: a security tool that ships endpoints, prompts, and telemetry to a cloud backend becomes a sub-processor problem for every customer. LockTier's architecture is designed to keep endpoint processing on-device:</p>
+          <ul>
+            <li><strong>13 local protection layers</strong> run on Windows, macOS, and Linux with zero analytics telemetry and no account requirement.</li>
+            <li><strong>Cloud features are opt-in or off by default.</strong> The Hybrid Edge Neural Judge is <strong>OFF by default</strong> (1-click opt-in), community sharing and Neural Pattern Sharing are OFF by default, and signed sync/update requests are read-only and toggleable.</li>
+            <li><strong>Strict Offline Mode</strong> (<code>LOCKTIER_OFFLINE=1</code> or Enterprise MDM <code>forceStrictOffline</code>) silences all outbound relay, model-sync, update, and Edge Judge requests — leaving a fully local package with cached signed intelligence.</li>
+            <li><strong>Local-by-default processing</strong> means that in local/offline deployments, endpoint data typically falls outside cloud sub-processor scope, subject to the customer's own legal review and configuration. LockTier does not silently route prompts or file contents through a vendor cloud.</li>
+          </ul>
+          <p>For regulated buyers, that boundary is the practical difference between “we hope the vendor's cloud region is acceptable” and “the data never leaves the workstation unless we enable a specific feature.”</p>
+
+          <h2 id="eu-cra-ai-act">5. EU CRA Article 24 &amp; EU AI Act readiness posture</h2>
+          <p><strong>EU Cyber Resilience Act (CRA) Article 24 — Open-Source Software Steward:</strong> OpenDKG maintains LockTier's open-source community edition under a public cybersecurity policy in line with CRA Article 24 open-source steward expectations. Concretely, the repository publishes:</p>
+          <ul>
+            <li>A public <code>SECURITY.md</code> with coordinated vulnerability disclosure, a supported-version lifecycle, and steward responsibilities for the GPL-3.0-or-later community core.</li>
+            <li>CycloneDX SBOMs for the .NET and Rust components (including <code>locktier-neurald</code>), VEX advisories, and GitHub SLSA Build Provenance for release artifacts.</li>
+            <li>Cryptographically verifiable releases: tag-bound ECDSA P-256 <code>SHA256SUMS.txt.sig</code>, GPG-signed APT metadata, and pinned Homebrew/Scoop channels.</li>
+            <li>A separate commercial path: <strong>Pro, Team, and Enterprise</strong> plans are contracted and operated by <strong>M3VC FZE (United Arab Emirates)</strong>, with commercial incident reporting coordinated with <code>security@opendkg.org</code> to support statutory timelines (including CRA Article 14 24h/72h active-exploitation workflows where applicable).</li>
+          </ul>
+          <p><strong>EU AI Act transparency:</strong> LockTier's Layer 13 Neural Behavioral AI is a local defensive cybersecurity anomaly detector operating on redacted behavioral signals. It is not a biometric identification, employment/HR, creditworthiness, law-enforcement, or critical-infrastructure control system under EU AI Act Annex III, and it does not generate synthetic media under Article 50.</p>
+          <p>Enterprise deployments can export an offline ECDSA-attested compliance evidence bundle (<code>locktier.compliance.bundle.v3</code>) mapped to EU AI Act (Art. 9/12/15), NIS2 (Art. 21), DORA (Art. 6/9/17), ISO 27001/42001, SOC 2, HIPAA, and GDPR controls. Those bundles are <strong>evidence to assist a customer's compliance program</strong> — they do not replace formal legal review, certification, or an independent third-party audit.</p>
+          <p><strong>Verification honesty:</strong> LockTier v1.5.7 has completed 22 internal hardening phases and 118+ internal red-team/fuzzing rounds. That work is project-led internal red-teaming; an independent third-party audit is planned. No external audit or certification has been completed, and this article does not claim one.</p>
+
+          <h2 id="checklist">6. A practical checklist for offline security vendors</h2>
+          <ol>
+            <li><strong>Inventory every signing chain separately.</strong> List public TLS certificates, code-signing certificates, release checksums, TUF manifests, license keys, model bundles, and compliance attestations — and mark which trust store each depends on.</li>
+            <li><strong>Do not confuse CA cutoffs with PQC migration.</strong> Chrome's March 15, 2027 P-256 CA change is classical chain hygiene for public Web PKI. Post-quantum authentication is a separate roadmap that needs algorithm agility, hybrid verification, and versioned test vectors.</li>
+            <li><strong>Design for dual verification before deprecating classical keys.</strong> A hybrid ECDSA P-256 + ML-DSA-65 manifest lets old offline clients and new PQ-ready clients verify the same payload without a flag day.</li>
+            <li><strong>Keep offline verification truly offline.</strong> Reject any “post-quantum” upgrade that quietly requires online revocation or cloud key escrow; check Strict Offline Mode behavior and local fail-closed tests.</li>
+            <li><strong>Publish supply-chain evidence continuously.</strong> SBOMs, VEX advisories, SLSA provenance, and a public coordinated vulnerability disclosure policy make CRA Article 24 stewardship auditable — and keep internal testing clearly labeled as internal.</li>
+          </ol>
+
+          <section class="guide-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <div class="guide-faq-list">
+              <details class="guide-faq-item" open>
+                <summary>Does Chrome's March 15, 2027 P-256 CA cutoff break LockTier's offline signatures?</summary>
+                <p>No. Chrome's cutoff applies to ECDSA P-256 CA keys in chains leading to the Chrome Root Store for TLS server authentication. LockTier's TUF manifests, model bundles, licenses, and compliance bundles are local application-level signatures verified by LockTier, not public TLS certificates. The cutoff is still a useful signal for crypto-agility planning.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Does LockTier v1.5.7 already ship ML-DSA-65 signatures?</summary>
+                <p>No. Hybrid ECDSA P-256 + NIST FIPS 204 ML-DSA-65 signatures are planned / in progress on the 2027 roadmap for offline licenses, TUF manifests, signed model bundles, and compliance attestations. The shipped v1.5.7 signing path uses ECDSA P-256.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Is LockTier EU AI Act high-risk or a cloud sub-processor by default?</summary>
+                <p>Layer 13 is a local defensive cybersecurity anomaly detector, not an Annex III high-risk system. The 13-layer stack runs locally with zero analytics telemetry and Edge Judge / sharing features OFF by default; Strict Offline Mode silences outbound requests. In local/offline deployments endpoint processing typically falls outside cloud sub-processor scope, subject to customer legal review.</p>
+              </details>
+            </div>
+          </section>
+
+          <div class="blog-article-footer">
+            <p>Related reading: <a href="/locktier/blog/ai-coding-agents-dns-telemetry-methodology">Auditing DNS Telemetry Across 12 AI Coding Agents</a> · <a href="/locktier/blog/rust-cpu-onnx-zero-gpu-agent-guard">6.2 MB Rust CPU ONNX: Local Behavioral AI Agent Security</a> · <a href="/locktier/shields.html">Community Runtime Shields (CC0-1.0)</a>.</p>
+            <p>Primary references: <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/ROADMAP.md" target="_blank" rel="noopener noreferrer">LockTier ROADMAP.md</a>, <a href="https://github.com/OpenDKG/LockTier/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md (CRA Art. 24)</a>, and <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/TRUST_PACK.md" target="_blank" rel="noopener noreferrer">TRUST_PACK.md</a>.</p>
+          </div>
+        </article>
+
+        <aside class="guide-sidebar" aria-label="Article navigation">
+          <div class="guide-side-card">
+            <h3>On This Page</h3>
+            <ul class="guide-toc">
+              <li><a href="#chrome-cutoff">1. Chrome March 15, 2027 cutoff</a></li>
+              <li><a href="#current-signing">2. What v1.5.7 signs today</a></li>
+              <li><a href="#hybrid-mldsa">3. Hybrid ML-DSA-65 roadmap</a></li>
+              <li><a href="#zero-telemetry">4. Zero-telemetry architecture</a></li>
+              <li><a href="#eu-cra-ai-act">5. EU CRA Art. 24 &amp; AI Act</a></li>
+              <li><a href="#checklist">6. Offline vendor checklist</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="guide-side-card">
+            <h3>Quick Facts</h3>
+            <div class="guide-side-facts">
+              <div><strong>Shipped (v1.5.7):</strong> ECDSA P-256 offline signatures</div>
+              <div><strong>Planned:</strong> hybrid ECDSA P-256 + ML-DSA-65 (FIPS 204)</div>
+              <div><strong>Chrome cutoff:</strong> March 15, 2027 · public TLS CA chains</div>
+              <div><strong>Steward:</strong> OpenDKG · EU CRA Art. 24 posture</div>
+              <div><strong>Commercial:</strong> Pro / Team / Enterprise via M3VC FZE (UAE)</div>
+            </div>
+          </div>
+
+          <div class="guide-side-card">
+            <h3>Research Links</h3>
+            <ul class="blog-side-links">
+              <li><a href="/locktier/blog/">All Engineering Research</a></li>
+              <li><a href="/locktier/enterprise.html">Enterprise &amp; compliance bundles</a></li>
+              <li><a href="/locktier/shields.html">Community Runtime Shields</a></li>
+              <li><a href="/locktier/web3.html">Web3 &amp; DKG isolation</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="guide-related" aria-label="Continue reading">
+        <div class="guide-related-head">
+          <h2>Continue Reading</h2>
+          <a class="guide-related-all" href="/locktier/blog/">All research →</a>
+        </div>
+        <div class="guide-related-grid">
+          <a class="guide-related-card" href="/locktier/blog/ai-coding-agents-dns-telemetry-methodology">
+            <div class="guide-card-badges"><span class="guide-cat-pill">DNS Telemetry</span></div>
+            <h3>Auditing DNS Telemetry Across 12 AI Coding Agents</h3>
+            <p>Reproducible capture protocol, zero-MITM boundaries, and the open receipt schema — raw dataset pending v1.5.8.</p>
+            <div class="guide-card-footer"><span>11 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+          <a class="guide-related-card" href="/locktier/blog/rust-cpu-onnx-zero-gpu-agent-guard">
+            <div class="guide-card-badges"><span class="guide-cat-pill">Local Neural AI</span></div>
+            <h3>6.2 MB Rust CPU ONNX: Local Behavioral AI Agent Security</h3>
+            <p>How <code>locktier-neurald</code> runs INT8 quantized ONNX inference locally on CPU, what Layer 13 features score, and why Edge Judge is OFF by default.</p>
+            <div class="guide-card-footer"><span>9 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="../assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. No analytics telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/blog/" aria-current="page">Research</a><a href="/locktier/shields.html">Shields</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+  </div>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (zero outbound traffic in Strict Offline).</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/locktier/privacy.html">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

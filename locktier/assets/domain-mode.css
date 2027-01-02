@@ -1,0 +1,7 @@
+/* LockTier standalone cybersecurity domain mode (locktier.dev / locktier.security).
+   Hiding happens only when domain-mode.js sets data-locktier-domain="standalone"
+   on <html>; on opendkg.org the attribute is absent and navigation stays intact. */
+html[data-locktier-domain="standalone"] .nav-donate,
+html[data-locktier-domain="standalone"] [data-crypto-halo] {
+  display: none !important;
+}
