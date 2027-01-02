@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="description" content="Reproducible capture protocol and open receipt schema for auditing DNS telemetry across 12 AI coding agents with LockTier's zero-MITM loopback DNS, DoH/DoT bypass guard, and gateway audit events. Raw dataset pending v1.5.8.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LockTier">
+  <meta property="og:title" content="Auditing DNS Telemetry Across 12 AI Coding Agents — Protocol &amp; Receipt Schema">
+  <meta property="og:description" content="Publish the protocol before the dataset: 12-harness capture matrix, zero-MITM boundaries, loopback DNS/DoH/DoT audit method, and open JSON/CSV receipt schema. Dataset pending v1.5.8.">
+  <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-sovereign-platinum-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auditing DNS Telemetry Across 12 AI Coding Agents — LockTier Research">
+  <meta name="twitter:description" content="Reproducible capture protocol and zero-MITM receipt schema for 12 AI coding harnesses. No fabricated telemetry counts; raw CSV/JSON dataset publishing with v1.5.8.">
+  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/locktier-sovereign-platinum-dashboard.png">
+  <link rel="canonical" href="https://opendkg.org/locktier/blog/ai-coding-agents-dns-telemetry-methodology">
+  <meta property="og:url" content="https://opendkg.org/locktier/blog/ai-coding-agents-dns-telemetry-methodology">
+  <title>Auditing DNS Telemetry Across 12 AI Coding Agents — LockTier Research</title>
+  <link rel="icon" type="image/png" href="../assets/locktier-silver-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/locktier-silver-180.png">
+  <link rel="preload" href="../assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/titanium.css">
+  <link rel="stylesheet" href="../assets/refinements.css">
+  <link rel="stylesheet" href="../assets/silver-home.css">
+  <link rel="stylesheet" href="../assets/silver-effects.css">
+  <link rel="stylesheet" href="../assets/nav-donate.css">
+  <link rel="stylesheet" href="../assets/privacy-notice.css">
+  <link rel="stylesheet" href="../assets/sovereign-theme.css">
+  <link rel="stylesheet" href="../assets/carbon.css">
+  <link rel="stylesheet" href="../assets/guides.css">
+  <link rel="stylesheet" href="../assets/blog.css">
+  <link rel="stylesheet" href="../assets/domain-mode.css">
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/privacy-notice.js" defer></script>
+  <script src="../assets/guides.js" defer></script>
+  <script src="../assets/domain-mode.js"></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link" href="/locktier/" aria-label="LockTier — Home"><img src="../assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/locktier/#layers">13 Layers</a>
+          <a href="/locktier/enterprise.html">Pricing</a>
+          <a href="/locktier/web3.html">Web3 Shield</a>
+          <a href="/locktier/guides/">Guides</a>
+          <a href="/locktier/blog/" aria-current="page">Research</a>
+          <a href="/locktier/shields.html">Shields</a>
+          <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="nav-cta" href="/locktier/#download">Get LockTier</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="/locktier/#layers">13 Layers</a>
+        <a href="/locktier/enterprise.html">Pricing</a>
+        <a href="/locktier/web3.html">Web3 Shield</a>
+        <a href="/locktier/guides/">Guides</a>
+        <a href="/locktier/blog/" aria-current="page">Research</a>
+        <a href="/locktier/shields.html">Shields</a>
+        <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a class="mobile-nav-cta" href="/locktier/#download">Get LockTier Free</a>
+      </nav>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="guide-hero">
+        <a class="guide-breadcrumb" href="/locktier/blog/">← All LockTier Engineering Research</a>
+        <div class="eyebrow"><span class="eyebrow-marker"></span> ARTICLE 01 · DNS TELEMETRY AUDIT · 12 AI CODING HARNESSES</div>
+        <h1>Auditing DNS Telemetry Across 12 AI Coding Agents: Reproducible Capture Protocol &amp; Zero-MITM Receipt Schema</h1>
+        <p class="guide-hero-lead">This is the exact protocol and receipt schema for measuring what the 12 supported AI coding harnesses resolve and contact — using LockTier v1.5.7 loopback DNS, DoH upstream forwarding, DoT/DoQ bypass checks, and optional loopback gateway audit events, with no system-wide MITM root CA. The protocol is live now; the raw CSV/JSON dataset is explicitly marked as pending the v1.5.8 capture run.</p>
+        <div class="blog-status-banner" role="status">
+          <span class="blog-status-dot" aria-hidden="true"></span>
+          <span><strong>Status:</strong> Reproducible capture protocol live · Raw CSV/JSON dataset publishing with v1.5.8</span>
+        </div>
+        <div class="guide-meta-bar">
+          <span>Published January 1, 2027</span>
+          <span>·</span>
+          <span>11 min read</span>
+          <span>·</span>
+          <span>LockTier v1.5.7 · GPL-3.0-or-later community edition</span>
+          <span>·</span>
+          <span>Windows, macOS &amp; Linux</span>
+        </div>
+      </section>
+
+      <div class="guide-layout">
+        <article class="guide-main">
+          <div class="guide-plain-english">
+            <span class="guide-plain-english-label">In plain English — what this audit measures and what it refuses to fake</span>
+            <p>AI coding tools can talk to inference APIs, authentication services, and separate telemetry endpoints. This protocol shows how to watch the <em>domain name</em> decisions for those connections locally, without intercepting TLS and without installing a corporate MITM certificate. It also tells you what LockTier cannot see: encrypted HTTPS payloads that bypass its resolver or gateway are outside the DNS audit, and that boundary is stated openly rather than hidden behind a benchmark table.</p>
+          </div>
+
+          <p>Telemetry rankings are easy to invent and hard to reproduce. LockTier is publishing the <strong>capture protocol, receipt schema, and 12-harness matrix first</strong>. Any DNS telemetry counts, host hit rates, or per-harness comparison tables will be published only alongside the raw, reproducible CSV/JSON dataset generated from a versioned run — currently planned for the <strong>v1.5.8 capture run</strong>. No fabricated numbers appear in this article.</p>
+
+          <h2 id="status">1. What is live today, and what is pending</h2>
+          <p><strong>Live in this article:</strong> the capture procedure, the open receipt schema (<code>locktier.dns-audit-receipt.v1</code>), the CSV column contract, the zero-MITM boundary notes, and the 12-harness matrix. <strong>Pending with v1.5.8:</strong> the raw per-harness CSV and JSON capture files, their SHA-256 manifests, and any aggregate counts derived from them.</p>
+          <p>The only product numbers cited here are verified LockTier v1.5.7 values: a 13-layer local defense architecture, 12 supported AI coding harnesses, a TUF-signed <code>~394 KB</code> offline Bloom filter carrying <code>328,900+</code> verified indicators distilled from <code>581k+</code> tracked Observatory threats, and a <code>~6.2 MB</code> INT8 ONNX model run locally on CPU by <code>locktier-neurald</code>. No DNS telemetry totals, no request counts, and no benchmark table are claimed until the capture run is published.</p>
+
+          <h2 id="zero-mitm">2. Zero-MITM architecture: what LockTier can and cannot see</h2>
+          <p>LockTier's AI harness privacy stack is built around five local layers (Privacy Shield DNS, DLP, the loopback AI Gateway, native agent hooks, and passive Binary Watch). For a DNS telemetry audit, three boundaries matter:</p>
+          <ul>
+            <li><strong>Loopback DNS resolver (Layer 02):</strong> Privacy Shield listens locally on <code>127.0.0.1:53</code> and <code>[::1]:53</code>. Allowed lookups are forwarded to the configured upstream over DNS-over-HTTPS (for example <code>1.1.1.1</code> or <code>9.9.9.9</code>) or plain DNS for non-DoH upstream entries. Blocked queries record local provenance: the matched rule, source id/version, LockTier version, reason, and timestamp. Raw local DNS browsing history is not uploaded, sold, or sent to AI/DKG/Blackbox by default.</li>
+            <li><strong>DoT / DoQ bypass hygiene:</strong> Strict Privacy Shield enables the port <code>853</code> DoT/DoQ bypass block (opt-in in Balanced) so an application cannot silently switch to encrypted DNS on port 853, while <code>UDP 443</code> (HTTP/3) is not globally blocked. Any bypass attempt that is observed locally is part of the audit evidence — and if an application uses its own in-browser secure DNS to an external DoH provider on port 443, DNS filtering is bypassed; the protocol records that limitation rather than pretending it cannot happen.</li>
+            <li><strong>Loopback AI Gateway (Layer 05):</strong> When a harness is routed through <code>locktier gateway</code>, the default block mode returns a local <code>HTTP 204 No Content</code> for known same-origin telemetry paths and <code>HTTP 403</code> for device-check/debug-upload paths. In <code>--mode audit</code>, matching requests are logged and forwarded instead of blocked, which is what a capture run uses when it needs to observe telemetry attempts. The Gateway is an explicit local reverse proxy — never a transparent TLS interceptor.</li>
+          </ul>
+          <p><strong>Hard boundary — no default system MITM root CA.</strong> LockTier never installs a global MITM root certificate. Encrypted first-party traffic that ignores proxy settings or goes directly to an endpoint is not decrypted by the DNS layer; it is covered by DNS policy, per-app OS firewall rules, passive Binary Watch, and the opt-in canary inspector instead. That is why this audit reports <em>DNS and gateway audit receipts</em>, not decrypted HTTPS payloads.</p>
+          <p>The optional <code>locktier inspect</code> canary command uses a separate, explicit mechanism: it creates a temporary git repository with three non-sensitive decoys (<code>secret_notes.txt</code>, a <code>.gitignore</code>d <code>.env</code>, and <code>LOCKTIER_CANARY_TOKEN</code>), observes passively via <code>SSLKEYLOGFILE</code> (on the local test session, never a system root CA), classifies observed hosts as <code>Work</code>, <code>Auth/Registry</code>, <code>Telemetry</code>, or <code>Canary Leak</code>, cleans up automatically, and exits with code <code>2</code> on a canary leak or <code>0</code> when clean.</p>
+
+          <h2 id="harnesses">3. The 12-harness capture matrix</h2>
+          <p>LockTier v1.5.7 ships 100% Python-free native hooks across the 12 AI coding harnesses below. The capture matrix is intentionally qualitative until the v1.5.8 run publishes raw files: every row is protocol-ready and none of the rows claims a telemetry volume.</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table blog-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">AI coding harness</th>
+                  <th scope="col">LockTier capture surface</th>
+                  <th scope="col">Primary audit focus</th>
+                  <th scope="col">Raw dataset status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>01</td><td>Claude Code</td><td>Native hook + loopback DNS + optional Gateway</td><td>Loopback DNS decisions, DoH upstream forwarding, gateway telemetry sinkhole / audit path</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>02</td><td>Cursor</td><td>Native hook + loopback DNS + optional Gateway</td><td>DNS <code>AiTelemetry</code> decisions and vendor opt-out hygiene validation</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>03</td><td>Codex</td><td>Native hook + loopback DNS + optional Gateway</td><td>Resolver allow/block provenance and canary session outcome</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>04</td><td>OpenCode / OpenChamber</td><td>Native hook + loopback DNS + optional Gateway</td><td>Loopback resolver events and opt-in canary inspection</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>05</td><td>Windsurf / Devin Desktop</td><td>Native hook + loopback DNS + optional Gateway</td><td>Inference/auth endpoint preservation versus third-party telemetry hosts</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>06</td><td>Copilot CLI</td><td>Native hook + loopback DNS + optional Gateway</td><td>Telemetry host resolution, DoT/DoQ port 853 bypass observations</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>07</td><td>Gemini CLI</td><td>Native hook + loopback DNS + optional Gateway</td><td>Resolver decision receipts and canary session outcome</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>08</td><td>Cline</td><td>Native hook + loopback DNS + optional Gateway</td><td>MCP/agent tool surface correlation with DNS decisions</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>09</td><td>Antigravity</td><td>Native hook + loopback DNS + optional Gateway</td><td>Loopback DNS events and gateway audit mode events</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>10</td><td>ZCode</td><td>Native hook + loopback DNS + optional Gateway</td><td>DNS allow/block provenance and optional canary inspection</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>11</td><td>DeepSeek</td><td>Native hook + loopback DNS + optional Gateway</td><td>Resolver decision receipts and gateway telemetry path classification</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+                <tr><td>12</td><td>T3 Code</td><td>Native hook + loopback DNS + optional Gateway</td><td>Loopback DNS events, per-instance MCP config scanning context, canary outcome</td><td><span class="blog-mono-tag">Protocol ready · pending v1.5.8</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="blog-note"><strong>Note:</strong> <code>locktier inspect</code> currently accepts explicit target aliases <code>claude</code>, <code>opencode</code>, <code>codex</code>, <code>gemini</code>, <code>cursor</code>, and <code>custom</code>. For harnesses without a dedicated inspect alias, the same canary method is used through the <code>custom</code> target while the loopback DNS and optional Gateway capture paths remain harness-agnostic.</p>
+
+          <h2 id="protocol">4. Reproducible capture protocol</h2>
+          <p>Every capture run follows the same ordered procedure on each platform (Windows, macOS, Linux). The output is deterministic enough to re-run against future LockTier or harness releases.</p>
+          <ol>
+            <li><strong>Start from a clean VM snapshot.</strong> Record OS build, LockTier version (<code>v1.5.7</code>), harness version, install profile, and UTC start/end timestamps. Use synthetic repositories only; never capture on a workstation containing real credentials.</li>
+            <li><strong>Verify the zero-MITM baseline.</strong> Confirm there is no custom system or browser root CA installed for the session. Do not enable a TLS-intercepting proxy. For canary checks, only the explicit <code>locktier inspect</code> session uses a local <code>SSLKEYLOGFILE</code>.</li>
+            <li><strong>Configure lockstep DNS capture.</strong> Enable Privacy Shield loopback DNS (<code>127.0.0.1:53</code> and <code>[::1]:53</code>) with the <code>AiTelemetry</code> category active, record the upstream mode (DoH endpoint or plain upstream), and record whether the Strict port 853 DoT/DoQ bypass block is on. Keep allowed inference and authentication endpoints protected.</li>
+            <li><strong>Choose the observation mode per session.</strong> Use <em>DNS-only</em> mode for resolver decisions, and optionally route the harness through <code>locktier gateway --listen http://127.0.0.1:8787/ --mode audit</code> when same-origin telemetry paths on an inference domain must be observed rather than sinkholed. Record the mode in the receipt header. Never mix block-mode sinkhole events with audit-mode forwarded events without labeling them separately.</li>
+            <li><strong>Run the scripted synthetic session.</strong> Launch the harness in a fresh temporary workspace, wait through a fixed idle window, submit one prompt containing a synthetic canary value, execute one harmless read-only tool call, then exit. These steps are session protocol inputs, not product performance metrics.</li>
+            <li><strong>Collect receipts and redact.</strong> Export local resolver decision provenance, Gateway audit events (if used), and the canary classification. Strip usernames, home directories, repository paths, and any real tokens. Keep host, qtype, verdict, rule/source id, source version, LockTier version, platform, and UTC timestamp.</li>
+            <li><strong>Hash, label, and publish.</strong> Emit JSONL and CSV using the schema below, compute SHA-256 for each artifact, record the commit/release of LockTier and the harness version string reported by the client, and publish the raw files with the <code>v1.5.8</code> capture run.</li>
+          </ol>
+
+          <h2 id="receipt-schema">5. Open receipt schema: <code>locktier.dns-audit-receipt.v1</code></h2>
+          <p>The receipt format is a small, boring JSON envelope designed for diffing across runs. It mirrors the provenance LockTier already records locally (matched rule, source id/version, LockTier version, reason, timestamp) and adds the resolver/transport metadata needed to make the capture reproducible. The example below is an illustrative shape with placeholder values — it is <strong>not a measured result</strong>.</p>
+          <pre class="guide-code"><code>{
+  "schema": "locktier.dns-audit-receipt.v1",
+  "capture": {
+    "id": "example-session-not-a-real-run",
+    "harness": "claude-code",
+    "harnessVersion": "reported-by-client",
+    "locktierVersion": "1.5.7",
+    "platform": "linux",
+    "mode": "dns-only",
+    "startedAtUtc": "2027-01-01T00:00:00Z",
+    "endedAtUtc": "2027-01-01T00:05:00Z",
+    "mitmRootCaInstalled": false
+  },
+  "resolver": {
+    "listen": ["127.0.0.1:53", "[::1]:53"],
+    "upstreamMode": "doh",
+    "dohEndpoint": "https://1.1.1.1/dns-query",
+    "dotDoqPort853Blocked": true,
+    "aiTelemetryCategory": true
+  },
+  "events": [
+    {
+      "tsUtc": "2027-01-01T00:00:12Z",
+      "host": "telemetry.example.invalid",
+      "qtype": "A",
+      "verdict": "blocked",
+      "category": "AiTelemetry",
+      "ruleSource": "curated-ai-telemetry",
+      "ruleSourceVersion": "recorded-from-local-rule-store",
+      "reason": "documented third-party AI telemetry host",
+      "locktierVersion": "1.5.7",
+      "platform": "linux"
+    }
+  ]
+}</code></pre>
+          <p>The CSV export is a flat projection of the same events so analysts can diff or pivot without a parser:</p>
+          <pre class="guide-code"><code>capture_id,schema,harness,harness_version,locktier_version,platform,mode,upstream_mode,doh_endpoint,dot_doq_port853_blocked,ts_utc,host,qtype,verdict,category,rule_source,rule_source_version,reason</code></pre>
+          <p>Receipt integrity fields are intentionally simple: each event row keeps the LockTier version and platform, the capture header records <code>mitmRootCaInstalled: false</code>, and the published dataset adds a SHA-256 manifest for the JSONL/CSV pair. A receipt proves what the local resolver decided and what metadata was recorded; it does not prove that an HTTPS payload did or did not contain telemetry. That requires the Gateway path or an independently authorized inspection method, with its own documented boundary.</p>
+
+          <h2 id="open-contract">6. The open CSV/JSON contract (pending v1.5.8 artifacts)</h2>
+          <ul>
+            <li><strong>JSONL:</strong> one JSON object per receipt event, UTF-8, sorted by <code>tsUtc</code>, accompanied by a capture header object with <code>"recordType": "capture-header"</code>.</li>
+            <li><strong>CSV:</strong> RFC 4180 quoting, ISO-8601 UTC timestamps, no local paths or usernames, identical column order across all 12 harnesses.</li>
+            <li><strong>Manifest:</strong> SHA-256 for each file, LockTier release tag, harness name/version, capture mode, platform, and operator initials (no personal identifiers).</li>
+            <li><strong>Status:</strong> files are not present in this article. They will be linked from this page and the LockTier repository when the v1.5.8 capture run completes.</li>
+          </ul>
+
+          <h2 id="what-not">7. What this audit does not claim</h2>
+          <p>Honest auditing requires saying what the evidence cannot support:</p>
+          <ul>
+            <li>A blocked DNS lookup proves an attempted lookup and a local policy decision; it does not prove data exfiltration or payload content.</li>
+            <li>DoH inside TLS to an external resolver can bypass DNS filtering; browsers with their own secure DNS setting are detected and warned about in Privacy Shield, but DNS filtering is not complete traffic filtering.</li>
+            <li>Native agent hooks default to fail-open for IDE availability (opt-in Strict Fail-Closed is available; <code>mcp-wrap</code> is fail-closed); this audit does not convert hook behavior into a blanket blocking claim.</li>
+            <li>The project's 22 hardening phases and 118+ internal rounds are project-led internal red-teaming and verification. An independent third-party audit is planned; none has been completed, and this article does not claim third-party certification.</li>
+          </ul>
+
+          <section class="guide-faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <div class="guide-faq-list">
+              <details class="guide-faq-item" open>
+                <summary>Does LockTier install a MITM root certificate to audit AI coding agent telemetry?</summary>
+                <p>No. LockTier never installs a default system-wide MITM root CA. The audit uses loopback DNS decisions, optional loopback Gateway audit logging, and opt-in canary inspection for explicit test sessions. Encrypted HTTPS payloads that bypass these paths are outside the DNS audit boundary.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Where are the DNS telemetry counts and 12-harness benchmark table?</summary>
+                <p>They are not published yet, by design. This article publishes the reproducible capture protocol, schema, and matrix now; raw CSV/JSON files and any derived counts will be published with the v1.5.8 capture run.</p>
+              </details>
+              <details class="guide-faq-item">
+                <summary>Which LockTier release does the protocol target?</summary>
+                <p>LockTier v1.5.7 Community Edition (GPL-3.0-or-later) on Windows, macOS, and Linux, with the 13-layer stack and 12 supported AI coding harnesses. Commercial Pro, Team, and Enterprise plans are operated by M3VC FZE (UAE).</p>
+              </details>
+            </div>
+          </section>
+
+          <div class="blog-article-footer">
+            <p>Related reading: <a href="/locktier/blog/rust-cpu-onnx-zero-gpu-agent-guard">6.2 MB Rust CPU ONNX: Local Behavioral AI Agent Security</a> · <a href="/locktier/blog/hybrid-pqc-mldsa65-eu-ai-act">Preparing Offline Security Infrastructure for ML-DSA-65 &amp; EU CRA / AI Act Readiness</a> · <a href="/locktier/shields.html">Community Runtime Shields (CC0-1.0)</a>.</p>
+            <p>Source documentation for this protocol: <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/AI_HARNESS_PRIVACY.md" target="_blank" rel="noopener noreferrer">AI_HARNESS_PRIVACY.md</a>, <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/PRIVACY_SHIELD.md" target="_blank" rel="noopener noreferrer">PRIVACY_SHIELD.md</a>, and <a href="https://github.com/OpenDKG/LockTier/blob/main/docs/CLI_AND_GATEWAY.md" target="_blank" rel="noopener noreferrer">CLI_AND_GATEWAY.md</a>.</p>
+          </div>
+        </article>
+
+        <aside class="guide-sidebar" aria-label="Article navigation">
+          <div class="guide-side-card">
+            <h3>On This Page</h3>
+            <ul class="guide-toc">
+              <li><a href="#status">1. What is live vs pending</a></li>
+              <li><a href="#zero-mitm">2. Zero-MITM boundaries</a></li>
+              <li><a href="#harnesses">3. 12-harness matrix</a></li>
+              <li><a href="#protocol">4. Capture protocol</a></li>
+              <li><a href="#receipt-schema">5. Receipt schema</a></li>
+              <li><a href="#open-contract">6. CSV/JSON contract</a></li>
+              <li><a href="#what-not">7. What it does not claim</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="guide-side-card">
+            <h3>Quick Facts</h3>
+            <div class="guide-side-facts">
+              <div><strong>Product:</strong> LockTier v1.5.7</div>
+              <div><strong>Harnesses:</strong> 12 supported AI coding harnesses</div>
+              <div><strong>Resolver:</strong> loopback <code>127.0.0.1:53</code> &amp; <code>[::1]:53</code></div>
+              <div><strong>MITM root CA:</strong> never installed by default</div>
+              <div><strong>Dataset status:</strong> pending v1.5.8 capture run</div>
+            </div>
+          </div>
+
+          <div class="guide-side-card">
+            <h3>Research Links</h3>
+            <ul class="blog-side-links">
+              <li><a href="/locktier/blog/">All Engineering Research</a></li>
+              <li><a href="/locktier/guides/neural-behavioral-ai-onnx">Layer 13 Neural AI guide</a></li>
+              <li><a href="/locktier/shields.html">Community Runtime Shields</a></li>
+              <li><a href="/locktier/web3.html">Web3 &amp; DKG isolation</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="guide-related" aria-label="Continue reading">
+        <div class="guide-related-head">
+          <h2>Continue Reading</h2>
+          <a class="guide-related-all" href="/locktier/blog/">All research →</a>
+        </div>
+        <div class="guide-related-grid">
+          <a class="guide-related-card" href="/locktier/blog/rust-cpu-onnx-zero-gpu-agent-guard">
+            <div class="guide-card-badges"><span class="guide-cat-pill">Local Neural AI</span></div>
+            <h3>6.2 MB Rust CPU ONNX: Local Behavioral AI Agent Security</h3>
+            <p>How <code>locktier-neurald</code> runs INT8 quantized ONNX inference locally on CPU, what Layer 13 features score, and why Edge Judge is OFF by default.</p>
+            <div class="guide-card-footer"><span>9 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+          <a class="guide-related-card" href="/locktier/blog/hybrid-pqc-mldsa65-eu-ai-act">
+            <div class="guide-card-badges"><span class="guide-cat-pill">PQC &amp; Compliance</span></div>
+            <h3>Preparing Offline Security Infrastructure for Post-Quantum Signing (ML-DSA-65)</h3>
+            <p>Chrome's March 15, 2027 P-256 CA cutoff, hybrid ML-DSA-65 TUF manifests, zero-telemetry architecture, and EU CRA Art. 24 stewardship.</p>
+            <div class="guide-card-footer"><span>10 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="../assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. No analytics telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/blog/" aria-current="page">Research</a><a href="/locktier/shields.html">Shields</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+  </div>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (zero outbound traffic in Strict Offline).</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/locktier/privacy.html">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>

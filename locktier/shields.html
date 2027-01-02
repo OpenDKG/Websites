@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="description" content="LockTier Community Runtime Shields: contribute deterministic, zero-FP runtime shield signatures under CC0-1.0 with a negative-test CI gate. Learn how 581k+ Observatory observations distill into 328,900+ offline Bloom indicators.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LockTier">
+  <meta property="og:title" content="LockTier Community Runtime Shields — CC0-1.0 Zero-FP Contributor Track">
+  <meta property="og:description" content="How researchers contribute deterministic runtime shield signatures under CC0-1.0, the negative-test CI gate, and the path from 581k+ Observatory observations to 328,900+ verified offline Bloom indicators.">
+  <meta property="og:image" content="https://opendkg.org/locktier/assets/locktier-sovereign-platinum-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LockTier Community Runtime Shields — CC0-1.0 Contributor Track">
+  <meta name="twitter:description" content="Zero-FP deterministic runtime shield signatures, signed manifests, negative-test CI gating, and offline Bloom distillation for LockTier.">
+  <meta name="twitter:image" content="https://opendkg.org/locktier/assets/locktier-sovereign-platinum-dashboard.png">
+  <link rel="canonical" href="https://opendkg.org/locktier/shields">
+  <meta property="og:url" content="https://opendkg.org/locktier/shields">
+  <title>LockTier Community Runtime Shields — CC0-1.0 Contributor Track</title>
+  <link rel="icon" type="image/png" href="assets/locktier-silver-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/locktier-silver-180.png">
+  <link rel="preload" href="assets/fonts/Manrope-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/titanium.css">
+  <link rel="stylesheet" href="assets/refinements.css">
+  <link rel="stylesheet" href="assets/silver-home.css">
+  <link rel="stylesheet" href="assets/silver-effects.css">
+  <link rel="stylesheet" href="assets/nav-donate.css">
+  <link rel="stylesheet" href="assets/privacy-notice.css">
+  <link rel="stylesheet" href="assets/sovereign-theme.css">
+  <link rel="stylesheet" href="assets/carbon.css">
+  <link rel="stylesheet" href="assets/guides.css">
+  <link rel="stylesheet" href="assets/blog.css">
+  <link rel="stylesheet" href="assets/domain-mode.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/privacy-notice.js" defer></script>
+  <script src="assets/guides.js" defer></script>
+  <script src="assets/domain-mode.js"></script>
+</head>
+<body class="home-page" id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="shell nav-bar">
+        <a class="logo-link" href="/locktier/" aria-label="LockTier — Home"><img src="assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/locktier/#layers">13 Layers</a>
+          <a href="/locktier/enterprise.html">Pricing</a>
+          <a href="/locktier/web3.html">Web3 Shield</a>
+          <a href="/locktier/guides/">Guides</a>
+          <a href="/locktier/blog/">Research</a>
+          <a href="/locktier/shields.html" aria-current="page">Shields</a>
+          <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" title="Switch theme" aria-label="Switch theme" aria-pressed="false">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="nav-cta" href="/locktier/#download">Get LockTier</a>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+      </div>
+      <nav class="mobile-nav" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <a href="/locktier/#layers">13 Layers</a>
+        <a href="/locktier/enterprise.html">Pricing</a>
+        <a href="/locktier/web3.html">Web3 Shield</a>
+        <a href="/locktier/guides/">Guides</a>
+        <a href="/locktier/blog/">Research</a>
+        <a href="/locktier/shields.html" aria-current="page">Shields</a>
+        <a class="nav-pentesting" href="/locktier/audit.html">Audit</a>
+        <a class="mobile-nav-cta" href="/locktier/#download">Get LockTier Free</a>
+      </nav>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="guides-hub-hero">
+        <div class="eyebrow"><span class="eyebrow-marker"></span> COMMUNITY CONTRIBUTOR TRACK · CC0-1.0 RUNTIME SHIELDS · ZERO-FP GATE</div>
+        <h1>Community <em>Runtime Shields</em></h1>
+        <p class="guides-hub-lead">Runtime Shields are deterministic, zero-false-positive rule signatures that LockTier verifies from a signed manifest and evaluates locally for hot 0-day defense — without waiting for an installer release. Researchers contribute shield signatures under <strong>CC0-1.0</strong>, backed by a mandatory negative-test CI gate.</p>
+        <div class="blog-status-banner" role="note">
+          <span class="blog-status-dot" aria-hidden="true"></span>
+          <span><strong>Contributor contract:</strong> deterministic rules only · explicit target required · benign negative fixtures must stay at zero matches · manifest signed and verified fail-closed.</span>
+        </div>
+        <div class="blog-hub-actions">
+          <a class="blog-pill-link" href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">OpenDKG/LockTier on GitHub</a>
+          <a class="blog-pill-link" href="https://github.com/OpenDKG/LockTier/blob/main/src/LockTier.Presentation/Resources/shields-manifest.json" target="_blank" rel="noopener noreferrer">shields-manifest.json</a>
+          <a class="blog-pill-link" href="/locktier/blog/">Engineering Research Blog</a>
+          <a class="blog-pill-link" href="/locktier/web3.html">Web3 &amp; DKG isolation</a>
+        </div>
+      </section>
+
+      <div class="guide-layout">
+        <article class="guide-main">
+          <div class="guide-plain-english">
+            <span class="guide-plain-english-label">In plain English — what a Runtime Shield is</span>
+            <p>A Runtime Shield is a small, readable signature rule that catches a specific high-confidence attack pattern — for example an MCP config trying to read cloud instance metadata, a ClickFix PowerShell cradle, or a known malicious browser extension ID — while refusing to fire on ordinary developer activity. It is not a machine-learning guess and not a broad keyword block; it is deterministic matching against an explicit target with negative tests proving benign lookalikes stay untouched.</p>
+          </div>
+
+          <h2 id="what">1. What a Runtime Shield is</h2>
+          <p>LockTier Guard publishes a signed Runtime Shields manifest in the <code>locktierguard.runtime_shields.v1</code> format. The manifest declares its license (<code>CC0-1.0</code>), count, payload digest, embedded rule array, and signatures verified by LockTier before rules are loaded. Each shield rule carries a fixed schema:</p>
+          <ul>
+            <li><strong>Identity &amp; classification:</strong> <code>id</code>, <code>title</code>, <code>category</code>, <code>severity</code>, and <code>action</code> (<code>block</code> or <code>flag</code>).</li>
+            <li><strong>Explicit target:</strong> where the rule is evaluated — such as <code>mcp_config</code>, <code>process_cmdline</code>, <code>network_heuristic</code>, <code>ransomware_extension</code>, <code>ransomware_note</code>, <code>hosts_guard</code>, <code>browser_extension</code>, or <code>ide_extension</code>.</li>
+            <li><strong>Platforms:</strong> <code>windows</code>, <code>macos</code>, and/or <code>linux</code>.</li>
+            <li><strong>Deterministic matchers:</strong> <code>match_substrings</code>, <code>match_extensions</code>, and/or <code>match_ports</code> — narrow indicators, not broad regexes or catch-all words.</li>
+            <li><strong>Documentation:</strong> a concise description of the attack pattern and why the match is high-confidence.</li>
+          </ul>
+          <p>Runtime Shields are loaded locally from an embedded baseline and can be refreshed from the signed Guard manifest when Strict Offline Mode is inactive. They are deliberately separate from the Bloom filter: the Bloom filter handles large indicator sets by hash membership, while Runtime Shields encode small, explainable, target-scoped deterministic checks.</p>
+
+          <h2 id="funnel">2. From 581k+ Observatory observations to 328,900+ offline Bloom indicators</h2>
+          <p>LockTier Guard's live Observatory tracks <strong>581k+</strong> threat observations. Those raw observations are not blindly turned into blocks. They go through curation, corroboration, scope filtering, and false-positive review before becoming <strong>328,900+</strong> verified indicators packaged into the TUF-signed <code>~394 KB</code> offline Bloom filter (verified with ECDSA P-256 signatures and anti-rollback checks).</p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th scope="col">Stage</th>
+                  <th scope="col">What happens</th>
+                  <th scope="col">Guardrail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Observe</td>
+                  <td>LockTier Guard Observatory tracks reported threats and community observations across routes (581k+ tracked observations in v1.5.7).</td>
+                  <td>A sighting or signed report is evidence, not an automatic malware verdict.</td>
+                </tr>
+                <tr>
+                  <td>Filter &amp; corroborate</td>
+                  <td>Private IPs, loopback/local names, shared-hosting/CDN suffixes, tracking domains, and unverified claims are excluded or require additional evidence; community flags require quorum review.</td>
+                  <td>Public blocklist matches stay local and are not auto-submitted as independent corroboration.</td>
+                </tr>
+                <tr>
+                  <td>Distill</td>
+                  <td>High-confidence indicators are distilled into 328,900+ verified entries and packed into the compact offline Bloom filter (~394 KB).</td>
+                  <td>TUF manifest expiry, monotonic anti-rollback sequence, and ECDSA P-256 signature are verified fail-closed before use.</td>
+                </tr>
+                <tr>
+                  <td>Enforce locally</td>
+                  <td>LockTier performs local RAM Bloom lookups offline; cached signed intelligence keeps working in Strict Offline Mode.</td>
+                  <td>Users can inspect, allowlist, and report false positives locally; no persistent device ID is required.</td>
+                </tr>
+                <tr>
+                  <td>Hot 0-day rules</td>
+                  <td>Runtime Shields add deterministic signature rules for newly observed high-confidence patterns without waiting for a client release.</td>
+                  <td>Signed manifest verification plus the contributor negative-test CI gate.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="blog-note"><strong>Do not confuse counts:</strong> 581k+ is the tracked Observatory observation set; 328,900+ is the distilled, verified offline Bloom indicator set; Runtime Shields are separate deterministic rules. None of these is a claim that every observation becomes a block.</p>
+
+          <h2 id="schema">3. Shield schema example (illustrative, not an active rule)</h2>
+          <p>A contribution is a JSON object matching the manifest schema. The example below shows the shape only; it is not a shipped shield or a claim about a specific attack campaign.</p>
+          <pre class="guide-code"><code>{
+  "id": "example-lolbin-download-exec",
+  "title": "Illustrative LOLBin Download-and-Execute Shield",
+  "category": "security:malware",
+  "target": "process_cmdline",
+  "severity": "high",
+  "action": "block",
+  "platforms": ["windows", "macos", "linux"],
+  "description": "Illustrative schema example only. Real proposals must cite the attack pattern and why the match is high-confidence.",
+  "match_substrings": ["certutil -urlcache -split -f"]
+}</code></pre>
+          <p>For a real proposal, keep matchers as narrow as possible: prefer a specific command signature, malicious extension ID, or documented hostile host pattern over a generic token that could appear in documentation, tests, package names, or ordinary developer workflows. Every matcher needs a documented reason, and every rule needs negative fixtures that represent legitimate near-misses.</p>
+
+          <h2 id="negative-tests">4. The negative-test CI gate</h2>
+          <p>Zero false positive is a testable property, not a slogan. The contributor track requires a negative-test CI gate before a Runtime Shield can be merged:</p>
+          <ol>
+            <li><strong>Positive fixture:</strong> at least one canonical malicious sample that the rule must match on the declared <code>target</code>.</li>
+            <li><strong>Negative fixtures:</strong> benign lookalikes that must produce <strong>zero matches</strong> — nearby legitimate commands, documentation examples, common developer tooling, and benign extension IDs.</li>
+            <li><strong>Target isolation:</strong> the rule must not fire on other targets where the same substring is harmless (for example, a process command pattern must not flag an MCP documentation file).</li>
+            <li><strong>Deterministic offline run:</strong> the test suite runs locally with no network access so results are reproducible across platforms.</li>
+            <li><strong>Gate failure:</strong> if any negative fixture matches, or if the rule lacks positive/negative coverage or an explicit target, the PR fails and cannot be signed into the manifest until fixed.</li>
+            <li><strong>Manifest signing:</strong> accepted rules are published in the signed <code>shields-manifest.json</code>; LockTier verifies the manifest signature and payload digest fail-closed before loading new shields.</li>
+          </ol>
+          <p>This gate is also why Runtime Shields stay small and explainable. Broad rules that sweep up benign developer commands are rejected rather than “tuned later” in production, because the cost of a false-positive block on an IDE or build pipeline is real.</p>
+
+          <h2 id="contribute">5. How to contribute</h2>
+          <p>Runtime Shield data is published under <strong>CC0-1.0</strong> (the manifest's declared license). Code changes to the LockTier repository follow the repository's <a href="https://github.com/OpenDKG/LockTier/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> and its GPL-3.0-or-later terms and CLA check.</p>
+          <ol>
+            <li>Read the project contribution guide and the current manifest: <a href="https://github.com/OpenDKG/LockTier/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> · <a href="https://github.com/OpenDKG/LockTier/blob/main/src/LockTier.Presentation/Resources/shields-manifest.json" target="_blank" rel="noopener noreferrer">shields-manifest.json</a>.</li>
+            <li>Open an issue or draft PR in <a href="https://github.com/OpenDKG/LockTier/pulls" target="_blank" rel="noopener noreferrer">OpenDKG/LockTier pull requests</a> describing the attack pattern, its target, and why the indicator is high-confidence.</li>
+            <li>Include the rule JSON, positive fixtures, and negative fixtures that must stay unmatched; run the local test suite and report exact results in the PR description.</li>
+            <li>Keep prompts, credentials, private paths, and real user data out of fixtures — synthetic, benign samples only.</li>
+          </ol>
+
+          <h2 id="boundaries">6. Honest boundaries</h2>
+          <ul>
+            <li><strong>Deterministic rules cover known patterns.</strong> Runtime Shields catch what their signatures describe; they are not a generalized anomaly detector. Layer 13 Neural Behavioral AI provides a complementary probabilistic signal.</li>
+            <li><strong>Signed reports are evidence, not automatic verdicts.</strong> Community reporting and Observatory correlation require review and corroboration; a signature or consensus state does not prove a domain is malicious on its own.</li>
+            <li><strong>Internal verification only.</strong> LockTier v1.5.7 has completed 22 internal hardening phases and 118+ internal red-team/fuzzing rounds. An independent third-party audit is planned; no external audit or certification has been completed.</li>
+          </ul>
+
+          <div class="blog-article-footer">
+            <p>Related pages: <a href="/locktier/blog/">LockTier Engineering Research Blog</a> · <a href="/locktier/web3.html">Web3 &amp; OriginTrail DKG isolation</a> · <a href="/locktier/guard.html">LockTier Guard</a> · <a href="/locktier/blog/ai-coding-agents-dns-telemetry-methodology">DNS telemetry audit protocol</a>.</p>
+          </div>
+        </article>
+
+        <aside class="guide-sidebar" aria-label="Shields quick navigation">
+          <div class="guide-side-card">
+            <h3>On This Page</h3>
+            <ul class="guide-toc">
+              <li><a href="#what">1. What a Runtime Shield is</a></li>
+              <li><a href="#funnel">2. 581k+ → 328,900+ funnel</a></li>
+              <li><a href="#schema">3. Shield schema</a></li>
+              <li><a href="#negative-tests">4. Negative-test CI gate</a></li>
+              <li><a href="#contribute">5. How to contribute</a></li>
+              <li><a href="#boundaries">6. Honest boundaries</a></li>
+            </ul>
+          </div>
+
+          <div class="guide-side-card">
+            <h3>Quick Facts</h3>
+            <div class="guide-side-facts">
+              <div><strong>License:</strong> CC0-1.0 for shield data</div>
+              <div><strong>Schema:</strong> <code>locktierguard.runtime_shields.v1</code></div>
+              <div><strong>Verification:</strong> signed manifest + payload digest</div>
+              <div><strong>Funnel:</strong> 581k+ tracked → 328,900+ verified Bloom indicators</div>
+              <div><strong>Offline size:</strong> ~394 KB TUF-signed Bloom filter</div>
+            </div>
+          </div>
+
+          <div class="guide-side-card">
+            <h3>Contribute</h3>
+            <ul class="blog-side-links">
+              <li><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">OpenDKG/LockTier repository</a></li>
+              <li><a href="https://github.com/OpenDKG/LockTier/blob/main/src/LockTier.Presentation/Resources/shields-manifest.json" target="_blank" rel="noopener noreferrer">shields-manifest.json</a></li>
+              <li><a href="https://github.com/OpenDKG/LockTier/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing &amp; PR guide</a></li>
+              <li><a href="/locktier/blog/">Engineering Research Blog</a></li>
+              <li><a href="/locktier/web3.html">Web3 &amp; DKG isolation</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="guide-related" aria-label="Continue reading">
+        <div class="guide-related-head">
+          <h2>Continue Reading</h2>
+          <a class="guide-related-all" href="/locktier/blog/">All research →</a>
+        </div>
+        <div class="guide-related-grid">
+          <a class="guide-related-card" href="/locktier/blog/ai-coding-agents-dns-telemetry-methodology">
+            <div class="guide-card-badges"><span class="guide-cat-pill">DNS Telemetry</span></div>
+            <h3>Auditing DNS Telemetry Across 12 AI Coding Agents</h3>
+            <p>Reproducible capture protocol, zero-MITM boundaries, and the open receipt schema — raw dataset pending v1.5.8.</p>
+            <div class="guide-card-footer"><span>11 min read</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+          <a class="guide-related-card" href="/locktier/web3.html">
+            <div class="guide-card-badges"><span class="guide-cat-pill cat-device">Isolation</span></div>
+            <h3>Web3 &amp; OriginTrail DKG Isolation</h3>
+            <p>Zero wallet, zero token, zero blockchain required — and optional OriginTrail DKG / Blackbox thin-relays in Full Install.</p>
+            <div class="guide-card-footer"><span>Isolation page</span><span class="guide-card-cta">Read →</span></div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="shell footer-main"><div class="footer-brand"><a href="/locktier/" aria-label="LockTier — Home"><img src="assets/locktier-silver-lockup.webp" width="1100" height="300" alt="LockTier"></a><p>Agent-first security. Local control. No analytics telemetry.</p></div><div class="footer-links"><a href="/locktier/">Home</a><a href="/locktier/guard.html">LockTier Guard</a><a href="/locktier/enterprise.html">Pricing</a><a href="/locktier/web3.html">Web3 Shield</a><a href="/locktier/guides/">Guides</a><a href="/locktier/blog/">Research</a><a href="/locktier/shields.html" aria-current="page">Shields</a><a href="/locktier/audit.html">Audit</a><a href="/locktier/terms.html">Terms &amp; EULA</a><a href="/locktier/privacy.html">Privacy</a><a href="https://github.com/OpenDKG/LockTier" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> LockTier contributors. Community core (GPL-3.0).</span><span>Commercial licensing via M3VC FZE.</span></div></footer>
+  </div>
+
+  <aside id="privacy-notice" class="privacy-notice" role="region" aria-label="Privacy notice">
+    <div class="privacy-notice-inner">
+      <p class="privacy-notice-copy">
+        <span class="privacy-notice-dot" aria-hidden="true"></span>
+        <span><strong>No cookies or tracking.</strong> This site uses zero cookies or analytics; LockTier sharing and Edge Judge are OFF by default (zero outbound traffic in Strict Offline).</span>
+      </p>
+      <div class="privacy-notice-actions">
+        <a class="privacy-notice-link" href="/locktier/privacy.html">Privacy Policy</a>
+        <button type="button" class="privacy-notice-btn" id="privacy-notice-dismiss">Got it</button>
+      </div>
+    </div>
+  </aside>
+</body>
+</html>
