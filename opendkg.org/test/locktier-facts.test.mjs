@@ -133,3 +133,62 @@ test("campaign attribution redirects are present and keep canonical destinations
     assert.ok(redirects.includes(rule), `_redirects missing rule: ${rule}`);
   }
 });
+
+test("opendkg.org roadmap preview shows current LockTier v1.5.7, not stale v1.0", () => {
+  const home = readPublic("index.html");
+  const now = home.match(/<article class="phase phase-now"[\s\S]*?<\/article>/)?.[0] || "";
+  const locktierMilestone = now.match(/<p class="milestone-tag">[\s\S]*?<\/p>/)?.[0] || "";
+
+  assert.ok(locktierMilestone.includes('href="/locktier/"'), "roadmap Now card missing LockTier milestone");
+  assert.ok(locktierMilestone.includes("v1.5.7"), "roadmap LockTier milestone must display v1.5.7");
+  assert.doesNotMatch(locktierMilestone, /v1\.0\b/, "roadmap LockTier milestone still displays stale v1.0");
+});
+
+test("locktier/audit.html elevates the internal red-teaming disclosure above the fold", () => {
+  const audit = readLocktier("audit.html");
+  const hero = audit.match(/<section class="lab-hero[\s\S]*?<\/section>/)?.[0] || "";
+
+  assert.ok(hero, "audit.html missing hero section");
+  assert.ok(
+    hero.includes("Project-Led Internal Red-Teaming"),
+    "audit hero must surface 'Project-Led Internal Red-Teaming'",
+  );
+  assert.ok(
+    hero.includes("Independent Third-Party Audit Planned"),
+    "audit hero must surface 'Independent Third-Party Audit Planned'",
+  );
+});
+
+test("LockTier homepage title and descriptions pair OpenDKG branding with developer security keywords", () => {
+  const html = readLocktier("index.html");
+  const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "";
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "";
+  const ogTitle = html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] || "";
+
+  for (const [label, value] of [["title", title], ["description", description], ["og:title", ogTitle]]) {
+    assert.ok(value, `index.html missing ${label}`);
+    assert.match(value, /LockTier/, `index.html ${label} missing LockTier`);
+    assert.match(value, /OpenDKG/, `index.html ${label} missing OpenDKG`);
+    assert.match(value, /AI agent/i, `index.html ${label} missing AI agent keyword`);
+    assert.match(value, /zero-MITM/i, `index.html ${label} missing zero-MITM keyword`);
+    assert.match(value, /firewall/i, `index.html ${label} missing firewall keyword`);
+  }
+});
+
+test("LockTier core pages consistently disambiguate LockTier by OpenDKG within SEO length limits", () => {
+  for (const rel of ["index.html", "guard.html", "enterprise.html", "audit.html"]) {
+    const html = readLocktier(rel);
+    const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "";
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "";
+    const ogTitle = html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] || "";
+
+    for (const [label, value] of [["title", title], ["description", description], ["og:title", ogTitle]]) {
+      assert.ok(value, `${rel} missing ${label}`);
+      assert.ok(value.includes("LockTier"), `${rel} ${label} missing LockTier`);
+      assert.ok(value.includes("OpenDKG"), `${rel} ${label} missing OpenDKG`);
+    }
+    assert.ok(title.length <= 70, `${rel} title exceeds 70 chars (${title.length})`);
+    assert.ok(description.length <= 160, `${rel} description exceeds 160 chars (${description.length})`);
+    assert.ok(ogTitle.length <= 70, `${rel} og:title exceeds 70 chars (${ogTitle.length})`);
+  }
+});
